@@ -1,15 +1,13 @@
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { screen, within } from "@testing-library/react";
+import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import CategoriesSection from "@/components/sections/CategoriesSection";
 import { CATEGORIES_CONFIG } from "@/mocks/categories";
-import { WEATHER_CONFIG } from "@/mocks/weather";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
 
 const { categories } = CATEGORIES_CONFIG;
 const t = messages.Categories;
-const w = messages.Weather;
 
 describe("CategoriesSection", () => {
   const scrollBy = vi.fn();
@@ -56,22 +54,5 @@ describe("CategoriesSection", () => {
     expect(scrollBy).toHaveBeenLastCalledWith(
       expect.objectContaining({ left: -20, behavior: "smooth" }),
     );
-  });
-
-  it("should render the weather strip with every metric", () => {
-    renderWithIntl(<CategoriesSection />);
-
-    expect(
-      screen.getByRole("heading", { level: 3, name: w.title }),
-    ).toBeInTheDocument();
-
-    const weatherList = within(screen.getAllByRole("list").at(-1)!);
-
-    WEATHER_CONFIG.metrics.forEach(({ id, value }) => {
-      expect(weatherList.getByText(value)).toBeInTheDocument();
-      expect(
-        weatherList.getByText(w.metrics[id as keyof typeof w.metrics]),
-      ).toBeInTheDocument();
-    });
   });
 });

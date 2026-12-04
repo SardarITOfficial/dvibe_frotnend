@@ -4,10 +4,12 @@ import userEvent from "@testing-library/user-event";
 import { FEATURES } from "@/constants/features";
 import HeroSection from "@/components/sections/HeroSection";
 import { HERO_CONFIG } from "@/mocks/hero";
+import { WEATHER_CONFIG } from "@/mocks/weather";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
 
 const { search, categories } = HERO_CONFIG;
 const t = messages.Hero;
+const w = messages.Weather;
 
 describe("HeroSection", () => {
   it("should render the main heading", () => {
@@ -35,7 +37,7 @@ describe("HeroSection", () => {
 
     expect(
       screen.getByRole("combobox", { name: t.search.locationLabel }),
-    ).toHaveTextContent(t.search.locationPlaceholder);
+    ).toHaveTextContent(t.locations.mindelo);
   });
 
   it("should render the search input and submit button", () => {
@@ -65,13 +67,13 @@ describe("HeroSection", () => {
     });
   });
 
-  it("should block the submit and show an error when the form is empty", () => {
+  it("should allow the submit with the default location and an empty search", () => {
     renderWithIntl(<HeroSection />);
 
     const wasNotPrevented = fireEvent.submit(screen.getByRole("search"));
 
-    expect(wasNotPrevented).toBe(false);
-    expect(screen.getByRole("alert")).toHaveTextContent(t.search.error);
+    expect(wasNotPrevented).toBe(true);
+    expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
 
   it("should allow the submit when a search term is entered", async () => {
@@ -101,6 +103,7 @@ describe("HeroSection", () => {
 
     expect(screen.queryByRole("alert")).not.toBeInTheDocument();
   });
+
   it("should show the car rental shortcut only when the feature is enabled", () => {
     renderWithIntl(<HeroSection />);
 
@@ -110,6 +113,7 @@ describe("HeroSection", () => {
 
     expect(link !== null).toBe(FEATURES.carRental);
   });
+
   it("should render the search form outside the hero image section", () => {
     renderWithIntl(<HeroSection />);
 
@@ -117,5 +121,22 @@ describe("HeroSection", () => {
 
     expect(within(hero).queryByRole("search")).not.toBeInTheDocument();
     expect(screen.getByRole("search")).toBeInTheDocument();
+  });
+
+  it("should render the weather strip with every metric", () => {
+    renderWithIntl(<HeroSection />);
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: w.title }),
+    ).toBeInTheDocument();
+
+    const weatherList = within(screen.getAllByRole("list").at(-1)!);
+
+    WEATHER_CONFIG.metrics.forEach(({ id, value }) => {
+      expect(weatherList.getByText(value)).toBeInTheDocument();
+      expect(
+        weatherList.getByText(w.metrics[id as keyof typeof w.metrics]),
+      ).toBeInTheDocument();
+    });
   });
 });

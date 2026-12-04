@@ -32,7 +32,7 @@ export default function Header() {
         />
       )}
       <div ref={containerRef} className="container mx-auto px-4">
-        <div className="flex h-14 items-center justify-between rounded-full bg-background py-1.5 pl-5 pr-3 shadow-md sm:h-16 sm:py-2 lg:py-2 lg:pl-6">
+        <div className="flex h-16 items-center justify-between rounded-full bg-background py-1.5 pl-5 pr-3 shadow-md sm:h-20 sm:py-2 lg:py-2 lg:pl-6">
           <Link href={brand.href} className="flex shrink-0 items-center">
             <Image
               src={brand.logo}
@@ -40,7 +40,7 @@ export default function Header() {
               width={150}
               height={60}
               priority
-              className="h-11 w-auto sm:h-12 lg:h-12"
+              className="h-12 w-auto sm:h-14 lg:h-14"
             />
           </Link>
 

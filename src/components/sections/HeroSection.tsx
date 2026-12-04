@@ -15,7 +15,7 @@ export default function HeroSection() {
       <section
         id="hero"
         aria-labelledby="hero-heading"
-        className="relative flex min-h-[56svh] items-center overflow-hidden pb-10 pt-24 font-hero sm:min-h-[70svh] sm:pb-16 sm:pt-28 lg:pb-12 lg:pt-44.75"
+        className="relative flex items-center overflow-hidden pb-8 pt-24 font-hero sm:min-h-[70svh] sm:pb-16 sm:pt-28 lg:pb-12 lg:pt-44.75"
       >
         <Image
           src={image.src}
@@ -60,9 +60,9 @@ export default function HeroSection() {
           <div className="mx-auto flex max-w-5xl flex-col gap-5">
             <HeroSearchForm />
 
-            <ul className="flex flex-wrap justify-center gap-3 sm:gap-4 lg:justify-between">
+            <ul className="-mx-4 flex gap-3 overflow-x-auto px-4 [scrollbar-width:none] sm:mx-0 sm:flex-wrap sm:justify-center sm:gap-4 sm:overflow-visible sm:px-0 lg:justify-between [&::-webkit-scrollbar]:hidden">
               {categories.map(({ id, href, icon: Icon }) => (
-                <li key={id}>
+                <li key={id} className="shrink-0">
                   <Button href={href} variant="outline" size="md">
                     <Icon
                       size={16}

@@ -1,6 +1,6 @@
 import { describe, it, expect } from "vitest";
 
-import { VIBE_EVENTS } from "@/mocks/vibeEvents";
+import { VIBE_EVENTS, type VibeEvent } from "@/mocks/vibeEvents";
 import {
   buildVibeHref,
   filterVibeEvents,
@@ -16,7 +16,52 @@ import {
 const SATURDAY = "2026-11-21";
 
 const getIds = (events: typeof VIBE_EVENTS) => events.map(({ id }) => id);
+const base = VIBE_EVENTS[0];
 
+const makeEvent = (
+  overrides: Pick<VibeEvent, "id" | "category" | "date" | "time"> &
+    Partial<Pick<VibeEvent, "endDate">>,
+): VibeEvent => ({ ...base, ...overrides });
+
+const EVENTS: VibeEvent[] = [
+  makeEvent({
+    id: "dj-night",
+    category: "nightlife",
+    date: "2026-12-05",
+    time: "00:00",
+  }),
+  makeEvent({
+    id: "beach-festival",
+    category: "events",
+    date: "2026-11-28",
+    endDate: "2026-11-29",
+    time: "16:00",
+  }),
+  makeEvent({
+    id: "rooftop-party",
+    category: "nightlife",
+    date: "2026-11-27",
+    time: "23:00",
+  }),
+  makeEvent({
+    id: "street-market",
+    category: "events",
+    date: "2026-11-25",
+    time: "10:00",
+  }),
+  makeEvent({
+    id: "acoustic-sessions",
+    category: "live-music",
+    date: "2026-11-22",
+    time: "20:00",
+  }),
+  makeEvent({
+    id: "morna-night",
+    category: "live-music",
+    date: "2026-11-21",
+    time: "21:00",
+  }),
+];
 describe("parseVibeFilter", () => {
   it("should return a valid category", () => {
     expect(parseVibeFilter("events")).toBe("events");
@@ -93,7 +138,7 @@ describe("getVibeDateRange", () => {
 
 describe("filterVibeEvents", () => {
   it("should return every upcoming event sorted by date", () => {
-    const result = filterVibeEvents(VIBE_EVENTS, {
+    const result = filterVibeEvents(EVENTS, {
       category: "all",
       time: "upcoming",
       today: SATURDAY,
@@ -109,8 +154,30 @@ describe("filterVibeEvents", () => {
     ]);
   });
 
+  it("should sort events on the same day by start time", () => {
+    const result = filterVibeEvents(
+      [
+        makeEvent({
+          id: "late",
+          category: "events",
+          date: "2026-11-21",
+          time: "23:00",
+        }),
+        makeEvent({
+          id: "early",
+          category: "events",
+          date: "2026-11-21",
+          time: "09:00",
+        }),
+      ],
+      { category: "all", time: "today", today: SATURDAY },
+    );
+
+    expect(getIds(result)).toEqual(["early", "late"]);
+  });
+
   it("should filter by day", () => {
-    const result = filterVibeEvents(VIBE_EVENTS, {
+    const result = filterVibeEvents(EVENTS, {
       category: "all",
       time: "today",
       today: SATURDAY,
@@ -122,7 +189,7 @@ describe("filterVibeEvents", () => {
   it("should filter by weekend and week", () => {
     expect(
       getIds(
-        filterVibeEvents(VIBE_EVENTS, {
+        filterVibeEvents(EVENTS, {
           category: "all",
           time: "weekend",
           today: SATURDAY,
@@ -132,7 +199,7 @@ describe("filterVibeEvents", () => {
 
     expect(
       getIds(
-        filterVibeEvents(VIBE_EVENTS, {
+        filterVibeEvents(EVENTS, {
           category: "all",
           time: "week",
           today: SATURDAY,
@@ -147,7 +214,7 @@ describe("filterVibeEvents", () => {
   });
 
   it("should combine category and time", () => {
-    const result = filterVibeEvents(VIBE_EVENTS, {
+    const result = filterVibeEvents(EVENTS, {
       category: "nightlife",
       time: "week",
       today: SATURDAY,
@@ -157,7 +224,7 @@ describe("filterVibeEvents", () => {
   });
 
   it("should exclude events before today", () => {
-    const result = filterVibeEvents(VIBE_EVENTS, {
+    const result = filterVibeEvents(EVENTS, {
       category: "all",
       time: "upcoming",
       today: "2026-12-01",
@@ -165,13 +232,15 @@ describe("filterVibeEvents", () => {
 
     expect(getIds(result)).toEqual(["dj-night"]);
   });
+
   it("should include multi-day events that are still running", () => {
-    const festival = {
-      ...VIBE_EVENTS[0],
+    const festival = makeEvent({
       id: "festival",
+      category: "events",
       date: "2026-11-19",
       endDate: "2026-11-23",
-    };
+      time: "16:00",
+    });
 
     const result = filterVibeEvents([festival], {
       category: "all",

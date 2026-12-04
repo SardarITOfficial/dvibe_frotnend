@@ -191,3 +191,24 @@ describe("getInitials", () => {
     expect(getInitials("PIZZAR")).toBe("P");
   });
 });
+
+describe("buildRestaurantsHref with a city", () => {
+  const filters = { q: "", area: "", cuisine: "" };
+
+  it("should leave the default city out of the URL", () => {
+    expect(buildRestaurantsHref(filters)).toBe("/restaurants");
+    expect(buildRestaurantsHref(filters, 1, "mindelo")).toBe("/restaurants");
+  });
+
+  it("should add a non-default city to the URL", () => {
+    expect(buildRestaurantsHref(filters, 1, "praia")).toBe(
+      "/restaurants?city=praia",
+    );
+  });
+
+  it("should keep the city together with filters and page", () => {
+    expect(
+      buildRestaurantsHref({ q: "pizza", area: "", cuisine: "" }, 2, "praia"),
+    ).toBe("/restaurants?city=praia&q=pizza&page=2");
+  });
+});

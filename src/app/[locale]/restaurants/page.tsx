@@ -2,10 +2,11 @@ import type { Metadata } from "next";
 import { setRequestLocale } from "next-intl/server";
 
 import RestaurantsListing from "@/components/sections/RestaurantsListing";
+import { AREA_IDS } from "@/constants/locations";
 import { getRestaurants, searchRestaurants } from "@/lib/api/restaurants";
 import { buildMetadata } from "@/lib/i18n/metadata";
-import { HERO_CONFIG } from "@/mocks/hero";
 import type { RestaurantSearchParams } from "@/types";
+import { filterByCity, parseCity } from "@/utils/location";
 import { parsePage } from "@/utils/pagination";
 import { parseRestaurantFilters } from "@/utils/restaurant";
 
@@ -13,8 +14,6 @@ type RestaurantsPageProps = Readonly<{
   params: Promise<{ locale: string }>;
   searchParams: Promise<RestaurantSearchParams>;
 }>;
-
-const AREAS = HERO_CONFIG.search.locations;
 
 export async function generateMetadata({
   params,
@@ -32,17 +31,21 @@ export default async function RestaurantsPage({
   const query = await searchParams;
   setRequestLocale(locale);
 
-  const filters = parseRestaurantFilters(query, AREAS);
-  const [restaurants, results] = await Promise.all([
+  const city = parseCity(query.city);
+  const filters = parseRestaurantFilters(query, AREA_IDS);
+  const [allRestaurants, allResults] = await Promise.all([
     getRestaurants(),
     searchRestaurants(filters),
   ]);
+  const restaurants = filterByCity(allRestaurants, city);
+  const results = filterByCity(allResults, city);
 
   return (
     <main className="min-h-screen">
       <RestaurantsListing
+        city={city}
         filters={filters}
-        areas={AREAS}
+        areas={AREA_IDS}
         restaurants={restaurants}
         results={results}
         page={parsePage(query.page)}

@@ -1,7 +1,8 @@
 import type { RestaurantMenu } from "@/mocks/restaurantMenus";
 import type { RestaurantItem } from "@/mocks/restaurants";
 import type { RestaurantFilters, RestaurantSearchParams } from "@/types";
-
+import { DEFAULT_CITY } from "@/constants/locations";
+import type { CityId } from "@/types/location";
 const MAX_QUERY_LENGTH = 80;
 
 export function getRestaurantById(
@@ -66,9 +67,11 @@ export function hasActiveFilters({ q, area, cuisine }: RestaurantFilters) {
 export function buildRestaurantsHref(
   { q, area, cuisine }: RestaurantFilters,
   page = 1,
+  city: CityId = DEFAULT_CITY,
 ) {
   const params = new URLSearchParams();
 
+  if (city !== DEFAULT_CITY) params.set("city", city);
   if (q) params.set("q", q);
   if (area) params.set("area", area);
   if (cuisine) params.set("cuisine", cuisine);

@@ -30,4 +30,5 @@ export type RestaurantSearchParams = {
   area?: string | string[];
   cuisine?: string | string[];
   page?: string | string[];
+  city?: string | string[];
 };

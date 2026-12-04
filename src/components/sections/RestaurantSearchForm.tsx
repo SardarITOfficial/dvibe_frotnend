@@ -10,13 +10,15 @@ import { Select } from "@/components/ui/Select";
 import { useRouter } from "@/lib/i18n/navigation";
 import type { RestaurantFilters } from "@/types";
 import { buildRestaurantsHref } from "@/utils/restaurant";
-
+import type { CityId } from "@/types/location";
 type RestaurantSearchFormProps = {
+  city: CityId;
   filters: RestaurantFilters;
   areas: readonly string[];
 };
 
 export default function RestaurantSearchForm({
+  city,
   filters,
   areas,
 }: RestaurantSearchFormProps) {
@@ -35,11 +37,15 @@ export default function RestaurantSearchForm({
     const data = new FormData(event.currentTarget);
 
     router.push(
-      buildRestaurantsHref({
-        q: String(data.get("q") ?? "").trim(),
-        area: String(data.get("area") ?? ""),
-        cuisine: String(data.get("cuisine") ?? ""),
-      }),
+      buildRestaurantsHref(
+        {
+          q: String(data.get("q") ?? "").trim(),
+          area: String(data.get("area") ?? ""),
+          cuisine: String(data.get("cuisine") ?? ""),
+        },
+        1,
+        city,
+      ),
     );
   }
 

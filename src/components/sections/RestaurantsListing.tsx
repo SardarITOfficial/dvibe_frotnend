@@ -12,6 +12,7 @@ import { Link } from "@/lib/i18n/navigation";
 import type { RestaurantItem } from "@/mocks/restaurants";
 import type { RestaurantFilters } from "@/types";
 import { paginate } from "@/utils/pagination";
+import type { CityId } from "@/types/location";
 import {
   buildRestaurantsHref,
   getCuisineIds,
@@ -25,10 +26,12 @@ type RestaurantsListingProps = {
   areas: readonly string[];
   restaurants: RestaurantItem[];
   results: RestaurantItem[];
+  city: CityId;
   page: number;
 };
 
 export default function RestaurantsListing({
+  city,
   filters,
   areas,
   restaurants,
@@ -70,6 +73,7 @@ export default function RestaurantsListing({
           <div className="flex flex-col gap-5">
             <RestaurantSearchForm
               key={`${filters.q}|${filters.area}|${filters.cuisine}`}
+              city={city}
               filters={filters}
               areas={areas}
             />
@@ -82,7 +86,11 @@ export default function RestaurantsListing({
                   return (
                     <li key={cuisine || "all"}>
                       <Link
-                        href={buildRestaurantsHref({ ...filters, cuisine })}
+                        href={buildRestaurantsHref(
+                          { ...filters, cuisine },
+                          1,
+                          city,
+                        )}
                         aria-current={isActive ? "true" : undefined}
                         className={`inline-flex whitespace-nowrap rounded-full px-5 py-2 text-sm font-medium transition-opacity hover:opacity-80 ${
                           isActive
@@ -133,7 +141,7 @@ export default function RestaurantsListing({
                   currentPage={currentPage}
                   totalPages={totalPages}
                   getHref={(target) =>
-                    `${buildRestaurantsHref(filters, target)}#${listId}`
+                    `${buildRestaurantsHref(filters, target, city)}#${listId}`
                   }
                   getPageLabel={(target) =>
                     t("listing.pagination.page", { page: target })
@@ -146,7 +154,7 @@ export default function RestaurantsListing({
             />
           )}
 
-          {isFiltering && results.length === 0 && (
+          {listed.length === 0 && (
             <div
               role="status"
               className="flex flex-col items-start gap-3 rounded-2xl border border-border bg-background p-6"

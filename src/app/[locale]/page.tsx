@@ -11,7 +11,14 @@ import IslandSection from "@/components/sections/IslandSection";
 import TransportSection from "@/components/sections/TransportSection";
 import FerrySection from "@/components/sections/FerrySection";
 import CtaSection from "@/components/sections/CtaSection";
+import WeekendInMindelo from "@/components/sections/WeekendInMindelo";
+import { TODAY_EVENTS_LIMIT, WEEKEND_EVENTS_LIMIT } from "@/constants/vibe";
+import { getConfirmedEvents } from "@/lib/api/events";
+import { getVibeToday } from "@/utils/vibe";
+
 type HomeProps = Readonly<{ params: Promise<{ locale: string }> }>;
+
+export const revalidate = 300;
 
 export async function generateMetadata({
   params,
@@ -25,10 +32,19 @@ export default async function Home({ params }: HomeProps) {
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const today = getVibeToday();
+  const [todayEvents, weekendEvents] = await Promise.all([
+    getConfirmedEvents("mindelo", "today", today),
+    getConfirmedEvents("mindelo", "weekend", today),
+  ]);
+
   return (
     <main className="min-h-screen">
-      <HeroSection />
+      <HeroSection todayEvents={todayEvents.slice(0, TODAY_EVENTS_LIMIT)} />
       <CategoriesSection />
+      <WeekendInMindelo
+        events={weekendEvents.slice(0, WEEKEND_EVENTS_LIMIT)}
+      />
       <FlavoursSection />
       <RestaurantsSection />
       <FerrySection />

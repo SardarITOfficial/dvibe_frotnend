@@ -54,7 +54,8 @@
       "sunset": "Solnedgang",
       "wind": "Vind",
       "sea": "Hav"
-    }
+    },
+    "empty": "Ingen bekreftede arrangementer i dag ennå."
   },
   "Flavours": {
     "eyebrow": "Smaker fra Kapp Verde",
@@ -297,5 +298,11 @@
     "description": "Oppdag smakene, musikken, menneskene og stedene som gjør Kapp Verde uforglemmelig.",
     "primaryCta": "Utforsk Mindelo",
     "secondaryCta": "Oppdag vibben"
+  },
+  "Weekend": {
+    "title": "Denne helgen i Mindelo",
+    "description": "Bekreftede arrangementer for lørdag og søndag.",
+    "empty": "Ingen bekreftede arrangementer denne helgen ennå.",
+    "cta": "Se alle arrangementer"
   }
 }

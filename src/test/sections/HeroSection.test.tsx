@@ -6,7 +6,7 @@ import HeroSection from "@/components/sections/HeroSection";
 import { HERO_CONFIG } from "@/mocks/hero";
 import { WEATHER_CONFIG } from "@/mocks/weather";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
-
+import { VIBE_EVENTS } from "@/mocks/vibeEvents";
 const { search, categories } = HERO_CONFIG;
 const t = messages.Hero;
 const w = messages.Weather;
@@ -127,16 +127,36 @@ describe("HeroSection", () => {
     renderWithIntl(<HeroSection />);
 
     expect(
-      screen.getByRole("heading", { level: 3, name: w.title }),
+      screen.getByRole("heading", { level: 2, name: w.title }),
     ).toBeInTheDocument();
 
-    const weatherList = within(screen.getAllByRole("list").at(-1)!);
+    const weather = within(screen.getByRole("region", { name: w.title }));
 
     WEATHER_CONFIG.metrics.forEach(({ id, value }) => {
-      expect(weatherList.getByText(value)).toBeInTheDocument();
+      expect(weather.getByText(value)).toBeInTheDocument();
       expect(
-        weatherList.getByText(w.metrics[id as keyof typeof w.metrics]),
+        weather.getByText(w.metrics[id as keyof typeof w.metrics]),
       ).toBeInTheDocument();
     });
+  });
+
+  it("should list today's confirmed events with start time and venue", () => {
+    const event = VIBE_EVENTS[0];
+
+    renderWithIntl(<HeroSection todayEvents={[event]} />);
+
+    const today = within(screen.getByRole("region", { name: w.title }));
+
+    expect(today.getByText(event.title)).toBeInTheDocument();
+    expect(today.getByText(event.time)).toBeInTheDocument();
+    expect(
+      today.getByText(event.venue?.name ?? event.location),
+    ).toBeInTheDocument();
+  });
+
+  it("should show the empty message when there are no events today", () => {
+    renderWithIntl(<HeroSection />);
+
+    expect(screen.getByText(w.empty)).toBeInTheDocument();
   });
 });

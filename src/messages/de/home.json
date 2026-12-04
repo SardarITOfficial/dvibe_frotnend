@@ -54,7 +54,8 @@
       "sunset": "Sonnenuntergang",
       "wind": "Wind",
       "sea": "Meer"
-    }
+    },
+    "empty": "Heute sind noch keine bestätigten Veranstaltungen geplant."
   },
   "Flavours": {
     "eyebrow": "Aromen von Kap Verde",
@@ -297,5 +298,11 @@
     "description": "Entdecke die Aromen, die Musik, die Menschen und die Orte, die Kap Verde unvergesslich machen.",
     "primaryCta": "Mindelo entdecken",
     "secondaryCta": "Den Vibe entdecken"
+  },
+  "Weekend": {
+    "title": "Dieses Wochenende in Mindelo",
+    "description": "Bestätigte Veranstaltungen für Samstag und Sonntag.",
+    "empty": "Dieses Wochenende gibt es noch keine bestätigten Veranstaltungen.",
+    "cta": "Alle Veranstaltungen ansehen"
   }
 }

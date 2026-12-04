@@ -54,7 +54,8 @@
       "sunset": "Sunset",
       "wind": "Wind",
       "sea": "Sea"
-    }
+    },
+    "empty": "No confirmed events today yet."
   },
   "Flavours": {
     "eyebrow": "Flavours of Cape Verde",
@@ -297,5 +298,11 @@
     "description": "Discover the flavours, music, people and places that make Cape Verde unforgettable.",
     "primaryCta": "Explore Mindelo",
     "secondaryCta": "Discover the Vibe"
+  },
+  "Weekend": {
+    "title": "This Weekend in Mindelo",
+    "description": "Confirmed events for Saturday and Sunday.",
+    "empty": "No confirmed events this weekend yet.",
+    "cta": "See all events"
   }
 }

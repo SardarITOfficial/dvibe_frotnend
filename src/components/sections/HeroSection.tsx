@@ -5,7 +5,12 @@ import HeroSearchForm from "@/components/sections/HeroSearchForm";
 import { Button } from "@/components/ui/Button";
 import { HERO_CONFIG } from "@/mocks/hero";
 import TodayInMindelo from "@/components/sections/TodayInMindelo";
-export default function HeroSection() {
+import type { VibeEvent } from "@/mocks/vibeEvents";
+type HeroSectionProps = {
+  todayEvents?: VibeEvent[];
+};
+
+export default function HeroSection({ todayEvents = [] }: HeroSectionProps) {
   const t = useTranslations("Hero");
 
   const { image, categories } = HERO_CONFIG;
@@ -73,7 +78,7 @@ export default function HeroSection() {
           </div>
 
           <div className="mt-5 lg:mt-8">
-            <TodayInMindelo />
+            <TodayInMindelo events={todayEvents} />
           </div>
         </div>
       </div>

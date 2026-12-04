@@ -54,7 +54,8 @@
       "sunset": "Puesta de sol",
       "wind": "Viento",
       "sea": "Mar"
-    }
+    },
+    "empty": "Aún no hay eventos confirmados hoy."
   },
   "Flavours": {
     "eyebrow": "Sabores de Cabo Verde",
@@ -297,5 +298,11 @@
     "description": "Descubre los sabores, la música, la gente y los lugares que hacen inolvidable a Cabo Verde.",
     "primaryCta": "Explorar Mindelo",
     "secondaryCta": "Descubrir el vibe"
+  },
+  "Weekend": {
+    "title": "Este fin de semana en Mindelo",
+    "description": "Eventos confirmados para el sábado y el domingo.",
+    "empty": "Aún no hay eventos confirmados este fin de semana.",
+    "cta": "Ver todos los eventos"
   }
 }

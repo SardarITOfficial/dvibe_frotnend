@@ -54,7 +54,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
     title: "Morna Night by the Bay",
     description:
       "An evening of traditional morna with local musicians, right by the water. Arrive early for a table with a view of the bay.",
-    date: "2026-11-21",
+    date: "2026-12-04",
     location: "Mindelo",
     time: "21:00",
     image: "/image/vibe/live-music.jpg",
@@ -109,7 +109,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
     title: "Acoustic Sessions",
     description:
       "Relaxed acoustic sets from island artists in an intimate setting, perfect for a quiet night out.",
-    date: "2026-11-22",
+    date: "2026-12-05",
     location: "Laginha",
     time: "20:00",
     image: "/image/vibe/live-music.jpg",
@@ -164,7 +164,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
     title: "Waterfront Street Market",
     description:
       "Local crafts, fresh snacks and live street performers along the Mindelo waterfront.",
-    date: "2026-11-25",
+    date: "2026-12-06",
     location: "Mindelo",
     time: "10:00",
     image: "/image/vibe/events.png",
@@ -214,7 +214,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
     title: "Rooftop Party",
     description:
       "Cocktails, DJs and open-air dancing above the city lights of Mindelo.",
-    date: "2026-11-27",
+    date: "2026-12-11",
     location: "Mindelo",
     time: "23:00",
     image: "/image/vibe/nightlife.jpg",
@@ -264,8 +264,8 @@ export const VIBE_EVENTS: VibeEvent[] = [
     title: "Beach Festival",
     description:
       "A full afternoon of music, food stalls and games on the sand, with the sunset as the finale.",
-    date: "2026-11-28",
-    endDate: "2026-11-29",
+    date: "2026-12-12",
+    endDate: "2026-12-13",
     location: "Baía das Gatas",
     time: "16:00",
     image: "/image/vibe/events.png",

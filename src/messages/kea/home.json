@@ -54,7 +54,8 @@
       "sunset": "Pô di sol",
       "wind": "Bentu",
       "sea": "Mar"
-    }
+    },
+    "empty": "Ainda ka tem evento konfirmadu oji."
   },
   "Flavours": {
     "eyebrow": "Sabor di Kabu Verdi",
@@ -297,5 +298,11 @@
     "description": "Diskubri sabor, músika, djenti i lugar ki ta faze Kabu Verdi inskesível.",
     "primaryCta": "Diskubri Mindelu",
     "secondaryCta": "Diskubri vibe"
+  },
+  "Weekend": {
+    "title": "Es Fin di Simana na Mindelo",
+    "description": "Evento konfirmadu pa sabadu ku domingu.",
+    "empty": "Ainda ka tem evento konfirmadu es fin di simana.",
+    "cta": "Odja tudu evento"
   }
 }

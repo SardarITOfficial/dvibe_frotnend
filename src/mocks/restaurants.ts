@@ -1,8 +1,11 @@
+import type { CityId } from "@/types/location";
+
 export type RestaurantService = "takeaway" | "reservation";
 
 export type RestaurantItem = {
   id: string;
   name: string;
+  city: CityId;
   location: string;
   area: string;
   cuisines: string[];
@@ -25,6 +28,7 @@ export const RESTAURANTS_CONFIG = {
     {
       id: "pizzar",
       name: "PIZZAR",
+      city: "mindelo",
       location: "Chã de Alecrim, Mindelo",
       area: "mindelo",
       cuisines: ["pizza"],
@@ -40,6 +44,7 @@ export const RESTAURANTS_CONFIG = {
     {
       id: "monte-cara",
       name: "Pizzaria Monte Cara",
+      city: "mindelo",
       location: "Monte cara, Mindelo",
       area: "mindelo",
       cuisines: ["pizza", "cape-verdean"],
@@ -55,6 +60,7 @@ export const RESTAURANTS_CONFIG = {
     {
       id: "casa-tchicau",
       name: "Casa Tchicau",
+      city: "mindelo",
       location: "Cape Verde, Mindelo",
       area: "mindelo",
       cuisines: ["cape-verdean", "breakfast"],
@@ -70,6 +76,7 @@ export const RESTAURANTS_CONFIG = {
     {
       id: "cantinho-do-mar",
       name: "Cantinho do Mar",
+      city: "mindelo",
       location: "Fonte Filipe, Mindelo",
       area: "mindelo",
       cuisines: ["cape-verdean"],
@@ -85,6 +92,7 @@ export const RESTAURANTS_CONFIG = {
     {
       id: "pao-quente",
       name: "Pão Quente",
+      city: "mindelo",
       location: "Rua de Lisboa, Mindelo",
       area: "mindelo",
       cuisines: ["breakfast"],
@@ -100,6 +108,7 @@ export const RESTAURANTS_CONFIG = {
     {
       id: "forno-da-praca",
       name: "Forno da Praça",
+      city: "mindelo",
       location: "Praça Nova, Mindelo",
       area: "mindelo",
       cuisines: ["pizza", "cape-verdean"],

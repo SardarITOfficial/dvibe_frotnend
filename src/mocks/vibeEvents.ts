@@ -1,3 +1,5 @@
+import type { CityId } from "@/types/location";
+
 export type VibeCategoryId = "live-music" | "events" | "nightlife";
 
 export type VibeVenue = {
@@ -29,6 +31,7 @@ export type VibeBooking = {
 export type VibeEvent = {
   id: string;
   category: VibeCategoryId;
+  city: CityId;
   title: string;
   description: string;
   date: string;
@@ -47,6 +50,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
   {
     id: "morna-night",
     category: "live-music",
+    city: "mindelo",
     title: "Morna Night by the Bay",
     description:
       "An evening of traditional morna with local musicians, right by the water. Arrive early for a table with a view of the bay.",
@@ -101,6 +105,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
   {
     id: "acoustic-sessions",
     category: "live-music",
+    city: "mindelo",
     title: "Acoustic Sessions",
     description:
       "Relaxed acoustic sets from island artists in an intimate setting, perfect for a quiet night out.",
@@ -111,8 +116,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
     venue: {
       name: "Laginha Courtyard",
       address: "Praia da Laginha, Mindelo, São Vicente",
-      mapUrl:
-        "https://www.google.com/maps/search/?api=1&query=Laginha+Mindelo",
+      mapUrl: "https://www.google.com/maps/search/?api=1&query=Laginha+Mindelo",
     },
     tickets: [
       {
@@ -129,7 +133,8 @@ export const VIBE_EVENTS: VibeEvent[] = [
     highlights: [
       {
         title: "Island Artists",
-        description: "Unplugged sets from singers and guitarists of São Vicente.",
+        description:
+          "Unplugged sets from singers and guitarists of São Vicente.",
       },
       {
         title: "Intimate Setting",
@@ -155,6 +160,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
   {
     id: "street-market",
     category: "events",
+    city: "mindelo",
     title: "Waterfront Street Market",
     description:
       "Local crafts, fresh snacks and live street performers along the Mindelo waterfront.",
@@ -204,6 +210,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
   {
     id: "rooftop-party",
     category: "nightlife",
+    city: "mindelo",
     title: "Rooftop Party",
     description:
       "Cocktails, DJs and open-air dancing above the city lights of Mindelo.",
@@ -253,6 +260,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
   {
     id: "beach-festival",
     category: "events",
+    city: "mindelo",
     title: "Beach Festival",
     description:
       "A full afternoon of music, food stalls and games on the sand, with the sunset as the finale.",
@@ -300,6 +308,7 @@ export const VIBE_EVENTS: VibeEvent[] = [
   {
     id: "dj-night",
     category: "nightlife",
+    city: "mindelo",
     title: "DJ Night",
     description:
       "Resident DJs keep the dance floor going until the early hours.",

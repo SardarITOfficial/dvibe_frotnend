@@ -7,6 +7,7 @@ import {
   LuUtensils,
 } from "react-icons/lu";
 
+import { CITY_IDS, DEFAULT_CITY } from "@/constants/locations";
 import { FEATURES } from "@/constants/features";
 
 type HeroCategory = {
@@ -18,7 +19,7 @@ type HeroCategory = {
 
 const HERO_CATEGORIES = [
   { id: "restaurants", href: "/restaurants", icon: LuUtensils },
-  { id: "events", href: "/events", icon: LuMusic },
+  { id: "events", href: "/vibe", icon: LuMusic },
   { id: "sunset-spots", href: "/sunset-spots", icon: LuSunset },
   { id: "taxi", href: "/taxi", icon: LuCarTaxiFront },
   {
@@ -34,11 +35,11 @@ export const HERO_CONFIG = {
     src: "/heroImage.jpg",
   },
   search: {
-    action: "/explore",
-    locationName: "location",
+    action: "/restaurants",
+    locationName: "city",
     inputName: "q",
-    defaultLocation: "mindelo",
-    locations: ["mindelo", "laginha", "calhau", "baia-das-gatas", "salamansa"],
+    defaultLocation: DEFAULT_CITY,
+    locations: CITY_IDS,
   },
   categories: HERO_CATEGORIES.filter(({ enabled = true }) => enabled),
 };

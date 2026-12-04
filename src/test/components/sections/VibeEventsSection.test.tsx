@@ -102,4 +102,16 @@ describe("VibeEventsSection", () => {
       ).toBe(true);
     });
   });
+  it("should show the empty message for a city without events", () => {
+    renderWithIntl(
+      <VibeEventsSection
+        category="all"
+        time="upcoming"
+        today="2026-11-01"
+        city="praia"
+      />,
+    );
+
+    expect(screen.getByText(messages.Vibe.page.empty)).toBeInTheDocument();
+  });
 });

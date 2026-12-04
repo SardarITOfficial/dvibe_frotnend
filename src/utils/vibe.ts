@@ -1,5 +1,6 @@
 import type { VibeCategoryId, VibeEvent } from "@/mocks/vibeEvents";
-
+import { DEFAULT_CITY } from "@/constants/locations";
+import type { CityId } from "@/types/location";
 export type VibeFilter = VibeCategoryId | "all";
 export type VibeTimeFilter =
   | "today"
@@ -122,8 +123,16 @@ export function filterVibeEvents(
     );
 }
 
-export function buildVibeHref({ category, time }: VibeQuery): string {
+export function buildVibeHref({
+  category,
+  time,
+  city = DEFAULT_CITY,
+}: VibeQuery & { city?: CityId }): string {
   const params = new URLSearchParams();
+
+  if (city !== DEFAULT_CITY) {
+    params.set("city", city);
+  }
 
   if (category !== "all") {
     params.set("category", category);
@@ -144,7 +153,6 @@ export function getVibeEventById(
 ): VibeEvent | undefined {
   return events.find((event) => event.id === id);
 }
-
 
 const CAPE_VERDE_UTC_OFFSET = "-01:00";
 

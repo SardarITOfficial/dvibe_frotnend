@@ -4,6 +4,7 @@ import { setRequestLocale } from "next-intl/server";
 import VibeEventsSection from "@/components/sections/VibeEventsSection";
 import VibeHero from "@/components/sections/VibeHero";
 import { buildMetadata } from "@/lib/i18n/metadata";
+import { parseCity } from "@/utils/location";
 import {
   getVibeToday,
   parseVibeFilter,
@@ -15,6 +16,7 @@ type VibePageProps = Readonly<{
   searchParams: Promise<{
     category?: string | string[];
     when?: string | string[];
+    city?: string | string[];
   }>;
 }>;
 
@@ -31,7 +33,7 @@ export default async function VibePage({
   searchParams,
 }: VibePageProps) {
   const { locale } = await params;
-  const { category, when } = await searchParams;
+  const { category, when, city } = await searchParams;
   setRequestLocale(locale);
 
   return (
@@ -41,6 +43,7 @@ export default async function VibePage({
         category={parseVibeFilter(category)}
         time={parseVibeTimeFilter(when)}
         today={getVibeToday()}
+        city={parseCity(city)}
       />
     </main>
   );

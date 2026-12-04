@@ -223,7 +223,7 @@ describe("getVibeCountdown", () => {
   const start = getVibeEventStart("2026-11-21", "21:00");
 
   it("should split the remaining time into units", () => {
-    const now = start - ((86400 + 2 * 3600 + 3 * 60 + 4) * 1000);
+    const now = start - (86400 + 2 * 3600 + 3 * 60 + 4) * 1000;
 
     expect(getVibeCountdown(start, now)).toEqual({
       days: 1,
@@ -236,5 +236,18 @@ describe("getVibeCountdown", () => {
   it("should return null once the event has started", () => {
     expect(getVibeCountdown(start, start)).toBeNull();
     expect(getVibeCountdown(start, start + 1000)).toBeNull();
+  });
+});
+describe("buildVibeHref with a city", () => {
+  it("should leave the default city out of the URL", () => {
+    expect(
+      buildVibeHref({ category: "all", time: "upcoming", city: "mindelo" }),
+    ).toBe("/vibe");
+  });
+
+  it("should add a non-default city and keep the other filters", () => {
+    expect(
+      buildVibeHref({ category: "nightlife", time: "weekend", city: "praia" }),
+    ).toBe("/vibe?city=praia&category=nightlife&when=weekend");
   });
 });

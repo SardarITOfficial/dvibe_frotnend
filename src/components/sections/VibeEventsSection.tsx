@@ -3,7 +3,10 @@ import { useTranslations } from "next-intl";
 import VibeEventCard from "@/components/sections/VibeEventCard";
 import VibeFilters from "@/components/sections/VibeFilters";
 import VibeTimeFilters from "@/components/sections/VibeTimeFilters";
+import { DEFAULT_CITY } from "@/constants/locations";
 import { VIBE_EVENTS } from "@/mocks/vibeEvents";
+import type { CityId } from "@/types/location";
+import { filterByCity } from "@/utils/location";
 import {
   filterVibeEvents,
   type VibeFilter,
@@ -14,15 +17,21 @@ type VibeEventsSectionProps = {
   category: VibeFilter;
   time: VibeTimeFilter;
   today: string;
+  city?: CityId;
 };
 
 export default function VibeEventsSection({
   category,
   time,
   today,
+  city = DEFAULT_CITY,
 }: VibeEventsSectionProps) {
   const t = useTranslations("Vibe");
-  const events = filterVibeEvents(VIBE_EVENTS, { category, time, today });
+  const events = filterVibeEvents(filterByCity(VIBE_EVENTS, city), {
+    category,
+    time,
+    today,
+  });
 
   return (
     <section
@@ -38,8 +47,13 @@ export default function VibeEventsSection({
             {t("page.eventsTitle")}
           </h2>
           <div className="flex flex-col gap-4">
-            <VibeFilters active={category} time={time} />
-            <VibeTimeFilters active={time} category={category} today={today} />
+            <VibeFilters active={category} time={time} city={city} />
+            <VibeTimeFilters
+              active={time}
+              category={category}
+              today={today}
+              city={city}
+            />
           </div>
         </div>
 

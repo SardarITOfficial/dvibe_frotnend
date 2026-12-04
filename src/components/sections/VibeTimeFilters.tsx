@@ -1,5 +1,6 @@
 import { useFormatter, useTranslations } from "next-intl";
-
+import { DEFAULT_CITY } from "@/constants/locations";
+import type { CityId } from "@/types/location";
 import { Link } from "@/lib/i18n/navigation";
 import {
   VIBE_DATE_FORMAT,
@@ -16,12 +17,14 @@ type VibeTimeFiltersProps = {
   active: VibeTimeFilter;
   category: VibeFilter;
   today: string;
+  city?: CityId;
 };
 
 export default function VibeTimeFilters({
   active,
   category,
   today,
+  city = DEFAULT_CITY,
 }: VibeTimeFiltersProps) {
   const t = useTranslations("Vibe.page.time");
   const format = useFormatter();
@@ -53,7 +56,7 @@ export default function VibeTimeFilters({
           return (
             <li key={filter}>
               <Link
-                href={buildVibeHref({ category, time: filter })}
+                href={buildVibeHref({ category, time: filter, city })}
                 aria-current={isActive ? "page" : undefined}
                 className={`flex min-w-32 flex-col rounded-xl border px-4 py-2 transition-opacity hover:opacity-80 ${
                   isActive

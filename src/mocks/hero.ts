@@ -36,14 +36,8 @@ export const HERO_CONFIG = {
   search: {
     action: "/explore",
     locationName: "location",
-    inputName: "q",
-    locations: [
-      "mindelo",
-      "laginha",
-      "calhau",
-      "baia-das-gatas",
-      "salamansa",
-    ],
+    defaultLocation: "mindelo",
+    locations: ["mindelo", "laginha", "calhau", "baia-das-gatas", "salamansa"],
   },
   categories: HERO_CATEGORIES.filter(({ enabled = true }) => enabled),
 };

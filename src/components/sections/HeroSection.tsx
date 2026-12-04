@@ -4,7 +4,7 @@ import { useTranslations } from "next-intl";
 import HeroSearchForm from "@/components/sections/HeroSearchForm";
 import { Button } from "@/components/ui/Button";
 import { HERO_CONFIG } from "@/mocks/hero";
-
+import TodayInMindelo from "@/components/sections/TodayInMindelo";
 export default function HeroSection() {
   const t = useTranslations("Hero");
 
@@ -64,16 +64,16 @@ export default function HeroSection() {
               {categories.map(({ id, href, icon: Icon }) => (
                 <li key={id} className="shrink-0">
                   <Button href={href} variant="outline" size="md">
-                    <Icon
-                      size={16}
-                      strokeWidth={1.5}
-                      className="text-accent"
-                    />
+                    <Icon size={16} strokeWidth={1.5} className="text-accent" />
                     {t(`categories.${id}`)}
                   </Button>
                 </li>
               ))}
             </ul>
+          </div>
+
+          <div className="mt-5 lg:mt-8">
+            <TodayInMindelo />
           </div>
         </div>
       </div>

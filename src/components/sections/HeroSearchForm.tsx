@@ -54,6 +54,7 @@ export default function HeroSearchForm() {
             aria-label={t("search.locationLabel")}
             placeholder={t("search.locationPlaceholder")}
             options={locations}
+            defaultValue={search.defaultLocation}
             variant="bare"
             icon={<FiMapPin size={16} strokeWidth={1.5} />}
             onChange={clearAllErrors}

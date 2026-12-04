@@ -1,7 +1,6 @@
 import { useTranslations } from "next-intl";
 
 import CategorySlider from "@/components/sections/CategorySlider";
-import TodayInMindelo from "@/components/sections/TodayInMindelo";
 import { CATEGORIES_CONFIG } from "@/mocks/categories";
 
 export default function CategoriesSection() {
@@ -25,7 +24,6 @@ export default function CategoriesSection() {
           nextLabel={t("slider.nextLabel")}
           categories={categories}
         />
-        <TodayInMindelo />
       </div>
     </section>
   );

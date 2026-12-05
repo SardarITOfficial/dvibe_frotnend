@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type ButtonVariant = "accent" | "soft" | "glass" | "outline";
+type ButtonVariant = "accent" | "soft" | "glass" | "outline" | "danger";
 type ButtonSize = "sm" | "md" | "lg" | "icon-wide";
 
 type ButtonAsButtonProps = ComponentProps<"button"> & {
@@ -38,6 +38,10 @@ const VARIANT_CLASSES: Record<
   },
   outline: {
     look: "border-2 border-accent bg-background/54 text-accent",
+    lgSpacing: "px-6 py-3 text-base font-medium",
+  },
+  danger: {
+    look: "bg-danger text-background",
     lgSpacing: "px-6 py-3 text-base font-medium",
   },
 };

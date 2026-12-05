@@ -6,3 +6,4 @@ export * from "./partner";
 export * from "./partnerRestaurant";
 export * from "./restaurant";
 export * from "./partnerMenu";
+export * from "./admin";

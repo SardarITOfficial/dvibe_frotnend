@@ -1,0 +1,118 @@
+"use client";
+
+import { useRef, useState, type ChangeEvent } from "react";
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { FiImage, FiUpload } from "react-icons/fi";
+
+import { Button } from "@/components/ui/Button";
+import { Input } from "@/components/ui/Input";
+import { IMAGE_ACCEPT } from "@/constants/admin";
+import { uploadAdminImage } from "@/lib/api/adminUploads";
+import { ApiError } from "@/lib/api/partnerClient";
+import { isImageReference } from "@/utils/admin";
+
+type AdminImageFieldProps = {
+  defaultValue?: string | null;
+  error?: string;
+  onChange: () => void;
+};
+
+export default function AdminImageField({
+  defaultValue,
+  error,
+  onChange,
+}: AdminImageFieldProps) {
+  const t = useTranslations("Admin");
+  const fileInput = useRef<HTMLInputElement>(null);
+  const [value, setValue] = useState(defaultValue ?? "");
+  const [isUploading, setIsUploading] = useState(false);
+  const [uploadError, setUploadError] = useState("");
+
+  const message = error ?? uploadError;
+
+  function updateValue(next: string) {
+    setValue(next);
+    setUploadError("");
+    onChange();
+  }
+
+  async function handleFile(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+    event.target.value = "";
+
+    if (!file) return;
+
+    setIsUploading(true);
+    setUploadError("");
+
+    try {
+      const { url } = await uploadAdminImage(file);
+      updateValue(url);
+    } catch (failure) {
+      const isTooLarge = failure instanceof ApiError && failure.status === 413;
+
+      setUploadError(t(isTooLarge ? "image.tooLarge" : "image.uploadFailed"));
+    } finally {
+      setIsUploading(false);
+    }
+  }
+
+  return (
+    <div className="flex flex-col gap-1.5">
+      <label htmlFor="field-image" className="text-sm font-medium text-charcoal">
+        {t("fields.image")}
+      </label>
+      <Input
+        id="field-image"
+        name="image"
+        variant="bare"
+        icon={<FiImage size={16} strokeWidth={1.5} />}
+        wrapperClassName={[
+          "h-12 rounded-xl border bg-background px-4 transition-colors focus-within:border-accent",
+          message ? "border-danger" : "border-border",
+        ].join(" ")}
+        value={value}
+        aria-invalid={Boolean(message)}
+        onChange={(event) => updateValue(event.target.value)}
+      />
+
+      <div className="flex flex-wrap items-center gap-3">
+        <Button
+          type="button"
+          variant="soft"
+          size="sm"
+          disabled={isUploading}
+          onClick={() => fileInput.current?.click()}
+        >
+          <FiUpload size={14} aria-hidden />
+          {isUploading ? t("image.uploading") : t("image.upload")}
+        </Button>
+        <input
+          ref={fileInput}
+          type="file"
+          accept={IMAGE_ACCEPT}
+          hidden
+          aria-label={t("image.upload")}
+          onChange={handleFile}
+        />
+        {isImageReference(value) && (
+          <Image
+            src={value}
+            alt=""
+            width={96}
+            height={54}
+            unoptimized
+            className="h-14 w-24 rounded-lg object-cover"
+          />
+        )}
+      </div>
+
+      {message && (
+        <p role="alert" className="text-sm font-medium text-danger">
+          {message}
+        </p>
+      )}
+    </div>
+  );
+}

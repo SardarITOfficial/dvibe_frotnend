@@ -31,7 +31,7 @@ describe("VibeEventsSection", () => {
     renderWithIntl(
       <VibeEventsSection
         allEvents={VIBE_EVENTS}
-        category="all"
+        category="events"
         time="upcoming"
         today={TODAY}
       />,
@@ -51,7 +51,7 @@ describe("VibeEventsSection", () => {
       <VibeEventsSection
         allEvents={VIBE_EVENTS}
         category="all"
-        time="upcoming"
+        time="today"
         today={TODAY}
       />,
     );
@@ -67,7 +67,12 @@ describe("VibeEventsSection", () => {
 
   it("should render the empty message when nothing matches", () => {
     renderWithIntl(
-      <VibeEventsSection category="nightlife" time="today" today={TODAY} />,
+      <VibeEventsSection
+        allEvents={VIBE_EVENTS}
+        category="nightlife"
+        time="today"
+        today={TODAY}
+      />,
     );
 
     expect(screen.getByText(t.page.empty)).toBeInTheDocument();
@@ -75,7 +80,12 @@ describe("VibeEventsSection", () => {
 
   it("should mark the active category and time filters", () => {
     renderWithIntl(
-      <VibeEventsSection category="events" time="weekend" today={TODAY} />,
+      <VibeEventsSection
+        allEvents={VIBE_EVENTS}
+        category="events"
+        time="weekend"
+        today={TODAY}
+      />,
     );
 
     expect(
@@ -91,7 +101,12 @@ describe("VibeEventsSection", () => {
 
   it("should keep the selected category in the time filter links", () => {
     renderWithIntl(
-      <VibeEventsSection category="events" time="upcoming" today={TODAY} />,
+      <VibeEventsSection
+        allEvents={VIBE_EVENTS}
+        category="events"
+        time="upcoming"
+        today={TODAY}
+      />,
     );
 
     expect(
@@ -103,7 +118,12 @@ describe("VibeEventsSection", () => {
 
   it("should link every event card to its event page", () => {
     renderWithIntl(
-      <VibeEventsSection category="all" time="upcoming" today={TODAY} />,
+      <VibeEventsSection
+        allEvents={VIBE_EVENTS}
+        category="all"
+        time="upcoming"
+        today={TODAY}
+      />,
     );
 
     const links = screen.getAllByRole("link", {
@@ -117,9 +137,11 @@ describe("VibeEventsSection", () => {
       ).toBe(true);
     });
   });
+
   it("should show the empty message for a city without events", () => {
     renderWithIntl(
       <VibeEventsSection
+        allEvents={VIBE_EVENTS}
         category="all"
         time="upcoming"
         today="2026-11-01"

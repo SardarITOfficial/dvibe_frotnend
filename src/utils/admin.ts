@@ -1,0 +1,125 @@
+import {
+  EVENT_CATEGORY_IDS,
+  EVENT_STATUS_IDS,
+  SUNSET_STATUS_IDS,
+} from "@/constants/admin";
+import type {
+  AdminEvent,
+  AdminEventInput,
+  AdminSunsetSpotInput,
+} from "@/types";
+
+export type TicketRow = { name: string; price: string; description: string };
+export type HighlightRow = { title: string; description: string };
+export type PolicyRow = { title: string; text: string };
+
+export type EventRows = {
+  tickets: TicketRow[];
+  highlights: HighlightRow[];
+  policy: PolicyRow[];
+};
+
+export const EMPTY_TICKET: TicketRow = { name: "", price: "", description: "" };
+export const EMPTY_HIGHLIGHT: HighlightRow = { title: "", description: "" };
+export const EMPTY_POLICY: PolicyRow = { title: "", text: "" };
+
+export const EMPTY_EVENT_LISTS: Pick<
+  AdminEvent,
+  "tickets" | "highlights" | "policy"
+> = { tickets: [], highlights: [], policy: [] };
+
+const readText = (data: FormData, name: string) =>
+  String(data.get(name) ?? "").trim();
+
+const readOptional = (data: FormData, name: string) =>
+  readText(data, name) || null;
+
+export function isImageReference(value: string): boolean {
+  return value.startsWith("/") || /^https?:\/\//i.test(value);
+}
+
+export function toEventRows({
+  tickets,
+  highlights,
+  policy,
+}: Pick<AdminEvent, "tickets" | "highlights" | "policy">): EventRows {
+  return {
+    tickets: tickets.map(({ name, price, description }) => ({
+      name,
+      price,
+      description: description ?? "",
+    })),
+    highlights,
+    policy,
+  };
+}
+
+function buildTickets(rows: TicketRow[]): AdminEventInput["tickets"] {
+  return rows
+    .filter(({ name, price }) => name.trim() || price.trim())
+    .map(({ name, price, description }) => ({
+      name: name.trim(),
+      price: price.trim(),
+      ...(description.trim() ? { description: description.trim() } : {}),
+    }));
+}
+
+function buildHighlights(rows: HighlightRow[]): AdminEventInput["highlights"] {
+  return rows
+    .filter(({ title, description }) => title.trim() || description.trim())
+    .map(({ title, description }) => ({
+      title: title.trim(),
+      description: description.trim(),
+    }));
+}
+
+function buildPolicy(rows: PolicyRow[]): AdminEventInput["policy"] {
+  return rows
+    .filter(({ title, text }) => title.trim() || text.trim())
+    .map(({ title, text }) => ({ title: title.trim(), text: text.trim() }));
+}
+
+export function buildEventPayload(
+  data: FormData,
+  rows: EventRows,
+): AdminEventInput {
+  const category = readText(data, "category");
+  const status = readText(data, "status");
+
+  return {
+    title: readText(data, "title"),
+    description: readOptional(data, "description"),
+    location: readText(data, "location"),
+    eventDate: readText(data, "eventDate"),
+    endDate: readOptional(data, "endDate"),
+    startTime: readText(data, "startTime"),
+    endTime: readOptional(data, "endTime"),
+    image: readOptional(data, "image"),
+    category: EVENT_CATEGORY_IDS.find((id) => id === category) ?? "EVENTS",
+    city: readText(data, "city"),
+    venueName: readOptional(data, "venueName"),
+    venueAddress: readOptional(data, "venueAddress"),
+    venueMapUrl: readOptional(data, "venueMapUrl"),
+    bookingWhatsapp: readOptional(data, "bookingWhatsapp"),
+    tickets: buildTickets(rows.tickets),
+    highlights: buildHighlights(rows.highlights),
+    policy: buildPolicy(rows.policy),
+    status: EVENT_STATUS_IDS.find((id) => id === status) ?? "PUBLISHED",
+  };
+}
+
+export function buildSunsetSpotPayload(data: FormData): AdminSunsetSpotInput {
+  const status = readText(data, "status");
+  const sortOrder = readText(data, "sortOrder");
+
+  return {
+    name: readText(data, "name"),
+    description: readOptional(data, "description"),
+    location: readText(data, "location"),
+    bestTime: readText(data, "bestTime"),
+    image: readText(data, "image"),
+    mapUrl: readText(data, "mapUrl"),
+    status: SUNSET_STATUS_IDS.find((id) => id === status) ?? "PUBLISHED",
+    sortOrder: sortOrder === "" ? 0 : Number(sortOrder),
+  };
+}

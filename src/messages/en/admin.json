@@ -1,0 +1,134 @@
+{
+  "Admin": {
+    "nav": {
+      "dashboard": "Dashboard",
+      "events": "Events",
+      "sunsetSpots": "Sunset spots"
+    },
+    "shell": {
+      "title": "DVIBE Admin",
+      "logout": "Log out",
+      "openMenu": "Open menu",
+      "closeMenu": "Close menu",
+      "loading": "Loading..."
+    },
+    "login": {
+      "title": "Admin login",
+      "description": "Sign in to manage DVIBE content.",
+      "submit": "Log in"
+    },
+    "dashboard": {
+      "title": "Dashboard",
+      "description": "Choose what you would like to manage.",
+      "events": "Create and edit the events shown on the Vibe page.",
+      "sunsetSpots": "Create and edit the spots shown on the Sunset spots page."
+    },
+    "events": {
+      "title": "Events",
+      "description": "Manage the events shown on the Vibe page.",
+      "add": "Add event",
+      "addTitle": "Add event",
+      "editTitle": "Edit event",
+      "empty": "No events yet.",
+      "confirmDelete": "Delete this event? This cannot be undone."
+    },
+    "sunsetSpots": {
+      "title": "Sunset spots",
+      "description": "Manage the spots shown on the Sunset spots page.",
+      "add": "Add sunset spot",
+      "addTitle": "Add sunset spot",
+      "editTitle": "Edit sunset spot",
+      "empty": "No sunset spots yet.",
+      "confirmDelete": "Delete this sunset spot? This cannot be undone."
+    },
+    "fields": {
+      "email": "Email address",
+      "password": "Password",
+      "title": "Title",
+      "name": "Name",
+      "description": "Description",
+      "location": "Location",
+      "category": "Category",
+      "city": "City",
+      "eventDate": "Start date",
+      "endDate": "End date (optional)",
+      "startTime": "Start time",
+      "endTime": "End time (optional)",
+      "bestTime": "Best time (sunset)",
+      "image": "Image URL or upload",
+      "venueName": "Venue name",
+      "venueAddress": "Venue address",
+      "venueMapUrl": "Venue map link",
+      "mapUrl": "Map link",
+      "bookingWhatsapp": "Booking WhatsApp number",
+      "ticketName": "Ticket name",
+      "ticketPrice": "Price (for example 500 CVE)",
+      "ticketDescription": "Description (optional)",
+      "itemTitle": "Title",
+      "itemDescription": "Description",
+      "policyText": "Text",
+      "sortOrder": "Sort order",
+      "status": "Status"
+    },
+    "sections": {
+      "tickets": "Tickets",
+      "highlights": "Highlights",
+      "policy": "Policy"
+    },
+    "repeater": {
+      "addTicket": "Add ticket",
+      "addHighlight": "Add highlight",
+      "addPolicy": "Add policy term",
+      "remove": "Remove"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Live music",
+      "EVENTS": "Events",
+      "NIGHTLIFE": "Nightlife"
+    },
+    "cities": { "mindelo": "Mindelo", "praia": "Praia" },
+    "statuses": {
+      "PUBLISHED": "Published",
+      "DRAFT": "Draft",
+      "CANCELLED": "Cancelled"
+    },
+    "image": {
+      "upload": "Upload image",
+      "uploading": "Uploading...",
+      "tooLarge": "The image is too large (maximum 5 MB).",
+      "uploadFailed": "The image could not be uploaded."
+    },
+    "errors": {
+      "email": "Enter a valid email address.",
+      "password": "Enter your password.",
+      "invalidCredentials": "Incorrect email or password.",
+      "forbidden": "This account does not have admin access.",
+      "generic": "Something went wrong. Please try again.",
+      "title": "Enter a title.",
+      "name": "Enter a name.",
+      "location": "Enter a location.",
+      "eventDate": "Choose a start date.",
+      "endDate": "The end date cannot be before the start date.",
+      "startTime": "Enter a start time.",
+      "endTime": "Enter a valid end time.",
+      "bestTime": "Enter a valid time.",
+      "image": "Enter an image URL or upload an image.",
+      "venueName": "Fill in the venue name, address and map link together, or leave all three empty.",
+      "venueMapUrl": "Enter a valid link.",
+      "mapUrl": "Enter a valid link.",
+      "bookingWhatsapp": "Enter a valid phone number.",
+      "tickets": "Every ticket needs a name and a price.",
+      "highlights": "Every highlight needs a title and a description.",
+      "policy": "Every policy term needs a title and a text.",
+      "sortOrder": "Enter a whole number, 0 or higher."
+    },
+    "loading": "Loading...",
+    "loadFailed": "The data could not be loaded.",
+    "retry": "Try again",
+    "edit": "Edit",
+    "delete": "Delete",
+    "save": "Save",
+    "cancel": "Cancel",
+    "close": "Close"
+  }
+}

@@ -33,6 +33,11 @@
     "dashboard": {
       "title": "Panel",
       "description": "Elige lo que quieres gestionar."
+    },
+    "forbidden": {
+      "title": "Acceso denegado",
+      "description": "Has iniciado sesión, pero tu cuenta no tiene permiso para usar el portal de socios.",
+      "home": "Volver al inicio"
     }
   }
 }

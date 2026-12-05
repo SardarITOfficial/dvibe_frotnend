@@ -7,7 +7,7 @@ import { FiLock, FiMail } from "react-icons/fi";
 import FormField from "@/components/common/FormField";
 import { Button } from "@/components/ui/Button";
 import { useFormErrors } from "@/hooks/useFormErrors";
-import { getPartnerSession, partnerLogin, partnerLogout } from "@/lib/api/partnerAuth";
+import { getPartnerSession, partnerLogin } from "@/lib/api/partnerAuth";
 import { ApiError } from "@/lib/api/partnerClient";
 import { useRouter } from "@/lib/i18n/navigation";
 import { getInvalidFields } from "@/utils/validation";
@@ -53,12 +53,8 @@ export default function PartnerLoginForm() {
       await partnerLogin(values);
       const session = await getPartnerSession();
 
-      if (session !== "authenticated") {
-        await partnerLogout().catch(() => undefined);
-        setFieldError(
-          "form",
-          t(session === "forbidden" ? "errors.forbidden" : "errors.generic"),
-        );
+      if (session === "unauthenticated") {
+        setFieldError("form", t("errors.generic"));
         setIsSubmitting(false);
         return;
       }

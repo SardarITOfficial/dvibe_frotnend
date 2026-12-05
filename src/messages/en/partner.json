@@ -33,6 +33,11 @@
     "dashboard": {
       "title": "Dashboard",
       "description": "Choose what you would like to manage."
+    },
+    "forbidden": {
+      "title": "Access denied",
+      "description": "You are signed in, but your account does not have permission to use the partner portal.",
+      "home": "Back to home"
     }
   }
 }

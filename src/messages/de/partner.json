@@ -33,6 +33,11 @@
     "dashboard": {
       "title": "Übersicht",
       "description": "Wählen Sie, was Sie verwalten möchten."
+    },
+    "forbidden": {
+      "title": "Zugriff verweigert",
+      "description": "Sie sind angemeldet, aber Ihr Konto hat keine Berechtigung für das Partnerportal.",
+      "home": "Zur Startseite"
     }
   }
 }

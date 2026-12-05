@@ -3,7 +3,7 @@
 import { useEffect, useState, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import { FiLogOut, FiMenu, FiX } from "react-icons/fi";
-
+import PartnerForbidden from "@/components/sections/PartnerForbidden";
 import { Button } from "@/components/ui/Button";
 import {
   PARTNER_DASHBOARD_ITEM,
@@ -19,7 +19,9 @@ export default function PartnerShell({ children }: PartnerShellProps) {
   const t = useTranslations("Partner");
   const router = useRouter();
   const pathname = usePathname();
-  const [isReady, setIsReady] = useState(false);
+  const [status, setStatus] = useState<"loading" | "ready" | "forbidden">(
+    "loading",
+  );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   useEffect(() => {
@@ -28,8 +30,8 @@ export default function PartnerShell({ children }: PartnerShellProps) {
     getPartnerSession().then((session) => {
       if (!isActive) return;
 
-      if (session === "authenticated") setIsReady(true);
-      else router.replace("/partner/login");
+      if (session === "unauthenticated") router.replace("/partner/login");
+      else setStatus(session === "forbidden" ? "forbidden" : "ready");
     });
 
     return () => {
@@ -63,7 +65,11 @@ export default function PartnerShell({ children }: PartnerShellProps) {
     );
   }
 
-  if (!isReady) {
+  if (status === "forbidden") {
+    return <PartnerForbidden onLogout={handleLogout} />;
+  }
+
+  if (status !== "ready") {
     return (
       <div className="flex min-h-screen items-center justify-center text-muted">
         {t("shell.loading")}

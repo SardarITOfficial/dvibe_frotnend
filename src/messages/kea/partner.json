@@ -33,6 +33,11 @@
     "dashboard": {
       "title": "Painel",
       "description": "Skodje kuze ki bu kre jere."
+    },
+    "forbidden": {
+      "title": "Asesu ka permitidu",
+      "description": "Bu sta entradu, ma bu konta ka ten pirmison pa uza portal di parseru.",
+      "home": "Volta pa inísiu"
     }
   }
 }

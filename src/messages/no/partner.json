@@ -33,6 +33,11 @@
     "dashboard": {
       "title": "Oversikt",
       "description": "Velg hva du vil administrere."
+    },
+    "forbidden": {
+      "title": "Tilgang nektet",
+      "description": "Du er logget inn, men kontoen din har ikke tilgang til partnerportalen.",
+      "home": "Tilbake til forsiden"
     }
   }
 }

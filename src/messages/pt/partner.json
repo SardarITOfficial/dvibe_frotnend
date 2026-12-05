@@ -33,6 +33,11 @@
     "dashboard": {
       "title": "Painel",
       "description": "Escolha o que pretende gerir."
+    },
+    "forbidden": {
+      "title": "Acesso negado",
+      "description": "A sua sessão está iniciada, mas a sua conta não tem permissão para usar o portal de parceiros.",
+      "home": "Voltar ao início"
     }
   }
 }

@@ -33,6 +33,11 @@
     "dashboard": {
       "title": "Tableau de bord",
       "description": "Choisissez ce que vous souhaitez gérer."
+    },
+    "forbidden": {
+      "title": "Accès refusé",
+      "description": "Vous êtes connecté, mais votre compte n'a pas l'autorisation d'utiliser l'espace partenaire.",
+      "home": "Retour à l'accueil"
     }
   }
 }

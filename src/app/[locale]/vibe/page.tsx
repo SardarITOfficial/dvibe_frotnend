@@ -3,6 +3,7 @@ import { setRequestLocale } from "next-intl/server";
 
 import VibeEventsSection from "@/components/sections/VibeEventsSection";
 import VibeHero from "@/components/sections/VibeHero";
+import { getVibeEvents } from "@/lib/api/events";
 import { buildMetadata } from "@/lib/i18n/metadata";
 import { parseCity } from "@/utils/location";
 import {
@@ -36,10 +37,13 @@ export default async function VibePage({
   const { category, when, city } = await searchParams;
   setRequestLocale(locale);
 
+  const events = await getVibeEvents();
+
   return (
     <main className="min-h-screen">
       <VibeHero />
       <VibeEventsSection
+        allEvents={events}
         category={parseVibeFilter(category)}
         time={parseVibeTimeFilter(when)}
         today={getVibeToday()}

@@ -1,5 +1,5 @@
 import { describe, it, expect } from "vitest";
-
+import { makeApiEvent } from "@/test/utils/apiEvents";
 import { VIBE_EVENTS, type VibeEvent } from "@/mocks/vibeEvents";
 import {
   buildVibeHref,
@@ -318,5 +318,72 @@ describe("buildVibeHref with a city", () => {
     expect(
       buildVibeHref({ category: "nightlife", time: "weekend", city: "praia" }),
     ).toBe("/vibe?city=praia&category=nightlife&when=weekend");
+  });
+});
+
+describe("mapApiEvent", () => {
+  it("should map the API fields to the frontend event", () => {
+    const result = mapApiEvent(
+      makeApiEvent({
+        id: "beach-festival",
+        category: "LIVE_MUSIC",
+        eventDate: "2026-12-12",
+        endDate: "2026-12-13",
+        startTime: "16:00",
+        image: "/image/vibe/events.png",
+        bookingWhatsapp: "+238 999 00 03",
+        tickets: [{ name: "Day Pass", price: "300 CVE" }],
+      }),
+    );
+
+    expect(result).toMatchObject({
+      id: "beach-festival",
+      category: "live-music",
+      date: "2026-12-12",
+      endDate: "2026-12-13",
+      time: "16:00",
+      image: "/image/vibe/events.png",
+      booking: { whatsapp: "+238 999 00 03" },
+      tickets: [{ name: "Day Pass", price: "300 CVE" }],
+    });
+  });
+
+  it("should leave out endDate, venue and booking when they are missing", () => {
+    const result = mapApiEvent(makeApiEvent());
+
+    expect(result.endDate).toBeUndefined();
+    expect(result.venue).toBeUndefined();
+    expect(result.booking).toBeUndefined();
+  });
+
+  it("should build the venue only when name, address and map link are set", () => {
+    const partial = mapApiEvent(makeApiEvent({ venueName: "Bay Terrace" }));
+    const complete = mapApiEvent(
+      makeApiEvent({
+        venueName: "Bay Terrace",
+        venueAddress: "Av. Marginal",
+        venueMapUrl: "https://maps.example.com",
+      }),
+    );
+
+    expect(partial.venue).toBeUndefined();
+    expect(complete.venue).toEqual({
+      name: "Bay Terrace",
+      address: "Av. Marginal",
+      mapUrl: "https://maps.example.com",
+    });
+  });
+
+  it("should fall back to a category image and an empty description", () => {
+    const result = mapApiEvent(
+      makeApiEvent({ category: "NIGHTLIFE", image: null, description: null }),
+    );
+
+    expect(result.image).toBe("/image/vibe/nightlife.jpg");
+    expect(result.description).toBe("");
+  });
+
+  it("should fall back to the default city for an unknown city", () => {
+    expect(mapApiEvent(makeApiEvent({ city: "unknown" })).city).toBe("mindelo");
   });
 });

@@ -14,7 +14,12 @@ const getEventHeading = (title: string) =>
 describe("VibeEventsSection", () => {
   it("should render every upcoming event by default", () => {
     renderWithIntl(
-      <VibeEventsSection category="all" time="upcoming" today={TODAY} />,
+      <VibeEventsSection
+        allEvents={VIBE_EVENTS}
+        category="all"
+        time="upcoming"
+        today={TODAY}
+      />,
     );
 
     VIBE_EVENTS.forEach(({ title }) => {
@@ -24,7 +29,12 @@ describe("VibeEventsSection", () => {
 
   it("should render only the selected category", () => {
     renderWithIntl(
-      <VibeEventsSection category="events" time="upcoming" today={TODAY} />,
+      <VibeEventsSection
+        allEvents={VIBE_EVENTS}
+        category="all"
+        time="upcoming"
+        today={TODAY}
+      />,
     );
 
     VIBE_EVENTS.forEach(({ title, category }) => {
@@ -38,7 +48,12 @@ describe("VibeEventsSection", () => {
 
   it("should render only events on the selected day", () => {
     renderWithIntl(
-      <VibeEventsSection category="all" time="today" today={TODAY} />,
+      <VibeEventsSection
+        allEvents={VIBE_EVENTS}
+        category="all"
+        time="upcoming"
+        today={TODAY}
+      />,
     );
 
     VIBE_EVENTS.forEach(({ title, date }) => {

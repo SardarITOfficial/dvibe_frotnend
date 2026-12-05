@@ -1,5 +1,6 @@
 import type { VibeCategoryId, VibeEvent } from "@/mocks/vibeEvents";
-import { DEFAULT_CITY } from "@/constants/locations";
+import { CITY_IDS, DEFAULT_CITY } from "@/constants/locations";
+import type { ApiEvent, ApiEventCategory } from "@/types/event";
 import type { CityId } from "@/types/location";
 export type VibeFilter = VibeCategoryId | "all";
 export type VibeTimeFilter =
@@ -153,7 +154,49 @@ export function getVibeEventById(
 ): VibeEvent | undefined {
   return events.find((event) => event.id === id);
 }
+const CATEGORY_BY_API_CATEGORY: Record<ApiEventCategory, VibeCategoryId> = {
+  LIVE_MUSIC: "live-music",
+  EVENTS: "events",
+  NIGHTLIFE: "nightlife",
+};
 
+const FALLBACK_IMAGE_BY_CATEGORY: Record<VibeCategoryId, string> = {
+  "live-music": "/image/vibe/live-music.jpg",
+  events: "/image/vibe/events.png",
+  nightlife: "/image/vibe/nightlife.jpg",
+};
+
+export function mapApiEvent(event: ApiEvent): VibeEvent {
+  const category = CATEGORY_BY_API_CATEGORY[event.category];
+  const { venueName, venueAddress, venueMapUrl, bookingWhatsapp, endDate } =
+    event;
+
+  return {
+    id: event.id,
+    category,
+    city: CITY_IDS.find((city) => city === event.city) ?? DEFAULT_CITY,
+    title: event.title,
+    description: event.description ?? "",
+    date: event.eventDate,
+    location: event.location,
+    time: event.startTime,
+    image: event.image ?? FALLBACK_IMAGE_BY_CATEGORY[category],
+    tickets: event.tickets,
+    highlights: event.highlights,
+    policy: event.policy,
+    ...(endDate ? { endDate } : {}),
+    ...(venueName && venueAddress && venueMapUrl
+      ? {
+          venue: {
+            name: venueName,
+            address: venueAddress,
+            mapUrl: venueMapUrl,
+          },
+        }
+      : {}),
+    ...(bookingWhatsapp ? { booking: { whatsapp: bookingWhatsapp } } : {}),
+  };
+}
 const CAPE_VERDE_UTC_OFFSET = "-01:00";
 
 export type VibeCountdown = {

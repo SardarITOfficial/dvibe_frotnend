@@ -3,9 +3,8 @@ import { notFound } from "next/navigation";
 import { setRequestLocale } from "next-intl/server";
 
 import VibeDetails from "@/components/sections/VibeDetails";
+import { getVibeEvent } from "@/lib/api/events";
 import { buildMetadata } from "@/lib/i18n/metadata";
-import { VIBE_EVENTS } from "@/mocks/vibeEvents";
-import { getVibeEventById } from "@/utils/vibe";
 
 type VibeDetailsPageProps = Readonly<{
   params: Promise<{ locale: string; id: string }>;
@@ -25,7 +24,7 @@ export default async function VibeDetailsPage({
   const { locale, id } = await params;
   setRequestLocale(locale);
 
-  const event = getVibeEventById(VIBE_EVENTS, id);
+  const event = await getVibeEvent(id);
 
   if (!event) {
     notFound();

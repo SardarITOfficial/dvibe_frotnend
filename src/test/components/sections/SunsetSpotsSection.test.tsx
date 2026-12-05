@@ -9,7 +9,7 @@ const t = messages.SunsetSpots;
 
 describe("SunsetSpotsSection", () => {
   it("should render the section heading", () => {
-    renderWithIntl(<SunsetSpotsSection />);
+    renderWithIntl(<SunsetSpotsSection spots={SUNSET_SPOTS} />);
 
     expect(
       screen.getByRole("heading", { level: 2, name: t.listTitle }),
@@ -17,7 +17,7 @@ describe("SunsetSpotsSection", () => {
   });
 
   it("should render a card for every sunset spot", () => {
-    renderWithIntl(<SunsetSpotsSection />);
+    renderWithIntl(<SunsetSpotsSection spots={SUNSET_SPOTS} />);
 
     SUNSET_SPOTS.forEach(({ name }) => {
       expect(
@@ -27,7 +27,7 @@ describe("SunsetSpotsSection", () => {
   });
 
   it("should open each spot in Google Maps in a new tab", () => {
-    renderWithIntl(<SunsetSpotsSection />);
+    renderWithIntl(<SunsetSpotsSection spots={SUNSET_SPOTS} />);
 
     const links = screen.getAllByRole("link", {
       name: new RegExp(`^${t.card.takeMeThere}`),
@@ -42,5 +42,27 @@ describe("SunsetSpotsSection", () => {
         expect.stringContaining("noopener"),
       );
     });
+  });
+
+  it("should render the provided description when a spot has one", () => {
+    renderWithIntl(
+      <SunsetSpotsSection
+        spots={[{ ...SUNSET_SPOTS[0], description: "A custom description" }]}
+      />,
+    );
+
+    expect(screen.getByText("A custom description")).toBeInTheDocument();
+  });
+
+  it("should render a spot that has no description and no translation", () => {
+    renderWithIntl(
+      <SunsetSpotsSection
+        spots={[{ ...SUNSET_SPOTS[0], id: "new-spot", name: "New Spot" }]}
+      />,
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 3, name: "New Spot" }),
+    ).toBeInTheDocument();
   });
 });

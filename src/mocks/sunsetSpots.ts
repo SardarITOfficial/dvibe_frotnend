@@ -1,6 +1,7 @@
 export type SunsetSpot = {
   id: string;
   name: string;
+  description?: string;
   location: string;
   bestTime: string;
   image: string;

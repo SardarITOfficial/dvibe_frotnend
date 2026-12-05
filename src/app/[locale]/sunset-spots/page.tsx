@@ -3,7 +3,10 @@ import { setRequestLocale } from "next-intl/server";
 
 import SunsetSpotsHero from "@/components/sections/SunsetSpotsHero";
 import SunsetSpotsSection from "@/components/sections/SunsetSpotsSection";
+import { getSunsetSpots } from "@/lib/api/sunsetSpots";
 import { buildMetadata } from "@/lib/i18n/metadata";
+
+export const dynamic = "force-dynamic";
 
 type SunsetSpotsPageProps = Readonly<{
   params: Promise<{ locale: string }>;
@@ -23,10 +26,12 @@ export default async function SunsetSpotsPage({
   const { locale } = await params;
   setRequestLocale(locale);
 
+  const spots = await getSunsetSpots();
+
   return (
     <main className="min-h-screen">
       <SunsetSpotsHero />
-      <SunsetSpotsSection />
+      <SunsetSpotsSection spots={spots} />
     </main>
   );
 }

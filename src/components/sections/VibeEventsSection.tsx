@@ -4,7 +4,7 @@ import VibeEventCard from "@/components/sections/VibeEventCard";
 import VibeFilters from "@/components/sections/VibeFilters";
 import VibeTimeFilters from "@/components/sections/VibeTimeFilters";
 import { DEFAULT_CITY } from "@/constants/locations";
-import { VIBE_EVENTS } from "@/mocks/vibeEvents";
+import type { VibeEvent } from "@/mocks/vibeEvents";
 import type { CityId } from "@/types/location";
 import { filterByCity } from "@/utils/location";
 import {
@@ -14,6 +14,7 @@ import {
 } from "@/utils/vibe";
 
 type VibeEventsSectionProps = {
+  allEvents: VibeEvent[];
   category: VibeFilter;
   time: VibeTimeFilter;
   today: string;
@@ -21,13 +22,14 @@ type VibeEventsSectionProps = {
 };
 
 export default function VibeEventsSection({
+  allEvents,
   category,
   time,
   today,
   city = DEFAULT_CITY,
 }: VibeEventsSectionProps) {
   const t = useTranslations("Vibe");
-  const events = filterVibeEvents(filterByCity(VIBE_EVENTS, city), {
+  const events = filterVibeEvents(filterByCity(allEvents, city), {
     category,
     time,
     today,

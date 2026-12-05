@@ -1,9 +1,15 @@
 import { useTranslations } from "next-intl";
 
 import SunsetSpotCard from "@/components/sections/SunsetSpotCard";
-import { SUNSET_SPOTS } from "@/mocks/sunsetSpots";
+import type { SunsetSpot } from "@/mocks/sunsetSpots";
 
-export default function SunsetSpotsSection() {
+type SunsetSpotsSectionProps = {
+  spots: SunsetSpot[];
+};
+
+export default function SunsetSpotsSection({
+  spots,
+}: SunsetSpotsSectionProps) {
   const t = useTranslations("SunsetSpots");
 
   return (
@@ -20,7 +26,7 @@ export default function SunsetSpotsSection() {
         </h2>
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {SUNSET_SPOTS.map((spot) => (
+          {spots.map((spot) => (
             <li key={spot.id}>
               <SunsetSpotCard spot={spot} />
             </li>

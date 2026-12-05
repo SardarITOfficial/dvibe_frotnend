@@ -43,5 +43,9 @@ export function login(input: LoginInput) {
 }
 
 export function register(input: RegisterInput) {
-  return postAuth("/api/auth/register", input, { 409: "email-taken" });
+  return postAuth(
+    "/api/auth/register",
+    { ...input, role: "user" },
+    { 409: "email-taken" },
+  );
 }

@@ -1,0 +1,70 @@
+{
+  "PartnerRestaurant": {
+    "loading": "Laster...",
+    "loadFailed": "Kunne ikke laste denne siden.",
+    "retry": "Prøv igjen",
+    "generic": "Noe gikk galt. Prøv igjen.",
+    "saved": "Endringene er lagret.",
+    "profile": {
+      "title": "Restaurantprofil",
+      "description": "Hold opplysningene og åpningstidene dine oppdatert.",
+      "createTitle": "Opprett restaurantprofilen din",
+      "createDescription": "Legg til opplysningene dine for å vises på DVIBE. Etterpå kan du åpne for bestillinger.",
+      "save": "Lagre endringer",
+      "create": "Opprett profil"
+    },
+    "status": {
+      "label": "Status",
+      "INACTIVE": "Ikke publisert",
+      "OPEN": "Åpen",
+      "CLOSED": "Stengt",
+      "makeOpen": "Åpne for bestillinger",
+      "makeClosed": "Steng for bestillinger"
+    },
+    "fields": {
+      "name": "Restaurantnavn",
+      "description": "Beskrivelse",
+      "address": "Adresse",
+      "phone": "Telefon",
+      "whatsappNumber": "WhatsApp-nummer",
+      "email": "E-postadresse",
+      "latitude": "Breddegrad",
+      "longitude": "Lengdegrad",
+      "openingHours": "Åpningstider",
+      "opens": "Åpner",
+      "closes": "Stenger"
+    },
+    "days": {
+      "mon": "Man",
+      "tue": "Tir",
+      "wed": "Ons",
+      "thu": "Tor",
+      "fri": "Fre",
+      "sat": "Lør",
+      "sun": "Søn"
+    },
+    "errors": {
+      "name": "Skriv inn restaurantnavnet.",
+      "address": "Skriv inn adressen.",
+      "phone": "Skriv inn et telefonnummer.",
+      "email": "Skriv inn en gyldig e-postadresse.",
+      "latitude": "Breddegrad må være mellom -90 og 90.",
+      "longitude": "Lengdegrad må være mellom -180 og 180.",
+      "hours": "Angi både åpnings- og stengetid, eller la begge stå tomme."
+    },
+    "photos": {
+      "title": "Bilder",
+      "description": "Last opp JPEG-, PNG- eller WebP-bilder på opptil 5 MB.",
+      "upload": "Last opp bilde",
+      "uploading": "Behandler...",
+      "empty": "Ingen bilder ennå.",
+      "cover": "Forsidebilde",
+      "setCover": "Bruk som forsidebilde",
+      "remove": "Fjern",
+      "invalidType": "Bare JPEG-, PNG- eller WebP-bilder er tillatt.",
+      "tooLarge": "Bildet kan være maks 5 MB.",
+      "needProfile": "Opprett restaurantprofilen før du legger til bilder.",
+      "goToProfile": "Gå til profil"
+    }
+  }
+}

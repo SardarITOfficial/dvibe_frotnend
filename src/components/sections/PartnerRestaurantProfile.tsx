@@ -1,0 +1,89 @@
+"use client";
+
+import { useState } from "react";
+import { useTranslations } from "next-intl";
+
+import PartnerRestaurantForm from "@/components/sections/PartnerRestaurantForm";
+import { Button } from "@/components/ui/Button";
+import { useAsyncResource } from "@/hooks/useAsyncResource";
+import {
+  getPartnerRestaurant,
+  updatePartnerRestaurantStatus,
+} from "@/lib/api/partnerRestaurant";
+
+export default function PartnerRestaurantProfile() {
+  const t = useTranslations("PartnerRestaurant");
+  const { data, setData, isLoading, hasError, reload } =
+    useAsyncResource(getPartnerRestaurant);
+  const [isUpdating, setIsUpdating] = useState(false);
+  const [hasStatusError, setHasStatusError] = useState(false);
+
+  async function handleStatusToggle() {
+    if (!data || isUpdating) return;
+
+    setIsUpdating(true);
+    setHasStatusError(false);
+
+    try {
+      setData(
+        await updatePartnerRestaurantStatus(
+          data.status === "OPEN" ? "CLOSED" : "OPEN",
+        ),
+      );
+    } catch {
+      setHasStatusError(true);
+    } finally {
+      setIsUpdating(false);
+    }
+  }
+
+  if (isLoading) return <p className="text-muted">{t("loading")}</p>;
+
+  if (hasError) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-danger">{t("loadFailed")}</p>
+        <Button type="button" variant="soft" size="sm" onClick={reload}>
+          {t("retry")}
+        </Button>
+      </div>
+    );
+  }
+
+  return (
+    <div className="flex max-w-3xl flex-col gap-6">
+      <div className="flex flex-col gap-1">
+        <h1 className="text-2xl font-bold text-ink">
+          {data ? t("profile.title") : t("profile.createTitle")}
+        </h1>
+        <p className="text-muted">
+          {data ? t("profile.description") : t("profile.createDescription")}
+        </p>
+      </div>
+
+      {data && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-background p-4 shadow-md">
+          <p className="text-sm font-semibold text-ink">
+            {t("status.label")}: {t(`status.${data.status}`)}
+          </p>
+          <Button
+            type="button"
+            variant="soft"
+            size="sm"
+            disabled={isUpdating}
+            onClick={handleStatusToggle}
+          >
+            {data.status === "OPEN" ? t("status.makeClosed") : t("status.makeOpen")}
+          </Button>
+          {hasStatusError && (
+            <p role="alert" className="w-full text-sm font-medium text-danger">
+              {t("generic")}
+            </p>
+          )}
+        </div>
+      )}
+
+      <PartnerRestaurantForm restaurant={data} onSaved={setData} />
+    </div>
+  );
+}

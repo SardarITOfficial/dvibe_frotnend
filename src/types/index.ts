@@ -3,4 +3,4 @@ export * from "./carRental";
 export * from "./fetch";
 export * from "./order";
 export * from "./restaurant";
-export * from "./partner";
+export * from "./partnerRestaurant";

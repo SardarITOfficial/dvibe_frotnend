@@ -1,0 +1,70 @@
+{
+  "PartnerRestaurant": {
+    "loading": "Wird geladen...",
+    "loadFailed": "Diese Seite konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "saved": "Änderungen gespeichert.",
+    "profile": {
+      "title": "Restaurantprofil",
+      "description": "Halten Sie Ihre Angaben und Öffnungszeiten aktuell.",
+      "createTitle": "Restaurantprofil erstellen",
+      "createDescription": "Fügen Sie Ihre Angaben hinzu, um auf DVIBE zu erscheinen. Danach können Sie für Bestellungen öffnen.",
+      "save": "Änderungen speichern",
+      "create": "Profil erstellen"
+    },
+    "status": {
+      "label": "Status",
+      "INACTIVE": "Nicht veröffentlicht",
+      "OPEN": "Geöffnet",
+      "CLOSED": "Geschlossen",
+      "makeOpen": "Für Bestellungen öffnen",
+      "makeClosed": "Für Bestellungen schließen"
+    },
+    "fields": {
+      "name": "Restaurantname",
+      "description": "Beschreibung",
+      "address": "Adresse",
+      "phone": "Telefon",
+      "whatsappNumber": "WhatsApp-Nummer",
+      "email": "E-Mail-Adresse",
+      "latitude": "Breitengrad",
+      "longitude": "Längengrad",
+      "openingHours": "Öffnungszeiten",
+      "opens": "Öffnet",
+      "closes": "Schließt"
+    },
+    "days": {
+      "mon": "Mo",
+      "tue": "Di",
+      "wed": "Mi",
+      "thu": "Do",
+      "fri": "Fr",
+      "sat": "Sa",
+      "sun": "So"
+    },
+    "errors": {
+      "name": "Geben Sie den Restaurantnamen ein.",
+      "address": "Geben Sie die Adresse ein.",
+      "phone": "Geben Sie eine Telefonnummer ein.",
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "latitude": "Der Breitengrad muss zwischen -90 und 90 liegen.",
+      "longitude": "Der Längengrad muss zwischen -180 und 180 liegen.",
+      "hours": "Geben Sie Öffnungs- und Schließzeit an oder lassen Sie beide leer."
+    },
+    "photos": {
+      "title": "Fotos",
+      "description": "Laden Sie JPEG-, PNG- oder WebP-Bilder bis 5 MB hoch.",
+      "upload": "Foto hochladen",
+      "uploading": "Wird verarbeitet...",
+      "empty": "Noch keine Fotos.",
+      "cover": "Titelbild",
+      "setCover": "Als Titelbild festlegen",
+      "remove": "Entfernen",
+      "invalidType": "Nur JPEG-, PNG- oder WebP-Bilder sind erlaubt.",
+      "tooLarge": "Das Bild darf höchstens 5 MB groß sein.",
+      "needProfile": "Erstellen Sie zuerst das Restaurantprofil, bevor Sie Fotos hinzufügen.",
+      "goToProfile": "Zum Profil"
+    }
+  }
+}

@@ -7,3 +7,4 @@ export * from "./useMounted";
 export * from "./useFetch";
 export * from "./useFormErrors";
 export * from "./usePagination";
+export * from "./useAsyncResource";

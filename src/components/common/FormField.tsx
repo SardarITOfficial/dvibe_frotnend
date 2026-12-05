@@ -5,6 +5,7 @@ import { useTranslations } from "next-intl";
 import { FiEye, FiEyeOff } from "react-icons/fi";
 
 import { Input } from "@/components/ui/Input";
+import { Textarea } from "@/components/ui/Textarea";
 
 type FormFieldProps = {
   name: string;
@@ -13,6 +14,8 @@ type FormFieldProps = {
   error?: string;
   type?: string;
   autoComplete?: string;
+  defaultValue?: string;
+  multiline?: boolean;
   onChange: () => void;
 };
 
@@ -23,6 +26,8 @@ export default function FormField({
   error,
   type = "text",
   autoComplete,
+  defaultValue,
+  multiline = false,
   onChange,
 }: FormFieldProps) {
   const t = useTranslations("Auth");
@@ -39,23 +44,36 @@ export default function FormField({
       </label>
       <div
         className={[
-          "flex h-12 items-center gap-3 rounded-xl border bg-background px-4 transition-colors focus-within:border-accent",
+          "flex gap-3 rounded-xl border bg-background px-4 transition-colors focus-within:border-accent",
+          multiline ? "items-start py-3" : "h-12 items-center",
           error ? "border-danger" : "border-border",
         ].join(" ")}
       >
         <span aria-hidden className="shrink-0 text-subtle">
           {icon}
         </span>
-        <Input
-          id={id}
-          name={name}
-          type={isPassword && isVisible ? "text" : type}
-          autoComplete={autoComplete}
-          variant="bare"
-          aria-invalid={Boolean(error)}
-          aria-describedby={error ? errorId : undefined}
-          onChange={onChange}
-        />
+        {multiline ? (
+          <Textarea
+            id={id}
+            name={name}
+            defaultValue={defaultValue}
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+            onChange={onChange}
+          />
+        ) : (
+          <Input
+            id={id}
+            name={name}
+            type={isPassword && isVisible ? "text" : type}
+            autoComplete={autoComplete}
+            defaultValue={defaultValue}
+            variant="bare"
+            aria-invalid={Boolean(error)}
+            aria-describedby={error ? errorId : undefined}
+            onChange={onChange}
+          />
+        )}
         {isPassword && (
           <button
             type="button"

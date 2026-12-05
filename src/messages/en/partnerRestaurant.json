@@ -1,0 +1,70 @@
+{
+  "PartnerRestaurant": {
+    "loading": "Loading...",
+    "loadFailed": "Could not load this page.",
+    "retry": "Try again",
+    "generic": "Something went wrong. Please try again.",
+    "saved": "Changes saved.",
+    "profile": {
+      "title": "Restaurant profile",
+      "description": "Keep your details and opening hours up to date.",
+      "createTitle": "Create your restaurant profile",
+      "createDescription": "Add your details to appear on DVIBE. You can open for orders afterwards.",
+      "save": "Save changes",
+      "create": "Create profile"
+    },
+    "status": {
+      "label": "Status",
+      "INACTIVE": "Not published",
+      "OPEN": "Open",
+      "CLOSED": "Closed",
+      "makeOpen": "Open for orders",
+      "makeClosed": "Close for orders"
+    },
+    "fields": {
+      "name": "Restaurant name",
+      "description": "Description",
+      "address": "Address",
+      "phone": "Phone",
+      "whatsappNumber": "WhatsApp number",
+      "email": "Email address",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "openingHours": "Opening hours",
+      "opens": "Opens",
+      "closes": "Closes"
+    },
+    "days": {
+      "mon": "Mon",
+      "tue": "Tue",
+      "wed": "Wed",
+      "thu": "Thu",
+      "fri": "Fri",
+      "sat": "Sat",
+      "sun": "Sun"
+    },
+    "errors": {
+      "name": "Enter the restaurant name.",
+      "address": "Enter the address.",
+      "phone": "Enter a phone number.",
+      "email": "Enter a valid email address.",
+      "latitude": "Latitude must be between -90 and 90.",
+      "longitude": "Longitude must be between -180 and 180.",
+      "hours": "Set both opening and closing times, or leave both empty."
+    },
+    "photos": {
+      "title": "Photos",
+      "description": "Upload JPEG, PNG or WebP images up to 5 MB.",
+      "upload": "Upload photo",
+      "uploading": "Working...",
+      "empty": "No photos yet.",
+      "cover": "Cover photo",
+      "setCover": "Set as cover",
+      "remove": "Remove",
+      "invalidType": "Only JPEG, PNG or WebP images are allowed.",
+      "tooLarge": "The image must be 5 MB or smaller.",
+      "needProfile": "Create your restaurant profile before adding photos.",
+      "goToProfile": "Go to profile"
+    }
+  }
+}

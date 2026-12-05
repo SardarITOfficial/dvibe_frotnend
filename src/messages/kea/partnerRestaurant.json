@@ -1,0 +1,70 @@
+{
+  "PartnerRestaurant": {
+    "loading": "Ta karega...",
+    "loadFailed": "Ka konsegi karega es pájina.",
+    "retry": "Tenta di novu",
+    "generic": "Algu dau erru. Tenta di novu.",
+    "saved": "Mudansa guardadu.",
+    "profile": {
+      "title": "Perfil di restorante",
+      "description": "Mantem bu dadu ku orariu atualizadu.",
+      "createTitle": "Kria perfil di bu restorante",
+      "createDescription": "Djunta bu dadu pa aparese na DVIBE. Dipôs bu pode abri pa pedidu.",
+      "save": "Guarda mudansa",
+      "create": "Kria perfil"
+    },
+    "status": {
+      "label": "Stadu",
+      "INACTIVE": "Ka publikadu",
+      "OPEN": "Abertu",
+      "CLOSED": "Fechadu",
+      "makeOpen": "Abri pa pedidu",
+      "makeClosed": "Fecha pa pedidu"
+    },
+    "fields": {
+      "name": "Nómi di restorante",
+      "description": "Diskrison",
+      "address": "Enderesu",
+      "phone": "Telefone",
+      "whatsappNumber": "Númeru di WhatsApp",
+      "email": "Enderesu di email",
+      "latitude": "Latitud",
+      "longitude": "Longitud",
+      "openingHours": "Orariu di abertura",
+      "opens": "Ta abri",
+      "closes": "Ta fecha"
+    },
+    "days": {
+      "mon": "Seg",
+      "tue": "Ter",
+      "wed": "Kua",
+      "thu": "Kin",
+      "fri": "Sex",
+      "sat": "Sab",
+      "sun": "Dom"
+    },
+    "errors": {
+      "name": "Skrebe nómi di restorante.",
+      "address": "Skrebe enderesu.",
+      "phone": "Skrebe un númeru di telefone.",
+      "email": "Skrebe un email válidu.",
+      "latitude": "Latitud ten ki sta entri -90 y 90.",
+      "longitude": "Longitud ten ki sta entri -180 y 180.",
+      "hours": "Pui ora di abri y di fecha, o dexa dos vaziu."
+    },
+    "photos": {
+      "title": "Fotu",
+      "description": "Karega imagen JPEG, PNG o WebP até 5 MB.",
+      "upload": "Karega fotu",
+      "uploading": "Ta trabadja...",
+      "empty": "Inda ka ten fotu.",
+      "cover": "Fotu di kapa",
+      "setCover": "Pui komu kapa",
+      "remove": "Tira",
+      "invalidType": "So imagen JPEG, PNG o WebP é permitidu.",
+      "tooLarge": "Imagen ten ki ten 5 MB o menus.",
+      "needProfile": "Kria perfil di restorante antis di djunta fotu.",
+      "goToProfile": "Bai pa perfil"
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "PartnerRestaurant": {
+    "loading": "A carregar...",
+    "loadFailed": "Não foi possível carregar esta página.",
+    "retry": "Tentar novamente",
+    "generic": "Algo correu mal. Tente novamente.",
+    "saved": "Alterações guardadas.",
+    "profile": {
+      "title": "Perfil do restaurante",
+      "description": "Mantenha os seus dados e horários atualizados.",
+      "createTitle": "Crie o perfil do seu restaurante",
+      "createDescription": "Adicione os seus dados para aparecer no DVIBE. Depois pode abrir para pedidos.",
+      "save": "Guardar alterações",
+      "create": "Criar perfil"
+    },
+    "status": {
+      "label": "Estado",
+      "INACTIVE": "Não publicado",
+      "OPEN": "Aberto",
+      "CLOSED": "Fechado",
+      "makeOpen": "Abrir para pedidos",
+      "makeClosed": "Fechar para pedidos"
+    },
+    "fields": {
+      "name": "Nome do restaurante",
+      "description": "Descrição",
+      "address": "Morada",
+      "phone": "Telefone",
+      "whatsappNumber": "Número de WhatsApp",
+      "email": "Endereço de email",
+      "latitude": "Latitude",
+      "longitude": "Longitude",
+      "openingHours": "Horário de funcionamento",
+      "opens": "Abre",
+      "closes": "Fecha"
+    },
+    "days": {
+      "mon": "Seg",
+      "tue": "Ter",
+      "wed": "Qua",
+      "thu": "Qui",
+      "fri": "Sex",
+      "sat": "Sáb",
+      "sun": "Dom"
+    },
+    "errors": {
+      "name": "Introduza o nome do restaurante.",
+      "address": "Introduza a morada.",
+      "phone": "Introduza um número de telefone.",
+      "email": "Introduza um endereço de email válido.",
+      "latitude": "A latitude deve estar entre -90 e 90.",
+      "longitude": "A longitude deve estar entre -180 e 180.",
+      "hours": "Defina a hora de abertura e de fecho, ou deixe ambas vazias."
+    },
+    "photos": {
+      "title": "Fotos",
+      "description": "Carregue imagens JPEG, PNG ou WebP até 5 MB.",
+      "upload": "Carregar foto",
+      "uploading": "A processar...",
+      "empty": "Ainda sem fotos.",
+      "cover": "Foto de capa",
+      "setCover": "Definir como capa",
+      "remove": "Remover",
+      "invalidType": "Apenas são permitidas imagens JPEG, PNG ou WebP.",
+      "tooLarge": "A imagem deve ter no máximo 5 MB.",
+      "needProfile": "Crie o perfil do restaurante antes de adicionar fotos.",
+      "goToProfile": "Ir para o perfil"
+    }
+  }
+}

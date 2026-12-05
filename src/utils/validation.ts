@@ -6,7 +6,7 @@ type Validatable = {
 
 export function getInvalidFields(
   schema: Validatable,
-  values: Record<string, string>,
+  values: object,
 ): string[] {
   try {
     schema.validateSync(values, { abortEarly: false });

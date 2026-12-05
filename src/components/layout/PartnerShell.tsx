@@ -89,12 +89,12 @@ export default function PartnerShell({ children }: PartnerShellProps) {
         <nav className="flex flex-1 flex-col gap-6 overflow-y-auto">
           {renderLink(PARTNER_DASHBOARD_ITEM)}
 
-          {PARTNER_MODULES.map((module) => (
-            <div key={module.id} className="flex flex-col gap-1">
+          {PARTNER_MODULES.map((partnerModule) => (
+            <div key={partnerModule.id} className="flex flex-col gap-1">
               <p className="px-3 text-xs font-medium uppercase tracking-wider text-subtle">
-                {t(`modules.${module.id}`)}
+                {t(`modules.${partnerModule.id}`)}
               </p>
-              {module.navItems.map(renderLink)}
+              {partnerModule.navItems.map(renderLink)}
             </div>
           ))}
         </nav>

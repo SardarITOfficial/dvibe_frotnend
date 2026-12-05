@@ -13,13 +13,13 @@ export default function PartnerDashboardPage() {
         <p className="text-muted">{t("dashboard.description")}</p>
       </div>
 
-      {PARTNER_MODULES.map((module) => (
-        <section key={module.id} className="flex flex-col gap-3">
+      {PARTNER_MODULES.map((partnerModule) => (
+        <section key={partnerModule.id} className="flex flex-col gap-3">
           <h2 className="text-sm font-medium uppercase tracking-wider text-subtle">
-            {t(`modules.${module.id}`)}
+            {t(`modules.${partnerModule.id}`)}
           </h2>
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {module.navItems.map(({ key, href, icon: Icon }) => (
+            {partnerModule.navItems.map(({ key, href, icon: Icon }) => (
               <Link
                 key={key}
                 href={href}

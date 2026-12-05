@@ -3,7 +3,7 @@
 import { useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-
+import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import {
@@ -127,9 +127,12 @@ export default function PartnerPhotosManager() {
     return (
       <div className="flex flex-col items-start gap-3">
         <p className="text-muted">{t("photos.needProfile")}</p>
-        <Button href="/partner/restaurant/profile" variant="accent" size="sm">
+        <Link
+          href="/partner/restaurant/profile"
+          className="inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-xs text-background transition-opacity hover:opacity-80"
+        >
           {t("photos.goToProfile")}
-        </Button>
+        </Link>
       </div>
     );
   }

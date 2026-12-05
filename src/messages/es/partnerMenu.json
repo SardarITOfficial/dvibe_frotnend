@@ -1,0 +1,77 @@
+{
+  "PartnerMenu": {
+    "loading": "Cargando...",
+    "loadFailed": "No se pudo cargar esta página.",
+    "retry": "Intentar de nuevo",
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "needProfile": "Crea el perfil del restaurante antes de gestionar el menú.",
+    "goToProfile": "Ir al perfil",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "categories": {
+      "title": "Categorías",
+      "description": "Agrupa tus platos. Las categorías sin platos disponibles se ocultan a los clientes.",
+      "add": "Añadir categoría",
+      "addTitle": "Nueva categoría",
+      "editTitle": "Editar categoría",
+      "empty": "Aún no hay categorías.",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "confirmDelete": "¿Eliminar esta categoría?",
+      "deleteBlocked": "Mueve o elimina primero los platos de esta categoría.",
+      "items": "{count, plural, one {# plato} other {# platos}}",
+      "active": "Activa",
+      "inactive": "Inactiva",
+      "hidden": "Oculta para los clientes"
+    },
+    "menu": {
+      "title": "Platos del menú",
+      "description": "Añade platos, fija precios y cambia la disponibilidad.",
+      "add": "Añadir plato",
+      "addTitle": "Nuevo plato",
+      "editTitle": "Editar plato",
+      "empty": "No hay platos en esta categoría.",
+      "noCategories": "Crea una categoría antes de añadir platos.",
+      "goToCategories": "Ir a categorías",
+      "edit": "Editar",
+      "delete": "Eliminar",
+      "confirmDelete": "¿Eliminar este plato?",
+      "available": "Disponible",
+      "unavailable": "No disponible",
+      "markAvailable": "Marcar como disponible",
+      "markUnavailable": "Marcar como no disponible"
+    },
+    "fields": {
+      "name": "Nombre",
+      "description": "Descripción",
+      "sortOrder": "Orden",
+      "isActive": "Mostrar esta categoría a los clientes",
+      "category": "Categoría",
+      "price": "Precio",
+      "image": "Imagen",
+      "imageHint": "JPEG, PNG o WebP, hasta 5 MB. Elegir una imagen nueva reemplaza la actual.",
+      "translations": "Traducciones",
+      "translationsHint": "Opcional. Déjalo vacío para usar el idioma predeterminado."
+    },
+    "languages": {
+      "en": "Inglés",
+      "pt": "Portugués",
+      "fr": "Francés",
+      "de": "Alemán",
+      "es": "Español",
+      "no": "Noruego",
+      "kea": "Kabuverdianu"
+    },
+    "errors": {
+      "name": "Introduce un nombre.",
+      "categoryId": "Elige una categoría.",
+      "price": "Introduce un precio mayor que 0, con máximo 2 decimales, usando punto.",
+      "sortOrder": "Introduce un número entero, 0 o mayor.",
+      "duplicate": "Ya existe una categoría con este nombre.",
+      "imageInvalid": "Solo se permiten imágenes JPEG, PNG o WebP.",
+      "imageTooLarge": "La imagen debe pesar 5 MB o menos.",
+      "imageFailed": "El plato se guardó, pero falló la subida de la imagen. Elige la imagen de nuevo y guarda."
+    }
+  }
+}

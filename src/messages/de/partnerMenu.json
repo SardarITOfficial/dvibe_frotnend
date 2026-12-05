@@ -1,0 +1,77 @@
+{
+  "PartnerMenu": {
+    "loading": "Wird geladen...",
+    "loadFailed": "Diese Seite konnte nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "needProfile": "Erstellen Sie das Restaurantprofil, bevor Sie die Speisekarte verwalten.",
+    "goToProfile": "Zum Profil",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "categories": {
+      "title": "Kategorien",
+      "description": "Gruppieren Sie Ihre Gerichte. Kategorien ohne verfügbare Gerichte sind für Gäste ausgeblendet.",
+      "add": "Kategorie hinzufügen",
+      "addTitle": "Neue Kategorie",
+      "editTitle": "Kategorie bearbeiten",
+      "empty": "Noch keine Kategorien.",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "confirmDelete": "Diese Kategorie löschen?",
+      "deleteBlocked": "Verschieben oder löschen Sie zuerst die Gerichte in dieser Kategorie.",
+      "items": "{count, plural, one {# Gericht} other {# Gerichte}}",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "hidden": "Für Gäste ausgeblendet"
+    },
+    "menu": {
+      "title": "Speisekarte",
+      "description": "Fügen Sie Gerichte hinzu, legen Sie Preise fest und steuern Sie die Verfügbarkeit.",
+      "add": "Gericht hinzufügen",
+      "addTitle": "Neues Gericht",
+      "editTitle": "Gericht bearbeiten",
+      "empty": "Keine Gerichte in dieser Kategorie.",
+      "noCategories": "Erstellen Sie eine Kategorie, bevor Sie Gerichte hinzufügen.",
+      "goToCategories": "Zu den Kategorien",
+      "edit": "Bearbeiten",
+      "delete": "Löschen",
+      "confirmDelete": "Dieses Gericht löschen?",
+      "available": "Verfügbar",
+      "unavailable": "Nicht verfügbar",
+      "markAvailable": "Als verfügbar markieren",
+      "markUnavailable": "Als nicht verfügbar markieren"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Beschreibung",
+      "sortOrder": "Reihenfolge",
+      "isActive": "Diese Kategorie für Gäste anzeigen",
+      "category": "Kategorie",
+      "price": "Preis",
+      "image": "Bild",
+      "imageHint": "JPEG, PNG oder WebP, bis 5 MB. Ein neues Bild ersetzt das aktuelle.",
+      "translations": "Übersetzungen",
+      "translationsHint": "Optional. Leer lassen, um die Standardsprache zu verwenden."
+    },
+    "languages": {
+      "en": "Englisch",
+      "pt": "Portugiesisch",
+      "fr": "Französisch",
+      "de": "Deutsch",
+      "es": "Spanisch",
+      "no": "Norwegisch",
+      "kea": "Kabuverdianu"
+    },
+    "errors": {
+      "name": "Geben Sie einen Namen ein.",
+      "categoryId": "Wählen Sie eine Kategorie.",
+      "price": "Geben Sie einen Preis über 0 mit höchstens 2 Dezimalstellen ein, mit Punkt.",
+      "sortOrder": "Geben Sie eine ganze Zahl ab 0 ein.",
+      "duplicate": "Eine Kategorie mit diesem Namen existiert bereits.",
+      "imageInvalid": "Nur JPEG-, PNG- oder WebP-Bilder sind erlaubt.",
+      "imageTooLarge": "Das Bild darf höchstens 5 MB groß sein.",
+      "imageFailed": "Das Gericht wurde gespeichert, aber der Bild-Upload ist fehlgeschlagen. Wählen Sie das Bild erneut und speichern Sie."
+    }
+  }
+}

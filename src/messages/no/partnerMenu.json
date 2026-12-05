@@ -1,0 +1,77 @@
+{
+  "PartnerMenu": {
+    "loading": "Laster...",
+    "loadFailed": "Kunne ikke laste denne siden.",
+    "retry": "Prøv igjen",
+    "generic": "Noe gikk galt. Prøv igjen.",
+    "needProfile": "Opprett restaurantprofilen før du administrerer menyen.",
+    "goToProfile": "Gå til profil",
+    "close": "Lukk",
+    "cancel": "Avbryt",
+    "save": "Lagre",
+    "categories": {
+      "title": "Kategorier",
+      "description": "Grupper rettene dine. Kategorier uten tilgjengelige retter skjules for kundene.",
+      "add": "Legg til kategori",
+      "addTitle": "Ny kategori",
+      "editTitle": "Rediger kategori",
+      "empty": "Ingen kategorier ennå.",
+      "edit": "Rediger",
+      "delete": "Slett",
+      "confirmDelete": "Slette denne kategorien?",
+      "deleteBlocked": "Flytt eller slett rettene i denne kategorien først.",
+      "items": "{count, plural, one {# rett} other {# retter}}",
+      "active": "Aktiv",
+      "inactive": "Inaktiv",
+      "hidden": "Skjult for kunder"
+    },
+    "menu": {
+      "title": "Menyelementer",
+      "description": "Legg til retter, sett priser og endre tilgjengelighet.",
+      "add": "Legg til rett",
+      "addTitle": "Ny rett",
+      "editTitle": "Rediger rett",
+      "empty": "Ingen retter i denne kategorien.",
+      "noCategories": "Opprett en kategori før du legger til retter.",
+      "goToCategories": "Gå til kategorier",
+      "edit": "Rediger",
+      "delete": "Slett",
+      "confirmDelete": "Slette denne retten?",
+      "available": "Tilgjengelig",
+      "unavailable": "Ikke tilgjengelig",
+      "markAvailable": "Merk som tilgjengelig",
+      "markUnavailable": "Merk som ikke tilgjengelig"
+    },
+    "fields": {
+      "name": "Navn",
+      "description": "Beskrivelse",
+      "sortOrder": "Rekkefølge",
+      "isActive": "Vis denne kategorien for kunder",
+      "category": "Kategori",
+      "price": "Pris",
+      "image": "Bilde",
+      "imageHint": "JPEG, PNG eller WebP, opptil 5 MB. Et nytt bilde erstatter det nåværende.",
+      "translations": "Oversettelser",
+      "translationsHint": "Valgfritt. La stå tomt for å bruke standardspråket."
+    },
+    "languages": {
+      "en": "Engelsk",
+      "pt": "Portugisisk",
+      "fr": "Fransk",
+      "de": "Tysk",
+      "es": "Spansk",
+      "no": "Norsk",
+      "kea": "Kabuverdianu"
+    },
+    "errors": {
+      "name": "Skriv inn et navn.",
+      "categoryId": "Velg en kategori.",
+      "price": "Skriv inn en pris over 0 med maks 2 desimaler, med punktum.",
+      "sortOrder": "Skriv inn et helt tall, 0 eller høyere.",
+      "duplicate": "En kategori med dette navnet finnes allerede.",
+      "imageInvalid": "Bare JPEG-, PNG- eller WebP-bilder er tillatt.",
+      "imageTooLarge": "Bildet kan være maks 5 MB.",
+      "imageFailed": "Retten ble lagret, men bildeopplastingen feilet. Velg bildet på nytt og lagre."
+    }
+  }
+}

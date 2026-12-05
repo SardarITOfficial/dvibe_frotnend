@@ -1,0 +1,77 @@
+{
+  "PartnerMenu": {
+    "loading": "Chargement...",
+    "loadFailed": "Impossible de charger cette page.",
+    "retry": "Réessayer",
+    "generic": "Une erreur s'est produite. Veuillez réessayer.",
+    "needProfile": "Créez le profil du restaurant avant de gérer le menu.",
+    "goToProfile": "Aller au profil",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "categories": {
+      "title": "Catégories",
+      "description": "Regroupez vos plats. Les catégories sans plat disponible sont masquées pour les clients.",
+      "add": "Ajouter une catégorie",
+      "addTitle": "Nouvelle catégorie",
+      "editTitle": "Modifier la catégorie",
+      "empty": "Aucune catégorie pour le moment.",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer cette catégorie ?",
+      "deleteBlocked": "Déplacez ou supprimez d'abord les plats de cette catégorie.",
+      "items": "{count, plural, one {# plat} other {# plats}}",
+      "active": "Active",
+      "inactive": "Inactive",
+      "hidden": "Masquée pour les clients"
+    },
+    "menu": {
+      "title": "Articles du menu",
+      "description": "Ajoutez des plats, fixez les prix et gérez la disponibilité.",
+      "add": "Ajouter un plat",
+      "addTitle": "Nouveau plat",
+      "editTitle": "Modifier le plat",
+      "empty": "Aucun plat dans cette catégorie.",
+      "noCategories": "Créez une catégorie avant d'ajouter des plats.",
+      "goToCategories": "Aller aux catégories",
+      "edit": "Modifier",
+      "delete": "Supprimer",
+      "confirmDelete": "Supprimer ce plat ?",
+      "available": "Disponible",
+      "unavailable": "Indisponible",
+      "markAvailable": "Marquer disponible",
+      "markUnavailable": "Marquer indisponible"
+    },
+    "fields": {
+      "name": "Nom",
+      "description": "Description",
+      "sortOrder": "Ordre",
+      "isActive": "Afficher cette catégorie aux clients",
+      "category": "Catégorie",
+      "price": "Prix",
+      "image": "Image",
+      "imageHint": "JPEG, PNG ou WebP, jusqu'à 5 Mo. Choisir une nouvelle image remplace l'actuelle.",
+      "translations": "Traductions",
+      "translationsHint": "Facultatif. Laissez vide pour utiliser la langue par défaut."
+    },
+    "languages": {
+      "en": "Anglais",
+      "pt": "Portugais",
+      "fr": "Français",
+      "de": "Allemand",
+      "es": "Espagnol",
+      "no": "Norvégien",
+      "kea": "Kabuverdianu"
+    },
+    "errors": {
+      "name": "Saisissez un nom.",
+      "categoryId": "Choisissez une catégorie.",
+      "price": "Saisissez un prix supérieur à 0, avec au plus 2 décimales, en utilisant un point.",
+      "sortOrder": "Saisissez un nombre entier, 0 ou plus.",
+      "duplicate": "Une catégorie portant ce nom existe déjà.",
+      "imageInvalid": "Seules les images JPEG, PNG ou WebP sont autorisées.",
+      "imageTooLarge": "L'image ne doit pas dépasser 5 Mo.",
+      "imageFailed": "Le plat a été enregistré, mais l'envoi de l'image a échoué. Choisissez à nouveau l'image et enregistrez."
+    }
+  }
+}

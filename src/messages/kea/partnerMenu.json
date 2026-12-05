@@ -1,0 +1,77 @@
+{
+  "PartnerMenu": {
+    "loading": "Ta karega...",
+    "loadFailed": "Ka konsegi karega es pájina.",
+    "retry": "Tenta di novu",
+    "generic": "Algu dau erru. Tenta di novu.",
+    "needProfile": "Kria perfil di restorante antis di jere menu.",
+    "goToProfile": "Bai pa perfil",
+    "close": "Fecha",
+    "cancel": "Kansela",
+    "save": "Guarda",
+    "categories": {
+      "title": "Kategoria",
+      "description": "Djunta bu pratu. Kategoria sem pratu disponível ta fika skondidu di kliente.",
+      "add": "Djunta kategoria",
+      "addTitle": "Kategoria nobu",
+      "editTitle": "Edita kategoria",
+      "empty": "Inda ka ten kategoria.",
+      "edit": "Edita",
+      "delete": "Tira",
+      "confirmDelete": "Tira es kategoria?",
+      "deleteBlocked": "Muda o tira prime pratu di es kategoria.",
+      "items": "{count, plural, one {# pratu} other {# pratu}}",
+      "active": "Ativu",
+      "inactive": "Inativu",
+      "hidden": "Skondidu di kliente"
+    },
+    "menu": {
+      "title": "Itens di menu",
+      "description": "Djunta pratu, pui preçu y muda disponibilidadi.",
+      "add": "Djunta pratu",
+      "addTitle": "Pratu nobu",
+      "editTitle": "Edita pratu",
+      "empty": "Ka ten pratu na es kategoria.",
+      "noCategories": "Kria un kategoria antis di djunta pratu.",
+      "goToCategories": "Bai pa kategoria",
+      "edit": "Edita",
+      "delete": "Tira",
+      "confirmDelete": "Tira es pratu?",
+      "available": "Disponível",
+      "unavailable": "Ka disponível",
+      "markAvailable": "Marka komu disponível",
+      "markUnavailable": "Marka komu ka disponível"
+    },
+    "fields": {
+      "name": "Nómi",
+      "description": "Diskrison",
+      "sortOrder": "Orden",
+      "isActive": "Mostra es kategoria pa kliente",
+      "category": "Kategoria",
+      "price": "Preçu",
+      "image": "Imagen",
+      "imageHint": "JPEG, PNG o WebP, até 5 MB. Skodje imagen nobu ta substitui kel atual.",
+      "translations": "Tradusons",
+      "translationsHint": "Opsional. Dexa vaziu pa uza lingua padron."
+    },
+    "languages": {
+      "en": "Inglês",
+      "pt": "Purtuges",
+      "fr": "Fransês",
+      "de": "Alemon",
+      "es": "Spanhol",
+      "no": "Norueges",
+      "kea": "Kabuverdianu"
+    },
+    "errors": {
+      "name": "Skrebe un nómi.",
+      "categoryId": "Skodje un kategoria.",
+      "price": "Skrebe un preçu más di 0, ku máximu 2 kasa desimal, ku pontu.",
+      "sortOrder": "Skrebe un númeru intiru, 0 o más.",
+      "duplicate": "Ja ten un kategoria ku es nómi.",
+      "imageInvalid": "So imagen JPEG, PNG o WebP é permitidu.",
+      "imageTooLarge": "Imagen ten ki ten 5 MB o menus.",
+      "imageFailed": "Pratu guardadu, ma karegamentu di imagen faliu. Skodje imagen di novu y guarda."
+    }
+  }
+}

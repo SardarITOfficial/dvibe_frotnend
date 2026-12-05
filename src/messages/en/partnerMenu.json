@@ -1,0 +1,77 @@
+{
+  "PartnerMenu": {
+    "loading": "Loading...",
+    "loadFailed": "Could not load this page.",
+    "retry": "Try again",
+    "generic": "Something went wrong. Please try again.",
+    "needProfile": "Create your restaurant profile before managing the menu.",
+    "goToProfile": "Go to profile",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "categories": {
+      "title": "Categories",
+      "description": "Group your dishes. Categories without available dishes are hidden from customers.",
+      "add": "Add category",
+      "addTitle": "New category",
+      "editTitle": "Edit category",
+      "empty": "No categories yet.",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Delete this category?",
+      "deleteBlocked": "Move or delete the dishes in this category first.",
+      "items": "{count, plural, one {# dish} other {# dishes}}",
+      "active": "Active",
+      "inactive": "Inactive",
+      "hidden": "Hidden from customers"
+    },
+    "menu": {
+      "title": "Menu items",
+      "description": "Add dishes, set prices and switch availability.",
+      "add": "Add dish",
+      "addTitle": "New dish",
+      "editTitle": "Edit dish",
+      "empty": "No dishes in this category.",
+      "noCategories": "Create a category before adding dishes.",
+      "goToCategories": "Go to categories",
+      "edit": "Edit",
+      "delete": "Delete",
+      "confirmDelete": "Delete this dish?",
+      "available": "Available",
+      "unavailable": "Unavailable",
+      "markAvailable": "Mark available",
+      "markUnavailable": "Mark unavailable"
+    },
+    "fields": {
+      "name": "Name",
+      "description": "Description",
+      "sortOrder": "Sort order",
+      "isActive": "Show this category to customers",
+      "category": "Category",
+      "price": "Price",
+      "image": "Image",
+      "imageHint": "JPEG, PNG or WebP, up to 5 MB. Choosing a new image replaces the current one.",
+      "translations": "Translations",
+      "translationsHint": "Optional. Leave empty to use the default language."
+    },
+    "languages": {
+      "en": "English",
+      "pt": "Portuguese",
+      "fr": "French",
+      "de": "German",
+      "es": "Spanish",
+      "no": "Norwegian",
+      "kea": "Kabuverdianu"
+    },
+    "errors": {
+      "name": "Enter a name.",
+      "categoryId": "Choose a category.",
+      "price": "Enter a price above 0 with at most 2 decimals, using a dot.",
+      "sortOrder": "Enter a whole number, 0 or higher.",
+      "duplicate": "A category with this name already exists.",
+      "imageInvalid": "Only JPEG, PNG or WebP images are allowed.",
+      "imageTooLarge": "The image must be 5 MB or smaller.",
+      "imageFailed": "The dish was saved, but the image upload failed. Choose the image again and save."
+    }
+  }
+}

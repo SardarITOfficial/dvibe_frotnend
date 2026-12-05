@@ -51,8 +51,9 @@ export function listPartnerPhotos() {
   });
 }
 
-export function uploadPartnerMedia(file: File) {
+export function uploadPartnerMedia(file: File, menuItemId?: string) {
   const body = new FormData();
+  if (menuItemId) body.append("menuItemId", menuItemId);
   body.append("file", file);
 
   return request<PartnerMedia>({

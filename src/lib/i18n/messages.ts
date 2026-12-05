@@ -12,6 +12,7 @@ const MESSAGE_FILES = [
   "auth",
   "taxi",
   "carRental",
+  "partner",
 ] as const;
 
 type Messages = Record<string, unknown>;

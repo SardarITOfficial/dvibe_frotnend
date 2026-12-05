@@ -1,0 +1,38 @@
+{
+  "Partner": {
+    "modules": { "restaurant": "Restorante" },
+    "nav": {
+      "dashboard": "Painel",
+      "profile": "Perfil",
+      "photos": "Fotu",
+      "menu": "Itens di menu",
+      "categories": "Kategoria",
+      "orders": "Pedidu",
+      "reservations": "Reserva"
+    },
+    "shell": {
+      "title": "Portal di Parseru",
+      "logout": "Sai",
+      "openMenu": "Abri menu",
+      "closeMenu": "Fecha menu",
+      "loading": "Ta karega..."
+    },
+    "login": {
+      "title": "Login di parseru",
+      "description": "Entra pa jere bu negósiu na DVIBE.",
+      "submit": "Entra"
+    },
+    "fields": { "email": "Enderesu di email", "password": "Senha" },
+    "errors": {
+      "email": "Skrebe un email válidu.",
+      "password": "Skrebe bu senha.",
+      "invalidCredentials": "Email o senha ka sta sértu.",
+      "forbidden": "Kel konta li ka ten asesu di parseru.",
+      "generic": "Algu dau erru. Tenta di novu."
+    },
+    "dashboard": {
+      "title": "Painel",
+      "description": "Skodje kuze ki bu kre jere."
+    }
+  }
+}

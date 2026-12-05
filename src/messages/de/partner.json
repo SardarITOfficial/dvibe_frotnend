@@ -1,0 +1,38 @@
+{
+  "Partner": {
+    "modules": { "restaurant": "Restaurant" },
+    "nav": {
+      "dashboard": "Übersicht",
+      "profile": "Profil",
+      "photos": "Fotos",
+      "menu": "Speisekarte",
+      "categories": "Kategorien",
+      "orders": "Bestellungen",
+      "reservations": "Reservierungen"
+    },
+    "shell": {
+      "title": "Partnerportal",
+      "logout": "Abmelden",
+      "openMenu": "Menü öffnen",
+      "closeMenu": "Menü schließen",
+      "loading": "Wird geladen..."
+    },
+    "login": {
+      "title": "Partner-Login",
+      "description": "Melden Sie sich an, um Ihr Geschäft auf DVIBE zu verwalten.",
+      "submit": "Anmelden"
+    },
+    "fields": { "email": "E-Mail-Adresse", "password": "Passwort" },
+    "errors": {
+      "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
+      "password": "Geben Sie Ihr Passwort ein.",
+      "invalidCredentials": "E-Mail oder Passwort ist falsch.",
+      "forbidden": "Dieses Konto hat keinen Partnerzugang.",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+    },
+    "dashboard": {
+      "title": "Übersicht",
+      "description": "Wählen Sie, was Sie verwalten möchten."
+    }
+  }
+}

@@ -1,0 +1,38 @@
+{
+  "Partner": {
+    "modules": { "restaurant": "Restaurante" },
+    "nav": {
+      "dashboard": "Panel",
+      "profile": "Perfil",
+      "photos": "Fotos",
+      "menu": "Platos del menú",
+      "categories": "Categorías",
+      "orders": "Pedidos",
+      "reservations": "Reservas"
+    },
+    "shell": {
+      "title": "Portal de socios",
+      "logout": "Cerrar sesión",
+      "openMenu": "Abrir menú",
+      "closeMenu": "Cerrar menú",
+      "loading": "Cargando..."
+    },
+    "login": {
+      "title": "Acceso de socios",
+      "description": "Inicia sesión para gestionar tu negocio en DVIBE.",
+      "submit": "Iniciar sesión"
+    },
+    "fields": { "email": "Correo electrónico", "password": "Contraseña" },
+    "errors": {
+      "email": "Introduce un correo electrónico válido.",
+      "password": "Introduce tu contraseña.",
+      "invalidCredentials": "Correo o contraseña incorrectos.",
+      "forbidden": "Esta cuenta no tiene acceso de socio.",
+      "generic": "Algo salió mal. Inténtalo de nuevo."
+    },
+    "dashboard": {
+      "title": "Panel",
+      "description": "Elige lo que quieres gestionar."
+    }
+  }
+}

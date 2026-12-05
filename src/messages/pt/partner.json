@@ -1,0 +1,38 @@
+{
+  "Partner": {
+    "modules": { "restaurant": "Restaurante" },
+    "nav": {
+      "dashboard": "Painel",
+      "profile": "Perfil",
+      "photos": "Fotos",
+      "menu": "Itens do menu",
+      "categories": "Categorias",
+      "orders": "Pedidos",
+      "reservations": "Reservas"
+    },
+    "shell": {
+      "title": "Portal de Parceiros",
+      "logout": "Terminar sessão",
+      "openMenu": "Abrir menu",
+      "closeMenu": "Fechar menu",
+      "loading": "A carregar..."
+    },
+    "login": {
+      "title": "Login de parceiro",
+      "description": "Inicie sessão para gerir o seu negócio no DVIBE.",
+      "submit": "Entrar"
+    },
+    "fields": { "email": "Endereço de email", "password": "Palavra-passe" },
+    "errors": {
+      "email": "Introduza um endereço de email válido.",
+      "password": "Introduza a sua palavra-passe.",
+      "invalidCredentials": "Email ou palavra-passe incorretos.",
+      "forbidden": "Esta conta não tem acesso de parceiro.",
+      "generic": "Algo correu mal. Tente novamente."
+    },
+    "dashboard": {
+      "title": "Painel",
+      "description": "Escolha o que pretende gerir."
+    }
+  }
+}

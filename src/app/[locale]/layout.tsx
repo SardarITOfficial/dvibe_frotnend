@@ -10,6 +10,7 @@ import { SITE_NAME, SITE_URL } from "@/constants/seo";
 import "@/styles/globals.css";
 import Header from "@/components/layout/Header";
 import Footer from "@/components/layout/Footer";
+import AppChrome from "@/components/layout/AppChrome";
 import StateProvider from "@/state/StateProvider";
 import { notFound } from "next/navigation";
 import { hasLocale, NextIntlClientProvider } from "next-intl";
@@ -82,9 +83,9 @@ export default async function RootLayout({
       <body className="font-body antialiased">
         <NextIntlClientProvider>
           <StateProvider>
-            <Header />
-            {children}
-            <Footer />
+            <AppChrome header={<Header />} footer={<Footer />}>
+              {children}
+            </AppChrome>
           </StateProvider>
         </NextIntlClientProvider>
       </body>

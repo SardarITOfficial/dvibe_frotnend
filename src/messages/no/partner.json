@@ -1,0 +1,38 @@
+{
+  "Partner": {
+    "modules": { "restaurant": "Restaurant" },
+    "nav": {
+      "dashboard": "Oversikt",
+      "profile": "Profil",
+      "photos": "Bilder",
+      "menu": "Menyelementer",
+      "categories": "Kategorier",
+      "orders": "Bestillinger",
+      "reservations": "Reservasjoner"
+    },
+    "shell": {
+      "title": "Partnerportal",
+      "logout": "Logg ut",
+      "openMenu": "Åpne meny",
+      "closeMenu": "Lukk meny",
+      "loading": "Laster..."
+    },
+    "login": {
+      "title": "Partnerinnlogging",
+      "description": "Logg inn for å administrere virksomheten din på DVIBE.",
+      "submit": "Logg inn"
+    },
+    "fields": { "email": "E-postadresse", "password": "Passord" },
+    "errors": {
+      "email": "Skriv inn en gyldig e-postadresse.",
+      "password": "Skriv inn passordet ditt.",
+      "invalidCredentials": "Feil e-post eller passord.",
+      "forbidden": "Denne kontoen har ikke partnertilgang.",
+      "generic": "Noe gikk galt. Prøv igjen."
+    },
+    "dashboard": {
+      "title": "Oversikt",
+      "description": "Velg hva du vil administrere."
+    }
+  }
+}

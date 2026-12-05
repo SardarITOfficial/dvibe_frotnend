@@ -1,0 +1,38 @@
+{
+  "Partner": {
+    "modules": { "restaurant": "Restaurant" },
+    "nav": {
+      "dashboard": "Tableau de bord",
+      "profile": "Profil",
+      "photos": "Photos",
+      "menu": "Articles du menu",
+      "categories": "Catégories",
+      "orders": "Commandes",
+      "reservations": "Réservations"
+    },
+    "shell": {
+      "title": "Espace partenaire",
+      "logout": "Se déconnecter",
+      "openMenu": "Ouvrir le menu",
+      "closeMenu": "Fermer le menu",
+      "loading": "Chargement..."
+    },
+    "login": {
+      "title": "Connexion partenaire",
+      "description": "Connectez-vous pour gérer votre activité sur DVIBE.",
+      "submit": "Se connecter"
+    },
+    "fields": { "email": "Adresse e-mail", "password": "Mot de passe" },
+    "errors": {
+      "email": "Saisissez une adresse e-mail valide.",
+      "password": "Saisissez votre mot de passe.",
+      "invalidCredentials": "E-mail ou mot de passe incorrect.",
+      "forbidden": "Ce compte n'a pas d'accès partenaire.",
+      "generic": "Une erreur s'est produite. Veuillez réessayer."
+    },
+    "dashboard": {
+      "title": "Tableau de bord",
+      "description": "Choisissez ce que vous souhaitez gérer."
+    }
+  }
+}

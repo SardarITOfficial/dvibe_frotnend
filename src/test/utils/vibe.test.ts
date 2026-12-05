@@ -11,6 +11,7 @@ import {
   getVibeToday,
   parseVibeFilter,
   parseVibeTimeFilter,
+  mapApiEvent,
 } from "@/utils/vibe";
 
 const SATURDAY = "2026-11-21";

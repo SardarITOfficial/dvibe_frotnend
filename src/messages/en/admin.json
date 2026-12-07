@@ -22,7 +22,21 @@
       "title": "Dashboard",
       "description": "Choose what you would like to manage.",
       "events": "Create and edit the events shown on the Vibe page.",
-      "sunsetSpots": "Create and edit the spots shown on the Sunset spots page."
+      "sunsetSpots": "Create and edit the spots shown on the Sunset spots page.",
+      "stats": {
+        "users": "Users",
+        "partners": "Partners",
+        "restaurants": "Restaurants listed",
+        "activeRestaurants": "Active restaurants",
+        "taxiDrivers": "Taxi drivers",
+        "availableDrivers": "Available drivers",
+        "sunsetSpots": "Sunset spots",
+        "events": "Published events"
+      },
+      "todayEvents": {
+        "title": "Today's events",
+        "empty": "No events today."
+      }
     },
     "events": {
       "title": "Events",

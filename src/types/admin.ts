@@ -11,3 +11,17 @@ export type AdminSunsetSpot = ApiSunsetSpot & {
   sortOrder: number;
 };
 export type AdminSunsetSpotInput = Omit<AdminSunsetSpot, "id">;
+
+export type AdminTodayEvent = Pick<
+  ApiEvent,
+  "id" | "title" | "location" | "startTime" | "endTime" | "category" | "status"
+>;
+
+export type AdminStats = {
+  users: { total: number; partners: number };
+  restaurants: { total: number; active: number };
+  drivers: { total: number; available: number };
+  publishedSunsetSpots: number;
+  publishedEvents: number;
+  todayEvents: AdminTodayEvent[];
+};

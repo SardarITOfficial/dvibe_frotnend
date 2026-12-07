@@ -25,3 +25,18 @@ export type AdminStats = {
   publishedEvents: number;
   todayEvents: AdminTodayEvent[];
 };
+
+
+export type AdminUserRole = "user" | "solver" | "RESTAURANT_OWNER" | "ADMIN";
+
+export type AdminUser = {
+  id: string;
+  name: string;
+  email: string;
+  role: AdminUserRole;
+  orders: number;
+  reservations: number;
+  taxiRequests: number;
+};
+
+export type AdminUserList = { users: AdminUser[]; total: number };

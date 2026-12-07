@@ -3,7 +3,8 @@
     "nav": {
       "dashboard": "Dashboard",
       "events": "Events",
-      "sunsetSpots": "Sunset spots"
+      "sunsetSpots": "Sunset spots",
+      "users": "Users"
     },
     "shell": {
       "title": "DVIBE Admin",
@@ -23,6 +24,7 @@
       "description": "Choose what you would like to manage.",
       "events": "Create and edit the events shown on the Vibe page.",
       "sunsetSpots": "Create and edit the spots shown on the Sunset spots page.",
+      "users": "View registered users, their roles and activity.",
       "stats": {
         "users": "Users",
         "partners": "Partners",
@@ -55,6 +57,33 @@
       "editTitle": "Edit sunset spot",
       "empty": "No sunset spots yet.",
       "confirmDelete": "Delete this sunset spot? This cannot be undone."
+    },
+    "users": {
+      "title": "Users",
+      "description": "All registered accounts on DVIBE.",
+      "searchPlaceholder": "Search by name or email",
+      "search": "Search",
+      "allRoles": "All roles",
+      "total": "{count, plural, one {# user} other {# users}}",
+      "empty": "No users found.",
+      "columns": {
+        "user": "User",
+        "role": "Role",
+        "orders": "Orders",
+        "reservations": "Reservations",
+        "taxiRequests": "Taxi requests"
+      },
+      "roles": {
+        "user": "Customer",
+        "solver": "Solver",
+        "RESTAURANT_OWNER": "Partner",
+        "ADMIN": "Admin"
+      },
+      "pagination": {
+        "previous": "Previous",
+        "next": "Next",
+        "page": "Page {page} of {totalPages}"
+      }
     },
     "fields": {
       "email": "Email address",

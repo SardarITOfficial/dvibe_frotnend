@@ -1,6 +1,10 @@
-import { FiCalendar, FiGrid, FiSun } from "react-icons/fi";
+import { FiCalendar, FiGrid, FiSun, FiUsers } from "react-icons/fi";
 
-import type { AdminSunsetSpotStatus, PartnerNavItem } from "@/types";
+import type {
+  AdminSunsetSpotStatus,
+  AdminUserRole,
+  PartnerNavItem,
+} from "@/types";
 import type { ApiEventCategory, ApiEventStatus } from "@/types/event";
 
 export const ADMIN_DASHBOARD_ITEM: PartnerNavItem = {
@@ -12,6 +16,7 @@ export const ADMIN_DASHBOARD_ITEM: PartnerNavItem = {
 export const ADMIN_NAV_ITEMS: PartnerNavItem[] = [
   { key: "events", href: "/admin/events", icon: FiCalendar },
   { key: "sunsetSpots", href: "/admin/sunset-spots", icon: FiSun },
+  { key: "users", href: "/admin/users", icon: FiUsers },
 ];
 
 export const EVENT_CATEGORY_IDS: readonly ApiEventCategory[] = [
@@ -36,5 +41,20 @@ export const ADMIN_STATUS_CLASSES: Record<ApiEventStatus, string> = {
   DRAFT: "text-muted",
   CANCELLED: "text-danger",
 };
+
+export const USER_ROLE_IDS: readonly AdminUserRole[] = [
+  "user",
+  "solver",
+  "RESTAURANT_OWNER",
+  "ADMIN",
+];
+
+export const ADMIN_ROLE_CLASSES: Record<AdminUserRole, string> = {
+  user: "bg-card text-muted",
+  solver: "bg-card text-muted",
+  RESTAURANT_OWNER: "bg-success/10 text-success",
+  ADMIN: "bg-accent-soft text-accent",
+};
+
 
 export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp";

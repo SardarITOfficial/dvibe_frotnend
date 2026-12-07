@@ -51,7 +51,7 @@ export default function PartnerRestaurantProfile() {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="flex max-w-3xl flex-col gap-8">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold text-ink">
           {data ? t("profile.title") : t("profile.createTitle")}
@@ -62,8 +62,12 @@ export default function PartnerRestaurantProfile() {
       </div>
 
       {data && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-background p-4 shadow-md">
-          <p className="text-sm font-semibold text-ink">
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 shadow-sm">
+          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
+            <span
+              aria-hidden
+              className={`size-2.5 rounded-full ${data.status === "OPEN" ? "bg-success" : "bg-danger"}`}
+            />
             {t("status.label")}: {t(`status.${data.status}`)}
           </p>
           <Button
@@ -73,7 +77,9 @@ export default function PartnerRestaurantProfile() {
             disabled={isUpdating}
             onClick={handleStatusToggle}
           >
-            {data.status === "OPEN" ? t("status.makeClosed") : t("status.makeOpen")}
+            {data.status === "OPEN"
+              ? t("status.makeClosed")
+              : t("status.makeOpen")}
           </Button>
           {hasStatusError && (
             <p role="alert" className="w-full text-sm font-medium text-danger">

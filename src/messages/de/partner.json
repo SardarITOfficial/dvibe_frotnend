@@ -1,6 +1,8 @@
 {
   "Partner": {
-    "modules": { "restaurant": "Restaurant" },
+    "modules": {
+      "restaurant": "Restaurant"
+    },
     "nav": {
       "dashboard": "Übersicht",
       "profile": "Profil",
@@ -15,14 +17,18 @@
       "logout": "Abmelden",
       "openMenu": "Menü öffnen",
       "closeMenu": "Menü schließen",
-      "loading": "Wird geladen..."
+      "loading": "Wird geladen...",
+      "account": "Konto"
     },
     "login": {
       "title": "Partner-Login",
       "description": "Melden Sie sich an, um Ihr Geschäft auf DVIBE zu verwalten.",
       "submit": "Anmelden"
     },
-    "fields": { "email": "E-Mail-Adresse", "password": "Passwort" },
+    "fields": {
+      "email": "E-Mail-Adresse",
+      "password": "Passwort"
+    },
     "errors": {
       "email": "Geben Sie eine gültige E-Mail-Adresse ein.",
       "password": "Geben Sie Ihr Passwort ein.",
@@ -32,7 +38,32 @@
     },
     "dashboard": {
       "title": "Übersicht",
-      "description": "Wählen Sie, was Sie verwalten möchten."
+      "description": "Wählen Sie, was Sie verwalten möchten.",
+      "loading": "Wird geladen...",
+      "loadFailed": "Das Dashboard konnte nicht geladen werden.",
+      "retry": "Erneut versuchen",
+      "needProfile": "Erstellen Sie das Profil Ihres Restaurants, um das Dashboard zu sehen.",
+      "goToProfile": "Profil erstellen",
+      "quickActions": "Schnellaktionen",
+      "stats": {
+        "menuItems": "Menüeinträge",
+        "availableItems": "Verfügbare Einträge",
+        "categories": "Kategorien",
+        "photos": "Fotos"
+      },
+      "restaurantStatus": {
+        "label": "Restaurant",
+        "OPEN": "Geöffnet",
+        "CLOSED": "Geschlossen"
+      },
+      "charts": {
+        "itemsPerCategory": "Einträge pro Kategorie",
+        "availability": "Verfügbarkeit der Einträge",
+        "available": "Verfügbar",
+        "unavailable": "Nicht verfügbar",
+        "noData": "Noch keine Daten.",
+        "total": "Einträge"
+      }
     },
     "forbidden": {
       "title": "Zugriff verweigert",

@@ -1,6 +1,8 @@
 {
   "Partner": {
-    "modules": { "restaurant": "Restaurante" },
+    "modules": {
+      "restaurant": "Restaurante"
+    },
     "nav": {
       "dashboard": "Painel",
       "profile": "Perfil",
@@ -15,14 +17,18 @@
       "logout": "Terminar sessão",
       "openMenu": "Abrir menu",
       "closeMenu": "Fechar menu",
-      "loading": "A carregar..."
+      "loading": "A carregar...",
+      "account": "Conta"
     },
     "login": {
       "title": "Login de parceiro",
       "description": "Inicie sessão para gerir o seu negócio no DVIBE.",
       "submit": "Entrar"
     },
-    "fields": { "email": "Endereço de email", "password": "Palavra-passe" },
+    "fields": {
+      "email": "Endereço de email",
+      "password": "Palavra-passe"
+    },
     "errors": {
       "email": "Introduza um endereço de email válido.",
       "password": "Introduza a sua palavra-passe.",
@@ -32,7 +38,32 @@
     },
     "dashboard": {
       "title": "Painel",
-      "description": "Escolha o que pretende gerir."
+      "description": "Escolha o que pretende gerir.",
+      "loading": "A carregar...",
+      "loadFailed": "Não foi possível carregar o painel.",
+      "retry": "Tentar novamente",
+      "needProfile": "Crie o perfil do seu restaurante para ver o painel.",
+      "goToProfile": "Criar perfil",
+      "quickActions": "Ações rápidas",
+      "stats": {
+        "menuItems": "Itens do menu",
+        "availableItems": "Itens disponíveis",
+        "categories": "Categorias",
+        "photos": "Fotos"
+      },
+      "restaurantStatus": {
+        "label": "Restaurante",
+        "OPEN": "Aberto",
+        "CLOSED": "Fechado"
+      },
+      "charts": {
+        "itemsPerCategory": "Itens por categoria",
+        "availability": "Disponibilidade dos itens",
+        "available": "Disponíveis",
+        "unavailable": "Indisponíveis",
+        "noData": "Ainda sem dados.",
+        "total": "itens"
+      }
     },
     "forbidden": {
       "title": "Acesso negado",

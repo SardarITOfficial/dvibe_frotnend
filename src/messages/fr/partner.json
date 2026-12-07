@@ -1,6 +1,8 @@
 {
   "Partner": {
-    "modules": { "restaurant": "Restaurant" },
+    "modules": {
+      "restaurant": "Restaurant"
+    },
     "nav": {
       "dashboard": "Tableau de bord",
       "profile": "Profil",
@@ -15,14 +17,18 @@
       "logout": "Se déconnecter",
       "openMenu": "Ouvrir le menu",
       "closeMenu": "Fermer le menu",
-      "loading": "Chargement..."
+      "loading": "Chargement...",
+      "account": "Compte"
     },
     "login": {
       "title": "Connexion partenaire",
       "description": "Connectez-vous pour gérer votre activité sur DVIBE.",
       "submit": "Se connecter"
     },
-    "fields": { "email": "Adresse e-mail", "password": "Mot de passe" },
+    "fields": {
+      "email": "Adresse e-mail",
+      "password": "Mot de passe"
+    },
     "errors": {
       "email": "Saisissez une adresse e-mail valide.",
       "password": "Saisissez votre mot de passe.",
@@ -32,7 +38,32 @@
     },
     "dashboard": {
       "title": "Tableau de bord",
-      "description": "Choisissez ce que vous souhaitez gérer."
+      "description": "Choisissez ce que vous souhaitez gérer.",
+      "loading": "Chargement...",
+      "loadFailed": "Impossible de charger votre tableau de bord.",
+      "retry": "Réessayer",
+      "needProfile": "Créez le profil de votre restaurant pour voir votre tableau de bord.",
+      "goToProfile": "Créer le profil",
+      "quickActions": "Actions rapides",
+      "stats": {
+        "menuItems": "Articles du menu",
+        "availableItems": "Articles disponibles",
+        "categories": "Catégories",
+        "photos": "Photos"
+      },
+      "restaurantStatus": {
+        "label": "Restaurant",
+        "OPEN": "Ouvert",
+        "CLOSED": "Fermé"
+      },
+      "charts": {
+        "itemsPerCategory": "Articles par catégorie",
+        "availability": "Disponibilité des articles",
+        "available": "Disponibles",
+        "unavailable": "Indisponibles",
+        "noData": "Aucune donnée pour le moment.",
+        "total": "articles"
+      }
     },
     "forbidden": {
       "title": "Accès refusé",

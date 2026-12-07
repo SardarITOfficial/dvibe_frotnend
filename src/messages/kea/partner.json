@@ -1,6 +1,8 @@
 {
   "Partner": {
-    "modules": { "restaurant": "Restorante" },
+    "modules": {
+      "restaurant": "Restorante"
+    },
     "nav": {
       "dashboard": "Painel",
       "profile": "Perfil",
@@ -15,14 +17,18 @@
       "logout": "Sai",
       "openMenu": "Abri menu",
       "closeMenu": "Fecha menu",
-      "loading": "Ta karega..."
+      "loading": "Ta karega...",
+      "account": "Kónta"
     },
     "login": {
       "title": "Login di parseru",
       "description": "Entra pa jere bu negósiu na DVIBE.",
       "submit": "Entra"
     },
-    "fields": { "email": "Enderesu di email", "password": "Senha" },
+    "fields": {
+      "email": "Enderesu di email",
+      "password": "Senha"
+    },
     "errors": {
       "email": "Skrebe un email válidu.",
       "password": "Skrebe bu senha.",
@@ -32,7 +38,32 @@
     },
     "dashboard": {
       "title": "Painel",
-      "description": "Skodje kuze ki bu kre jere."
+      "description": "Skodje kuze ki bu kre jere.",
+      "loading": "Ta karegá...",
+      "loadFailed": "Nu konsigi karegá bu painel.",
+      "retry": "Tenta di novu",
+      "needProfile": "Kria perfil di bu restorante pa odja bu painel.",
+      "goToProfile": "Kria perfil",
+      "quickActions": "Asons rápidu",
+      "stats": {
+        "menuItems": "Itens di menu",
+        "availableItems": "Itens disponível",
+        "categories": "Kategoria",
+        "photos": "Fotu"
+      },
+      "restaurantStatus": {
+        "label": "Restorante",
+        "OPEN": "Abertu",
+        "CLOSED": "Fetxadu"
+      },
+      "charts": {
+        "itemsPerCategory": "Itens pa kategoria",
+        "availability": "Disponibilidadi di itens",
+        "available": "Disponível",
+        "unavailable": "Indisponível",
+        "noData": "Inda ka ten dadu.",
+        "total": "itens"
+      }
     },
     "forbidden": {
       "title": "Asesu ka permitidu",

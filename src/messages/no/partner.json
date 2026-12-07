@@ -1,6 +1,8 @@
 {
   "Partner": {
-    "modules": { "restaurant": "Restaurant" },
+    "modules": {
+      "restaurant": "Restaurant"
+    },
     "nav": {
       "dashboard": "Oversikt",
       "profile": "Profil",
@@ -15,14 +17,18 @@
       "logout": "Logg ut",
       "openMenu": "Åpne meny",
       "closeMenu": "Lukk meny",
-      "loading": "Laster..."
+      "loading": "Laster...",
+      "account": "Konto"
     },
     "login": {
       "title": "Partnerinnlogging",
       "description": "Logg inn for å administrere virksomheten din på DVIBE.",
       "submit": "Logg inn"
     },
-    "fields": { "email": "E-postadresse", "password": "Passord" },
+    "fields": {
+      "email": "E-postadresse",
+      "password": "Passord"
+    },
     "errors": {
       "email": "Skriv inn en gyldig e-postadresse.",
       "password": "Skriv inn passordet ditt.",
@@ -32,7 +38,32 @@
     },
     "dashboard": {
       "title": "Oversikt",
-      "description": "Velg hva du vil administrere."
+      "description": "Velg hva du vil administrere.",
+      "loading": "Laster...",
+      "loadFailed": "Kunne ikke laste dashbordet.",
+      "retry": "Prøv igjen",
+      "needProfile": "Opprett restaurantprofilen din for å se dashbordet.",
+      "goToProfile": "Opprett profil",
+      "quickActions": "Hurtighandlinger",
+      "stats": {
+        "menuItems": "Menyelementer",
+        "availableItems": "Tilgjengelige elementer",
+        "categories": "Kategorier",
+        "photos": "Bilder"
+      },
+      "restaurantStatus": {
+        "label": "Restaurant",
+        "OPEN": "Åpen",
+        "CLOSED": "Stengt"
+      },
+      "charts": {
+        "itemsPerCategory": "Elementer per kategori",
+        "availability": "Tilgjengelighet for elementer",
+        "available": "Tilgjengelig",
+        "unavailable": "Ikke tilgjengelig",
+        "noData": "Ingen data ennå.",
+        "total": "elementer"
+      }
     },
     "forbidden": {
       "title": "Tilgang nektet",

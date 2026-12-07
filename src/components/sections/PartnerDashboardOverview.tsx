@@ -1,0 +1,182 @@
+"use client";
+
+import { useTranslations } from "next-intl";
+import { FiCheckCircle, FiClipboard, FiImage, FiList } from "react-icons/fi";
+
+import { BarChart } from "@/components/ui/BarChart";
+import { Button } from "@/components/ui/Button";
+import { DonutChart } from "@/components/ui/DonutChart";
+import { StatCard } from "@/components/ui/StatCard";
+import { PARTNER_MODULES } from "@/constants/partnerModules";
+import { useAsyncResource } from "@/hooks/useAsyncResource";
+import { getPartnerMenu } from "@/lib/api/partnerMenu";
+import {
+  getPartnerRestaurant,
+  listPartnerPhotos,
+} from "@/lib/api/partnerRestaurant";
+import { Link } from "@/lib/i18n/navigation";
+import { getPartnerMenuStats } from "@/utils/partnerDashboard";
+
+const CARD_CLASSES =
+  "flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 shadow-sm";
+
+export default function PartnerDashboardOverview() {
+  const t = useTranslations("Partner");
+  const restaurant = useAsyncResource(getPartnerRestaurant);
+  const menu = useAsyncResource(getPartnerMenu);
+  const photos = useAsyncResource(listPartnerPhotos);
+
+  function reloadAll() {
+    restaurant.reload();
+    menu.reload();
+    photos.reload();
+  }
+
+  if (restaurant.isLoading || menu.isLoading || photos.isLoading) {
+    return <p className="text-muted">{t("dashboard.loading")}</p>;
+  }
+
+  if (restaurant.hasError || menu.hasError || photos.hasError) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-danger">{t("dashboard.loadFailed")}</p>
+        <Button type="button" variant="soft" size="sm" onClick={reloadAll}>
+          {t("dashboard.retry")}
+        </Button>
+      </div>
+    );
+  }
+
+  if (!restaurant.data) {
+    return (
+      <div className="flex flex-col items-start gap-3">
+        <p className="text-muted">{t("dashboard.needProfile")}</p>
+        <Link
+          href="/partner/restaurant/profile"
+          className="inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-xs text-background transition-opacity hover:opacity-80"
+        >
+          {t("dashboard.goToProfile")}
+        </Link>
+      </div>
+    );
+  }
+
+  const stats = getPartnerMenuStats(menu.data ?? []);
+  const isOpen = restaurant.data.status === "OPEN";
+
+  return (
+    <div className="flex flex-col gap-8">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <div className="flex flex-col gap-1">
+          <h1 className="text-2xl font-bold text-ink">
+            {t("dashboard.title")}
+          </h1>
+          <p className="text-muted">{t("dashboard.description")}</p>
+        </div>
+
+        <span
+          className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${
+            isOpen ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
+          }`}
+        >
+          <span
+            aria-hidden
+            className={`size-2 rounded-full ${isOpen ? "bg-success" : "bg-danger"}`}
+          />
+          {t("dashboard.restaurantStatus.label")}:{" "}
+          {t(`dashboard.restaurantStatus.${restaurant.data.status}`)}
+        </span>
+      </div>
+
+      <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+        <StatCard
+          label={t("dashboard.stats.menuItems")}
+          value={stats.totalItems}
+          icon={<FiClipboard size={22} aria-hidden />}
+        />
+        <StatCard
+          label={t("dashboard.stats.availableItems")}
+          value={stats.availableItems}
+          icon={<FiCheckCircle size={22} aria-hidden />}
+        />
+        <StatCard
+          label={t("dashboard.stats.categories")}
+          value={stats.totalCategories}
+          icon={<FiList size={22} aria-hidden />}
+        />
+        <StatCard
+          label={t("dashboard.stats.photos")}
+          value={photos.data?.length ?? 0}
+          icon={<FiImage size={22} aria-hidden />}
+        />
+      </div>
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <section className={CARD_CLASSES}>
+          <h2 className="font-semibold text-ink">
+            {t("dashboard.charts.itemsPerCategory")}
+          </h2>
+          {stats.itemsPerCategory.length === 0 ? (
+            <p className="text-sm text-muted">{t("dashboard.charts.noData")}</p>
+          ) : (
+            <BarChart
+              data={stats.itemsPerCategory.map(({ id, name, count }) => ({
+                id,
+                label: name,
+                value: count,
+              }))}
+            />
+          )}
+        </section>
+
+        <section className={CARD_CLASSES}>
+          <h2 className="font-semibold text-ink">
+            {t("dashboard.charts.availability")}
+          </h2>
+          {stats.totalItems === 0 ? (
+            <p className="text-sm text-muted">{t("dashboard.charts.noData")}</p>
+          ) : (
+            <DonutChart
+              centerValue={String(stats.totalItems)}
+              centerLabel={t("dashboard.charts.total")}
+              segments={[
+                {
+                  label: t("dashboard.charts.available"),
+                  value: stats.availableItems,
+                  tone: "success",
+                },
+                {
+                  label: t("dashboard.charts.unavailable"),
+                  value: stats.unavailableItems,
+                  tone: "warning",
+                },
+              ]}
+            />
+          )}
+        </section>
+      </div>
+
+      {PARTNER_MODULES.map((partnerModule) => (
+        <section key={partnerModule.id} className="flex flex-col gap-3">
+          <h2 className="text-sm font-medium uppercase tracking-wider text-subtle">
+            {t("dashboard.quickActions")}
+          </h2>
+          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+            {partnerModule.navItems.map(({ key, href, icon: Icon }) => (
+              <Link
+                key={key}
+                href={href}
+                className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4 font-semibold text-ink shadow-sm transition-all hover:border-accent hover:shadow-md"
+              >
+                <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                  <Icon size={18} aria-hidden />
+                </span>
+                {t(`nav.${key}`)}
+              </Link>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  );
+}

@@ -1,6 +1,8 @@
 {
   "Partner": {
-    "modules": { "restaurant": "Restaurant" },
+    "modules": {
+      "restaurant": "Restaurant"
+    },
     "nav": {
       "dashboard": "Dashboard",
       "profile": "Profile",
@@ -15,14 +17,18 @@
       "logout": "Log out",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",
-      "loading": "Loading..."
+      "loading": "Loading...",
+      "account": "Account"
     },
     "login": {
       "title": "Partner login",
       "description": "Sign in to manage your business on DVIBE.",
       "submit": "Log in"
     },
-    "fields": { "email": "Email address", "password": "Password" },
+    "fields": {
+      "email": "Email address",
+      "password": "Password"
+    },
     "errors": {
       "email": "Enter a valid email address.",
       "password": "Enter your password.",
@@ -32,7 +38,32 @@
     },
     "dashboard": {
       "title": "Dashboard",
-      "description": "Choose what you would like to manage."
+      "description": "Choose what you would like to manage.",
+      "loading": "Loading...",
+      "loadFailed": "We could not load your dashboard.",
+      "retry": "Try again",
+      "needProfile": "Create your restaurant profile to see your dashboard.",
+      "goToProfile": "Create profile",
+      "quickActions": "Quick actions",
+      "stats": {
+        "menuItems": "Menu items",
+        "availableItems": "Available items",
+        "categories": "Categories",
+        "photos": "Photos"
+      },
+      "restaurantStatus": {
+        "label": "Restaurant",
+        "OPEN": "Open",
+        "CLOSED": "Closed"
+      },
+      "charts": {
+        "itemsPerCategory": "Items per category",
+        "availability": "Item availability",
+        "available": "Available",
+        "unavailable": "Unavailable",
+        "noData": "No data yet.",
+        "total": "items"
+      }
     },
     "forbidden": {
       "title": "Access denied",

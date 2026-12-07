@@ -140,7 +140,7 @@ export default function PartnerPhotosManager() {
   const gallery = photos.data ?? [];
 
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-ink">{t("photos.title")}</h1>
@@ -168,7 +168,9 @@ export default function PartnerPhotosManager() {
       )}
 
       {gallery.length === 0 ? (
-        <p className="text-muted">{t("photos.empty")}</p>
+        <p className="rounded-2xl border border-dashed border-border bg-background p-8 text-center text-muted">
+          {t("photos.empty")}
+        </p>
       ) : (
         <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
           {gallery.map((photo) => {
@@ -177,7 +179,7 @@ export default function PartnerPhotosManager() {
             return (
               <li
                 key={photo.id}
-                className="flex flex-col overflow-hidden rounded-2xl bg-background shadow-md"
+                className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm transition-shadow hover:shadow-md"
               >
                 <div className="relative aspect-4/3">
                   <Image
@@ -187,12 +189,15 @@ export default function PartnerPhotosManager() {
                     unoptimized
                     className="object-cover"
                   />
+                  {isCover && (
+                    <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-background shadow-sm">
+                      {t("photos.cover")}
+                    </span>
+                  )}
                 </div>
                 <div className="flex items-center justify-between gap-2 p-3">
                   {isCover ? (
-                    <span className="text-xs font-semibold text-accent">
-                      {t("photos.cover")}
-                    </span>
+                    <span aria-hidden />
                   ) : (
                     <Button
                       type="button"
@@ -206,8 +211,9 @@ export default function PartnerPhotosManager() {
                   )}
                   <Button
                     type="button"
+                    variant="danger"
+                    size="sm"
                     disabled={isBusy}
-                    className="cursor-pointer rounded-full bg-danger px-3 py-1 text-xs font-semibold text-background transition-opacity hover:opacity-80"
                     onClick={() =>
                       handleRemove(photo.id, photo.mediaId, photo.media.url)
                     }

@@ -70,7 +70,7 @@ export default function PartnerCategoriesManager() {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
+    <div className="flex max-w-4xl flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-ink">
@@ -95,30 +95,41 @@ export default function PartnerCategoriesManager() {
       )}
 
       {data.length === 0 ? (
-        <p className="text-muted">{t("categories.empty")}</p>
+        <p className="rounded-2xl border border-dashed border-border bg-background p-8 text-center text-muted">
+          {t("categories.empty")}
+        </p>
       ) : (
         <ul className="flex flex-col gap-3">
           {data.map((category) => (
             <li
               key={category.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-background p-4 shadow-md"
+              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-background p-4 shadow-sm transition-shadow hover:shadow-md"
             >
-              <div className="flex min-w-0 flex-col gap-1">
+              <div className="flex min-w-0 flex-col gap-2">
                 <p className="truncate font-semibold text-ink">
                   {category.name}
                 </p>
-                <p className="text-sm text-muted">
-                  {t("categories.items", { count: category.items.length })}
-                  {" · "}
-                  {category.isActive
-                    ? t("categories.active")
-                    : t("categories.inactive")}
-                </p>
-                {!isCategoryVisible(category) && (
-                  <p className="text-xs font-semibold text-warning">
-                    {t("categories.hidden")}
-                  </p>
-                )}
+                <div className="flex flex-wrap items-center gap-2 text-sm">
+                  <span className="text-muted">
+                    {t("categories.items", { count: category.items.length })}
+                  </span>
+                  <span
+                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      category.isActive
+                        ? "bg-success/10 text-success"
+                        : "bg-danger/10 text-danger"
+                    }`}
+                  >
+                    {category.isActive
+                      ? t("categories.active")
+                      : t("categories.inactive")}
+                  </span>
+                  {!isCategoryVisible(category) && (
+                    <span className="rounded-full bg-warning/10 px-2.5 py-0.5 text-xs font-semibold text-warning">
+                      {t("categories.hidden")}
+                    </span>
+                  )}
+                </div>
               </div>
               <div className="flex gap-2">
                 <Button
@@ -131,7 +142,8 @@ export default function PartnerCategoriesManager() {
                 </Button>
                 <Button
                   type="button"
-                  className="cursor-pointer rounded-full bg-danger px-3 py-1 text-xs font-semibold text-background transition-opacity hover:opacity-80"
+                  variant="danger"
+                  size="sm"
                   onClick={() => handleDelete(category)}
                 >
                   {t("categories.delete")}

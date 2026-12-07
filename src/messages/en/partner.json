@@ -69,6 +69,61 @@
       "title": "Access denied",
       "description": "You are signed in, but your account does not have permission to use the partner portal.",
       "home": "Back to home"
+    },
+    "status": {
+      "PENDING": "Pending",
+      "ACCEPTED": "Accepted",
+      "PREPARING": "Preparing",
+      "READY": "Ready",
+      "COMPLETED": "Completed",
+      "REJECTED": "Rejected",
+      "CANCELLED": "Cancelled",
+      "CONFIRMED": "Confirmed"
+    },
+    "actions": {
+      "ACCEPTED": "Accept",
+      "REJECTED": "Reject",
+      "CANCELLED": "Cancel",
+      "PREPARING": "Start preparing",
+      "READY": "Mark ready",
+      "COMPLETED": "Complete",
+      "CONFIRMED": "Confirm"
+    },
+    "list": {
+      "all": "All",
+      "refresh": "Refresh",
+      "previous": "Previous",
+      "next": "Next",
+      "page": "Page {page} of {totalPages}",
+      "close": "Close",
+      "view": "View",
+      "customer": "Customer",
+      "phone": "Phone",
+      "notes": "Notes",
+      "total": "Total",
+      "status": "Status",
+      "actions": "Actions",
+      "items": "Items",
+      "generic": "Something went wrong. Please try again.",
+      "invalidTransition": "This status change is not allowed."
+    },
+    "orders": {
+      "title": "Orders",
+      "description": "Manage takeaway orders from your customers.",
+      "empty": "No orders yet.",
+      "placed": "Placed",
+      "order": "Order",
+      "itemsTitle": "Order items"
+    },
+    "reservations": {
+      "title": "Reservations",
+      "description": "Manage table reservations from your customers.",
+      "empty": "No reservations found.",
+      "dateFilter": "Filter by date",
+      "when": "When",
+      "guests": "Guests",
+      "request": "Special request",
+      "clearDate": "Clear date"
     }
   }
 }

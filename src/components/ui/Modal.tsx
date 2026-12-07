@@ -5,18 +5,27 @@ import { FiX } from "react-icons/fi";
 
 import { Button } from "@/components/ui/Button";
 
+type ModalSize = "md" | "xl";
+
 type ModalProps = {
   isOpen: boolean;
   title: string;
   closeLabel: string;
+  size?: ModalSize;
   onClose: () => void;
   children: ReactNode;
+};
+
+const SIZE_CLASSES: Record<ModalSize, string> = {
+  md: "max-w-2xl",
+  xl: "max-w-5xl",
 };
 
 export function Modal({
   isOpen,
   title,
   closeLabel,
+  size = "md",
   onClose,
   children,
 }: ModalProps) {
@@ -68,7 +77,7 @@ export function Modal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex max-h-full w-full max-w-2xl flex-col gap-6 overflow-y-auto rounded-t-2xl bg-background p-5 shadow-lg outline-none sm:rounded-2xl sm:p-6"
+        className={`flex max-h-full w-full ${SIZE_CLASSES[size]} flex-col gap-6 overflow-y-auto rounded-t-2xl bg-background p-5 shadow-lg outline-none sm:rounded-2xl sm:p-6`}
       >
         <div className="flex items-start justify-between gap-4">
           <h2 id={titleId} className="text-xl font-bold text-accent">

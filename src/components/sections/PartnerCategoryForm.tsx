@@ -81,32 +81,36 @@ export default function PartnerCategoryForm({
   const baseLanguage = t(`languages.${BASE_LOCALE}`);
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-      <FormField
-        name="name"
-        label={`${t("fields.name")} (${baseLanguage})`}
-        icon={<FiType size={16} strokeWidth={1.5} />}
-        defaultValue={category?.name}
-        error={errors.name}
-        onChange={clearFieldError("name")}
-      />
-      <FormField
-        name="description"
-        label={`${t("fields.description")} (${baseLanguage})`}
-        icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
-        defaultValue={category?.description ?? ""}
-        multiline
-        onChange={clearFieldError("description")}
-      />
-      <FormField
-        name="sortOrder"
-        type="number"
-        label={t("fields.sortOrder")}
-        icon={<FiHash size={16} strokeWidth={1.5} />}
-        defaultValue={category?.sortOrder.toString() ?? ""}
-        error={errors.sortOrder}
-        onChange={clearFieldError("sortOrder")}
-      />
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+      <div className="grid gap-5 md:grid-cols-2">
+        <FormField
+          name="name"
+          label={`${t("fields.name")} (${baseLanguage})`}
+          icon={<FiType size={16} strokeWidth={1.5} />}
+          defaultValue={category?.name}
+          error={errors.name}
+          onChange={clearFieldError("name")}
+        />
+        <FormField
+          name="sortOrder"
+          type="number"
+          label={t("fields.sortOrder")}
+          icon={<FiHash size={16} strokeWidth={1.5} />}
+          defaultValue={category?.sortOrder.toString() ?? ""}
+          error={errors.sortOrder}
+          onChange={clearFieldError("sortOrder")}
+        />
+        <div className="md:col-span-2">
+          <FormField
+            name="description"
+            label={`${t("fields.description")} (${baseLanguage})`}
+            icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
+            defaultValue={category?.description ?? ""}
+            multiline
+            onChange={clearFieldError("description")}
+          />
+        </div>
+      </div>
 
       <label className="flex items-center gap-3 text-sm font-medium text-charcoal">
         <Input

@@ -69,6 +69,61 @@
       "title": "Acceso denegado",
       "description": "Has iniciado sesión, pero tu cuenta no tiene permiso para usar el portal de socios.",
       "home": "Volver al inicio"
+    },
+    "status": {
+      "PENDING": "Pendiente",
+      "ACCEPTED": "Aceptado",
+      "PREPARING": "En preparación",
+      "READY": "Listo",
+      "COMPLETED": "Completado",
+      "REJECTED": "Rechazado",
+      "CANCELLED": "Cancelado",
+      "CONFIRMED": "Confirmado"
+    },
+    "actions": {
+      "ACCEPTED": "Aceptar",
+      "REJECTED": "Rechazar",
+      "CANCELLED": "Cancelar",
+      "PREPARING": "Iniciar preparación",
+      "READY": "Marcar como listo",
+      "COMPLETED": "Completar",
+      "CONFIRMED": "Confirmar"
+    },
+    "list": {
+      "all": "Todos",
+      "refresh": "Actualizar",
+      "previous": "Anterior",
+      "next": "Siguiente",
+      "page": "Página {page} de {totalPages}",
+      "close": "Cerrar",
+      "view": "Ver",
+      "customer": "Cliente",
+      "phone": "Teléfono",
+      "notes": "Notas",
+      "total": "Total",
+      "status": "Estado",
+      "actions": "Acciones",
+      "items": "Platos",
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "invalidTransition": "Este cambio de estado no está permitido."
+    },
+    "orders": {
+      "title": "Pedidos",
+      "description": "Gestiona los pedidos para llevar de tus clientes.",
+      "empty": "Aún no hay pedidos.",
+      "placed": "Recibido",
+      "order": "Pedido",
+      "itemsTitle": "Platos del pedido"
+    },
+    "reservations": {
+      "title": "Reservas",
+      "description": "Gestiona las reservas de mesa de tus clientes.",
+      "empty": "No se encontraron reservas.",
+      "dateFilter": "Filtrar por fecha",
+      "when": "Cuándo",
+      "guests": "Comensales",
+      "request": "Petición especial",
+      "clearDate": "Borrar fecha"
     }
   }
 }

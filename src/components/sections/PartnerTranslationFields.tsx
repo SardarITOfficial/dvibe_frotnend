@@ -26,35 +26,37 @@ export default function PartnerTranslationFields({
       </legend>
       <p className="text-xs text-muted">{t("fields.translationsHint")}</p>
 
-      {TRANSLATION_LOCALES.map((locale) => (
-        <div
-          key={locale}
-          className="flex flex-col gap-3 rounded-xl border border-border p-3"
-        >
-          <p className="text-sm font-semibold text-ink">
-            {t(`languages.${locale}`)}
-          </p>
-          <FormField
-            name={`name-${locale}`}
-            label={t("fields.name")}
-            icon={<FiGlobe size={16} strokeWidth={1.5} />}
-            defaultValue={getTranslationValue(translations, locale, "name")}
-            onChange={onChange}
-          />
-          <FormField
-            name={`description-${locale}`}
-            label={t("fields.description")}
-            icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
-            defaultValue={getTranslationValue(
-              translations,
-              locale,
-              "description",
-            )}
-            multiline
-            onChange={onChange}
-          />
-        </div>
-      ))}
+      <div className="grid gap-4 lg:grid-cols-2">
+        {TRANSLATION_LOCALES.map((locale) => (
+          <div
+            key={locale}
+            className="flex flex-col gap-3 rounded-xl border border-border p-4"
+          >
+            <p className="text-sm font-semibold text-ink">
+              {t(`languages.${locale}`)}
+            </p>
+            <FormField
+              name={`name-${locale}`}
+              label={t("fields.name")}
+              icon={<FiGlobe size={16} strokeWidth={1.5} />}
+              defaultValue={getTranslationValue(translations, locale, "name")}
+              onChange={onChange}
+            />
+            <FormField
+              name={`description-${locale}`}
+              label={t("fields.description")}
+              icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
+              defaultValue={getTranslationValue(
+                translations,
+                locale,
+                "description",
+              )}
+              multiline
+              onChange={onChange}
+            />
+          </div>
+        ))}
+      </div>
     </fieldset>
   );
 }

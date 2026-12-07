@@ -181,6 +181,7 @@ export default function PartnerCategoriesManager() {
       )}
 
       <Modal
+        size="xl"
         isOpen={editor !== null}
         title={
           editor?.category

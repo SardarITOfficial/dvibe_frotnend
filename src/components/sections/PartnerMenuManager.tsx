@@ -161,8 +161,12 @@ export default function PartnerMenuManager() {
             <table className="block w-full text-left md:table md:border-collapse">
               <thead className="hidden bg-card text-xs uppercase tracking-wider text-subtle md:table-header-group">
                 <tr>
-                  <th className={HEAD_CELL_CLASSES}>{t("menu.columns.item")}</th>
-                  <th className={HEAD_CELL_CLASSES}>{t("menu.columns.price")}</th>
+                  <th className={HEAD_CELL_CLASSES}>
+                    {t("menu.columns.item")}
+                  </th>
+                  <th className={HEAD_CELL_CLASSES}>
+                    {t("menu.columns.price")}
+                  </th>
                   <th className={HEAD_CELL_CLASSES}>
                     {t("menu.columns.status")}
                   </th>
@@ -257,6 +261,7 @@ export default function PartnerMenuManager() {
       ))}
 
       <Modal
+        size="xl"
         isOpen={editor !== null}
         title={editor?.item ? t("menu.editTitle") : t("menu.addTitle")}
         closeLabel={t("close")}

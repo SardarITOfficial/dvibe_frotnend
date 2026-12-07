@@ -69,6 +69,61 @@
       "title": "Acesso negado",
       "description": "A sua sessão está iniciada, mas a sua conta não tem permissão para usar o portal de parceiros.",
       "home": "Voltar ao início"
+    },
+    "status": {
+      "PENDING": "Pendente",
+      "ACCEPTED": "Aceite",
+      "PREPARING": "Em preparação",
+      "READY": "Pronto",
+      "COMPLETED": "Concluído",
+      "REJECTED": "Rejeitado",
+      "CANCELLED": "Cancelado",
+      "CONFIRMED": "Confirmado"
+    },
+    "actions": {
+      "ACCEPTED": "Aceitar",
+      "REJECTED": "Rejeitar",
+      "CANCELLED": "Cancelar",
+      "PREPARING": "Iniciar preparação",
+      "READY": "Marcar como pronto",
+      "COMPLETED": "Concluir",
+      "CONFIRMED": "Confirmar"
+    },
+    "list": {
+      "all": "Todos",
+      "refresh": "Atualizar",
+      "previous": "Anterior",
+      "next": "Seguinte",
+      "page": "Página {page} de {totalPages}",
+      "close": "Fechar",
+      "view": "Ver",
+      "customer": "Cliente",
+      "phone": "Telefone",
+      "notes": "Notas",
+      "total": "Total",
+      "status": "Estado",
+      "actions": "Ações",
+      "items": "Itens",
+      "generic": "Algo correu mal. Tente novamente.",
+      "invalidTransition": "Esta alteração de estado não é permitida."
+    },
+    "orders": {
+      "title": "Pedidos",
+      "description": "Gira os pedidos para levar dos seus clientes.",
+      "empty": "Ainda sem pedidos.",
+      "placed": "Recebido",
+      "order": "Pedido",
+      "itemsTitle": "Itens do pedido"
+    },
+    "reservations": {
+      "title": "Reservas",
+      "description": "Gira as reservas de mesa dos seus clientes.",
+      "empty": "Nenhuma reserva encontrada.",
+      "dateFilter": "Filtrar por data",
+      "when": "Quando",
+      "guests": "Pessoas",
+      "request": "Pedido especial",
+      "clearDate": "Limpar data"
     }
   }
 }

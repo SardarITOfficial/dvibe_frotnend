@@ -69,6 +69,61 @@
       "title": "Tilgang nektet",
       "description": "Du er logget inn, men kontoen din har ikke tilgang til partnerportalen.",
       "home": "Tilbake til forsiden"
+    },
+    "status": {
+      "PENDING": "Venter",
+      "ACCEPTED": "Akseptert",
+      "PREPARING": "Under tilberedning",
+      "READY": "Klar",
+      "COMPLETED": "Fullført",
+      "REJECTED": "Avvist",
+      "CANCELLED": "Kansellert",
+      "CONFIRMED": "Bekreftet"
+    },
+    "actions": {
+      "ACCEPTED": "Aksepter",
+      "REJECTED": "Avvis",
+      "CANCELLED": "Kanseller",
+      "PREPARING": "Start tilberedning",
+      "READY": "Merk som klar",
+      "COMPLETED": "Fullfør",
+      "CONFIRMED": "Bekreft"
+    },
+    "list": {
+      "all": "Alle",
+      "refresh": "Oppdater",
+      "previous": "Forrige",
+      "next": "Neste",
+      "page": "Side {page} av {totalPages}",
+      "close": "Lukk",
+      "view": "Vis",
+      "customer": "Kunde",
+      "phone": "Telefon",
+      "notes": "Notater",
+      "total": "Totalt",
+      "status": "Status",
+      "actions": "Handlinger",
+      "items": "Elementer",
+      "generic": "Noe gikk galt. Prøv igjen.",
+      "invalidTransition": "Denne statusendringen er ikke tillatt."
+    },
+    "orders": {
+      "title": "Bestillinger",
+      "description": "Administrer takeaway-bestillinger fra kundene dine.",
+      "empty": "Ingen bestillinger ennå.",
+      "placed": "Mottatt",
+      "order": "Bestilling",
+      "itemsTitle": "Bestillingselementer"
+    },
+    "reservations": {
+      "title": "Reservasjoner",
+      "description": "Administrer bordreservasjoner fra kundene dine.",
+      "empty": "Ingen reservasjoner funnet.",
+      "dateFilter": "Filtrer etter dato",
+      "when": "Når",
+      "guests": "Gjester",
+      "request": "Spesiell forespørsel",
+      "clearDate": "Fjern dato"
     }
   }
 }

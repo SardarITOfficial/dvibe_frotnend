@@ -16,10 +16,7 @@ import {
   MAX_IMAGE_BYTES,
 } from "@/constants/partnerMedia";
 import { useFormErrors } from "@/hooks/useFormErrors";
-import {
-  createPartnerItem,
-  updatePartnerItem,
-} from "@/lib/api/partnerMenu";
+import { createPartnerItem, updatePartnerItem } from "@/lib/api/partnerMenu";
 import { uploadPartnerMedia } from "@/lib/api/partnerRestaurant";
 import type { PartnerMenuCategory, PartnerMenuItem } from "@/types";
 import { buildItemPayload, readFields } from "@/utils/partnerMenu";
@@ -96,7 +93,10 @@ export default function PartnerMenuItemForm({
 
       onSaved();
     } catch {
-      setFieldError("form", t(step === "image" ? "errors.imageFailed" : "generic"));
+      setFieldError(
+        "form",
+        t(step === "image" ? "errors.imageFailed" : "generic"),
+      );
       setIsSubmitting(false);
     }
   }
@@ -104,87 +104,97 @@ export default function PartnerMenuItemForm({
   const baseLanguage = t(`languages.${BASE_LOCALE}`);
 
   return (
-    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-5">
-      <div className="flex flex-col gap-1.5">
-        <span className="text-sm font-medium text-charcoal">
-          {t("fields.category")}
-        </span>
-        <Select
-          name="categoryId"
-          variant="field"
-          aria-label={t("fields.category")}
-          options={categories.map((category) => ({
-            label: category.name,
-            value: category.id,
-          }))}
-          defaultValue={item?.categoryId ?? ""}
-          placeholder={t("fields.category")}
-          onChange={clearFieldError("categoryId")}
+    <form onSubmit={handleSubmit} noValidate className="flex flex-col gap-6">
+      <div className="grid gap-5 md:grid-cols-2">
+        <div className="flex flex-col gap-1.5">
+          <span className="text-sm font-medium text-charcoal">
+            {t("fields.category")}
+          </span>
+          <Select
+            name="categoryId"
+            variant="field"
+            aria-label={t("fields.category")}
+            options={categories.map((category) => ({
+              label: category.name,
+              value: category.id,
+            }))}
+            defaultValue={item?.categoryId ?? ""}
+            placeholder={t("fields.category")}
+            onChange={clearFieldError("categoryId")}
+          />
+          {errors.categoryId && (
+            <p role="alert" className="text-sm font-medium text-danger">
+              {errors.categoryId}
+            </p>
+          )}
+        </div>
+
+        <FormField
+          name="price"
+          label={t("fields.price")}
+          icon={<FiTag size={16} strokeWidth={1.5} />}
+          defaultValue={item?.price}
+          error={errors.price}
+          onChange={clearFieldError("price")}
         />
-        {errors.categoryId && (
-          <p role="alert" className="text-sm font-medium text-danger">
-            {errors.categoryId}
-          </p>
-        )}
-      </div>
 
-      <FormField
-        name="name"
-        label={`${t("fields.name")} (${baseLanguage})`}
-        icon={<FiType size={16} strokeWidth={1.5} />}
-        defaultValue={item?.name}
-        error={errors.name}
-        onChange={clearFieldError("name")}
-      />
-      <FormField
-        name="description"
-        label={`${t("fields.description")} (${baseLanguage})`}
-        icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
-        defaultValue={item?.description ?? ""}
-        multiline
-        onChange={clearFieldError("description")}
-      />
-      <FormField
-        name="price"
-        label={t("fields.price")}
-        icon={<FiTag size={16} strokeWidth={1.5} />}
-        defaultValue={item?.price}
-        error={errors.price}
-        onChange={clearFieldError("price")}
-      />
+        <div className="md:col-span-2">
+          <FormField
+            name="name"
+            label={`${t("fields.name")} (${baseLanguage})`}
+            icon={<FiType size={16} strokeWidth={1.5} />}
+            defaultValue={item?.name}
+            error={errors.name}
+            onChange={clearFieldError("name")}
+          />
+        </div>
 
-      <div className="flex flex-col gap-1.5">
-        <label
-          htmlFor="item-image"
-          className="text-sm font-medium text-charcoal"
-        >
-          {t("fields.image")}
-        </label>
-        {item?.image && (
-          <div className="relative size-20 overflow-hidden rounded-lg">
-            <Image
-              src={item.image}
-              alt={item.name}
-              fill
-              unoptimized
-              className="object-cover"
+        <div className="md:col-span-2">
+          <FormField
+            name="description"
+            label={`${t("fields.description")} (${baseLanguage})`}
+            icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
+            defaultValue={item?.description ?? ""}
+            multiline
+            onChange={clearFieldError("description")}
+          />
+        </div>
+
+        <div className="flex flex-col gap-1.5 md:col-span-2">
+          <label
+            htmlFor="item-image"
+            className="text-sm font-medium text-charcoal"
+          >
+            {t("fields.image")}
+          </label>
+          <div className="flex flex-wrap items-center gap-4">
+            {item?.image && (
+              <div className="relative size-20 shrink-0 overflow-hidden rounded-lg">
+                <Image
+                  src={item.image}
+                  alt={item.name}
+                  fill
+                  unoptimized
+                  className="object-cover"
+                />
+              </div>
+            )}
+            <Input
+              id="item-image"
+              type="file"
+              name="image"
+              accept={ACCEPTED_IMAGE_TYPES.join(",")}
+              className="text-sm text-ink"
+              onChange={clearFieldError("image")}
             />
           </div>
-        )}
-        <Input
-          id="item-image"
-          type="file"
-          name="image"
-          accept={ACCEPTED_IMAGE_TYPES.join(",")}
-          className="text-sm text-ink"
-          onChange={clearFieldError("image")}
-        />
-        <p className="text-xs text-muted">{t("fields.imageHint")}</p>
-        {errors.image && (
-          <p role="alert" className="text-sm font-medium text-danger">
-            {errors.image}
-          </p>
-        )}
+          <p className="text-xs text-muted">{t("fields.imageHint")}</p>
+          {errors.image && (
+            <p role="alert" className="text-sm font-medium text-danger">
+              {errors.image}
+            </p>
+          )}
+        </div>
       </div>
 
       <PartnerTranslationFields

@@ -69,6 +69,61 @@
       "title": "Asesu ka permitidu",
       "description": "Bu sta entradu, ma bu konta ka ten pirmison pa uza portal di parseru.",
       "home": "Volta pa inísiu"
+    },
+    "status": {
+      "PENDING": "Pendenti",
+      "ACCEPTED": "Aseitadu",
+      "PREPARING": "Ta prepará",
+      "READY": "Prontu",
+      "COMPLETED": "Kompletadu",
+      "REJECTED": "Rijeitadu",
+      "CANCELLED": "Kanseladu",
+      "CONFIRMED": "Konfirmadu"
+    },
+    "actions": {
+      "ACCEPTED": "Aseita",
+      "REJECTED": "Rijeita",
+      "CANCELLED": "Kansela",
+      "PREPARING": "Kumesa prepara",
+      "READY": "Marka kuma prontu",
+      "COMPLETED": "Kompleta",
+      "CONFIRMED": "Konfirma"
+    },
+    "list": {
+      "all": "Tudu",
+      "refresh": "Atualiza",
+      "previous": "Anterior",
+      "next": "Sigi",
+      "page": "Pájina {page} di {totalPages}",
+      "close": "Fexa",
+      "view": "Odja",
+      "customer": "Klienti",
+      "phone": "Telefoni",
+      "notes": "Notas",
+      "total": "Total",
+      "status": "Estadu",
+      "actions": "Asons",
+      "items": "Itens",
+      "generic": "Algu ka sai dretu. Tenta di novu.",
+      "invalidTransition": "Es mudansa di estadu ka permitidu."
+    },
+    "orders": {
+      "title": "Pedidus",
+      "description": "Jere pedidu pa leba di bu klienti.",
+      "empty": "Inda ka ten pedidu.",
+      "placed": "Risibidu",
+      "order": "Pedidu",
+      "itemsTitle": "Itens di pedidu"
+    },
+    "reservations": {
+      "title": "Rezervas",
+      "description": "Jere rezerva di mesa di bu klienti.",
+      "empty": "Ka diska nenhun rezerva.",
+      "dateFilter": "Filtra pa data",
+      "when": "Kuandu",
+      "guests": "Pesoas",
+      "request": "Pidi spesial",
+      "clearDate": "Limpa data"
     }
   }
 }

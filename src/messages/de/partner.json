@@ -69,6 +69,61 @@
       "title": "Zugriff verweigert",
       "description": "Sie sind angemeldet, aber Ihr Konto hat keine Berechtigung für das Partnerportal.",
       "home": "Zur Startseite"
+    },
+    "status": {
+      "PENDING": "Ausstehend",
+      "ACCEPTED": "Akzeptiert",
+      "PREPARING": "In Zubereitung",
+      "READY": "Bereit",
+      "COMPLETED": "Abgeschlossen",
+      "REJECTED": "Abgelehnt",
+      "CANCELLED": "Storniert",
+      "CONFIRMED": "Bestätigt"
+    },
+    "actions": {
+      "ACCEPTED": "Akzeptieren",
+      "REJECTED": "Ablehnen",
+      "CANCELLED": "Stornieren",
+      "PREPARING": "Zubereitung starten",
+      "READY": "Als bereit markieren",
+      "COMPLETED": "Abschließen",
+      "CONFIRMED": "Bestätigen"
+    },
+    "list": {
+      "all": "Alle",
+      "refresh": "Aktualisieren",
+      "previous": "Zurück",
+      "next": "Weiter",
+      "page": "Seite {page} von {totalPages}",
+      "close": "Schließen",
+      "view": "Ansehen",
+      "customer": "Kunde",
+      "phone": "Telefon",
+      "notes": "Notizen",
+      "total": "Gesamt",
+      "status": "Status",
+      "actions": "Aktionen",
+      "items": "Positionen",
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "invalidTransition": "Diese Statusänderung ist nicht erlaubt."
+    },
+    "orders": {
+      "title": "Bestellungen",
+      "description": "Verwalten Sie die Abholbestellungen Ihrer Kunden.",
+      "empty": "Noch keine Bestellungen.",
+      "placed": "Eingegangen",
+      "order": "Bestellung",
+      "itemsTitle": "Bestellpositionen"
+    },
+    "reservations": {
+      "title": "Reservierungen",
+      "description": "Verwalten Sie die Tischreservierungen Ihrer Kunden.",
+      "empty": "Keine Reservierungen gefunden.",
+      "dateFilter": "Nach Datum filtern",
+      "when": "Wann",
+      "guests": "Gäste",
+      "request": "Besonderer Wunsch",
+      "clearDate": "Datum löschen"
     }
   }
 }

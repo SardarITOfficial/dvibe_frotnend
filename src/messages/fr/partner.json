@@ -69,6 +69,61 @@
       "title": "Accès refusé",
       "description": "Vous êtes connecté, mais votre compte n'a pas l'autorisation d'utiliser l'espace partenaire.",
       "home": "Retour à l'accueil"
+    },
+    "status": {
+      "PENDING": "En attente",
+      "ACCEPTED": "Acceptée",
+      "PREPARING": "En préparation",
+      "READY": "Prête",
+      "COMPLETED": "Terminée",
+      "REJECTED": "Refusée",
+      "CANCELLED": "Annulée",
+      "CONFIRMED": "Confirmée"
+    },
+    "actions": {
+      "ACCEPTED": "Accepter",
+      "REJECTED": "Refuser",
+      "CANCELLED": "Annuler",
+      "PREPARING": "Commencer la préparation",
+      "READY": "Marquer comme prête",
+      "COMPLETED": "Terminer",
+      "CONFIRMED": "Confirmer"
+    },
+    "list": {
+      "all": "Tous",
+      "refresh": "Actualiser",
+      "previous": "Précédent",
+      "next": "Suivant",
+      "page": "Page {page} sur {totalPages}",
+      "close": "Fermer",
+      "view": "Voir",
+      "customer": "Client",
+      "phone": "Téléphone",
+      "notes": "Notes",
+      "total": "Total",
+      "status": "Statut",
+      "actions": "Actions",
+      "items": "Articles",
+      "generic": "Une erreur s'est produite. Veuillez réessayer.",
+      "invalidTransition": "Ce changement de statut n'est pas autorisé."
+    },
+    "orders": {
+      "title": "Commandes",
+      "description": "Gérez les commandes à emporter de vos clients.",
+      "empty": "Aucune commande pour le moment.",
+      "placed": "Reçue",
+      "order": "Commande",
+      "itemsTitle": "Articles de la commande"
+    },
+    "reservations": {
+      "title": "Réservations",
+      "description": "Gérez les réservations de table de vos clients.",
+      "empty": "Aucune réservation trouvée.",
+      "dateFilter": "Filtrer par date",
+      "when": "Quand",
+      "guests": "Convives",
+      "request": "Demande spéciale",
+      "clearDate": "Effacer la date"
     }
   }
 }

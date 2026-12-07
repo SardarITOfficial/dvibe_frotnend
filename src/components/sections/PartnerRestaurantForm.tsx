@@ -96,34 +96,35 @@ export default function PartnerRestaurantForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex flex-col gap-5 rounded-2xl bg-background p-5 shadow-md sm:p-6"
+      className="flex w-full flex-col gap-8 rounded-2xl border border-border bg-background p-5 shadow-sm sm:p-8"
     >
-      <FormField
-        name="name"
-        label={t("fields.name")}
-        icon={<FiType size={16} strokeWidth={1.5} />}
-        defaultValue={restaurant?.name}
-        error={errors.name}
-        onChange={clearFieldError("name")}
-      />
-      <FormField
-        name="description"
-        label={t("fields.description")}
-        icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
-        defaultValue={restaurant?.description ?? ""}
-        multiline
-        onChange={clearFieldError("description")}
-      />
-      <FormField
-        name="address"
-        label={t("fields.address")}
-        icon={<FiMapPin size={16} strokeWidth={1.5} />}
-        defaultValue={restaurant?.address}
-        error={errors.address}
-        onChange={clearFieldError("address")}
-      />
-
-      <div className="grid gap-5 sm:grid-cols-2">
+      <div className="grid gap-5 md:grid-cols-2">
+        <FormField
+          name="name"
+          label={t("fields.name")}
+          icon={<FiType size={16} strokeWidth={1.5} />}
+          defaultValue={restaurant?.name}
+          error={errors.name}
+          onChange={clearFieldError("name")}
+        />
+        <FormField
+          name="address"
+          label={t("fields.address")}
+          icon={<FiMapPin size={16} strokeWidth={1.5} />}
+          defaultValue={restaurant?.address}
+          error={errors.address}
+          onChange={clearFieldError("address")}
+        />
+        <div className="md:col-span-2">
+          <FormField
+            name="description"
+            label={t("fields.description")}
+            icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
+            defaultValue={restaurant?.description ?? ""}
+            multiline
+            onChange={clearFieldError("description")}
+          />
+        </div>
         <FormField
           name="phone"
           type="tel"
@@ -170,28 +171,33 @@ export default function PartnerRestaurantForm({
         </div>
       </div>
 
-      <fieldset className="flex flex-col gap-3">
-        <legend className="text-sm font-medium text-charcoal">
+      <fieldset className="flex flex-col gap-4">
+        <legend className="mb-1 text-sm font-medium text-charcoal">
           {t("fields.openingHours")}
         </legend>
-        {WEEK_DAYS.map((day) => (
-          <div key={day} className="grid grid-cols-[4rem_1fr_1fr] items-center gap-3">
-            <span className="text-sm font-semibold text-ink">
-              {t(`days.${day}`)}
-            </span>
-            {(["open", "close"] as const).map((edge) => (
-              <Input
-                key={edge}
-                type="time"
-                name={`hours-${day}-${edge}`}
-                defaultValue={week[day][edge]}
-                aria-label={`${t(`days.${day}`)} ${t(edge === "open" ? "fields.opens" : "fields.closes")}`}
-                className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent"
-                onChange={clearFieldError("hours")}
-              />
-            ))}
-          </div>
-        ))}
+        <div className="grid gap-3 lg:grid-cols-2 lg:gap-x-10">
+          {WEEK_DAYS.map((day) => (
+            <div
+              key={day}
+              className="grid grid-cols-[4rem_1fr_1fr] items-center gap-3"
+            >
+              <span className="text-sm font-semibold text-ink">
+                {t(`days.${day}`)}
+              </span>
+              {(["open", "close"] as const).map((edge) => (
+                <Input
+                  key={edge}
+                  type="time"
+                  name={`hours-${day}-${edge}`}
+                  defaultValue={week[day][edge]}
+                  aria-label={`${t(`days.${day}`)} ${t(edge === "open" ? "fields.opens" : "fields.closes")}`}
+                  className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent"
+                  onChange={clearFieldError("hours")}
+                />
+              ))}
+            </div>
+          ))}
+        </div>
         {errors.hours && (
           <p role="alert" className="text-sm font-medium text-danger">
             {errors.hours}

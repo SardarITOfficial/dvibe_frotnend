@@ -51,7 +51,7 @@ export default function PartnerRestaurantProfile() {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-8">
+    <div className="flex w-full flex-col gap-8">
       <div className="flex flex-col gap-1">
         <h1 className="text-2xl font-bold text-ink">
           {data ? t("profile.title") : t("profile.createTitle")}

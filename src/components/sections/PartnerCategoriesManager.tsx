@@ -15,6 +15,8 @@ import { isCategoryVisible } from "@/utils/partnerMenu";
 
 type EditorState = { category: PartnerMenuCategory | null } | null;
 
+const HEAD_CELL_CLASSES = "px-5 py-3 font-medium";
+
 export default function PartnerCategoriesManager() {
   const t = useTranslations("PartnerMenu");
   const { data, isLoading, hasError, reload } =
@@ -70,7 +72,7 @@ export default function PartnerCategoriesManager() {
   }
 
   return (
-    <div className="flex max-w-4xl flex-col gap-8">
+    <div className="flex w-full flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex flex-col gap-1">
           <h1 className="text-2xl font-bold text-ink">
@@ -99,59 +101,83 @@ export default function PartnerCategoriesManager() {
           {t("categories.empty")}
         </p>
       ) : (
-        <ul className="flex flex-col gap-3">
-          {data.map((category) => (
-            <li
-              key={category.id}
-              className="flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-border bg-background p-4 shadow-sm transition-shadow hover:shadow-md"
-            >
-              <div className="flex min-w-0 flex-col gap-2">
-                <p className="truncate font-semibold text-ink">
-                  {category.name}
-                </p>
-                <div className="flex flex-wrap items-center gap-2 text-sm">
-                  <span className="text-muted">
+        <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
+          <table className="block w-full text-left md:table md:border-collapse">
+            <thead className="hidden bg-card text-xs uppercase tracking-wider text-subtle md:table-header-group">
+              <tr>
+                <th className={HEAD_CELL_CLASSES}>
+                  {t("categories.columns.name")}
+                </th>
+                <th className={HEAD_CELL_CLASSES}>
+                  {t("categories.columns.items")}
+                </th>
+                <th className={HEAD_CELL_CLASSES}>
+                  {t("categories.columns.status")}
+                </th>
+                <th className={`${HEAD_CELL_CLASSES} text-right`}>
+                  {t("categories.columns.actions")}
+                </th>
+              </tr>
+            </thead>
+            <tbody className="block md:table-row-group">
+              {data.map((category) => (
+                <tr
+                  key={category.id}
+                  className="flex flex-wrap items-center gap-3 border-t border-border p-4 first:border-t-0 md:table-row md:p-0 md:hover:bg-card"
+                >
+                  <td className="min-w-0 flex-1 md:table-cell md:px-5 md:py-4">
+                    <p className="truncate font-semibold text-ink">
+                      {category.name}
+                    </p>
+                  </td>
+                  <td className="text-sm text-muted md:table-cell md:px-5 md:py-4">
                     {t("categories.items", { count: category.items.length })}
-                  </span>
-                  <span
-                    className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
-                      category.isActive
-                        ? "bg-success/10 text-success"
-                        : "bg-danger/10 text-danger"
-                    }`}
-                  >
-                    {category.isActive
-                      ? t("categories.active")
-                      : t("categories.inactive")}
-                  </span>
-                  {!isCategoryVisible(category) && (
-                    <span className="rounded-full bg-warning/10 px-2.5 py-0.5 text-xs font-semibold text-warning">
-                      {t("categories.hidden")}
-                    </span>
-                  )}
-                </div>
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  type="button"
-                  variant="soft"
-                  size="sm"
-                  onClick={() => setEditor({ category })}
-                >
-                  {t("categories.edit")}
-                </Button>
-                <Button
-                  type="button"
-                  variant="danger"
-                  size="sm"
-                  onClick={() => handleDelete(category)}
-                >
-                  {t("categories.delete")}
-                </Button>
-              </div>
-            </li>
-          ))}
-        </ul>
+                  </td>
+                  <td className="md:table-cell md:px-5 md:py-4">
+                    <div className="flex flex-wrap items-center gap-2">
+                      <span
+                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                          category.isActive
+                            ? "bg-success/10 text-success"
+                            : "bg-danger/10 text-danger"
+                        }`}
+                      >
+                        {category.isActive
+                          ? t("categories.active")
+                          : t("categories.inactive")}
+                      </span>
+                      {!isCategoryVisible(category) && (
+                        <span className="rounded-full bg-warning/10 px-2.5 py-0.5 text-xs font-semibold text-warning">
+                          {t("categories.hidden")}
+                        </span>
+                      )}
+                    </div>
+                  </td>
+                  <td className="w-full md:table-cell md:w-auto md:px-5 md:py-4">
+                    <div className="flex gap-2 md:justify-end">
+                      <Button
+                        type="button"
+                        variant="soft"
+                        size="sm"
+                        onClick={() => setEditor({ category })}
+                      >
+                        {t("categories.edit")}
+                      </Button>
+                      <Button
+                        type="button"
+                        variant="danger"
+                        size="sm"
+                        onClick={() => handleDelete(category)}
+                      >
+                        {t("categories.delete")}
+                      </Button>
+                    </div>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       )}
 
       <Modal

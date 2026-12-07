@@ -172,7 +172,7 @@ export default function PartnerPhotosManager() {
           {t("photos.empty")}
         </p>
       ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
           {gallery.map((photo) => {
             const isCover = restaurant.data?.coverImage === photo.media.url;
 

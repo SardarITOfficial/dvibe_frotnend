@@ -7,6 +7,7 @@
     },
     "shell": {
       "title": "DVIBE Admin",
+      "account": "Account",
       "logout": "Log out",
       "openMenu": "Open menu",
       "closeMenu": "Close menu",

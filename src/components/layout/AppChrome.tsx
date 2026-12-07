@@ -17,7 +17,9 @@ export default function AppChrome({
 }: AppChromeProps) {
   const pathname = usePathname();
 
-  if (pathname.startsWith("/partner")) return <>{children}</>;
+  if (pathname.startsWith("/partner") || pathname.startsWith("/admin")) {
+    return <>{children}</>;
+  }
 
   return (
     <>

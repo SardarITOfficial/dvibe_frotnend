@@ -47,6 +47,18 @@
       "addTitle": "Add event",
       "editTitle": "Edit event",
       "empty": "No events yet.",
+      "noResults": "No events match your filters.",
+      "searchPlaceholder": "Search by title or location",
+      "allStatuses": "All statuses",
+      "allCategories": "All categories",
+      "count": "{count, plural, one {# event} other {# events}}",
+      "columns": {
+        "event": "Event",
+        "dateTime": "Date and time",
+        "category": "Category",
+        "status": "Status",
+        "actions": "Actions"
+      },
       "confirmDelete": "Delete this event? This cannot be undone."
     },
     "sunsetSpots": {
@@ -115,6 +127,11 @@
       "status": "Status"
     },
     "sections": {
+      "basics": "Basic information",
+      "dateTime": "Date and time",
+      "image": "Image",
+      "venue": "Venue and booking",
+      "publishing": "Publishing",
       "tickets": "Tickets",
       "highlights": "Highlights",
       "policy": "Policy"

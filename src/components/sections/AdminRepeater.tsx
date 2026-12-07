@@ -2,6 +2,7 @@
 
 import { FiPlus, FiTrash2 } from "react-icons/fi";
 
+import FormSection from "@/components/common/FormSection";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 
@@ -19,7 +20,7 @@ type AdminRepeaterProps<Row extends Record<string, string>> = {
 };
 
 const INPUT_CLASSES =
-  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-ink outline-none placeholder:text-subtle focus:border-accent";
+  "h-10 w-full rounded-xl border border-border bg-background px-3 text-sm text-ink outline-none placeholder:text-subtle focus:border-accent sm:[&:last-child:nth-child(odd)]:col-span-2";
 
 export default function AdminRepeater<Row extends Record<string, string>>({
   title,
@@ -40,24 +41,24 @@ export default function AdminRepeater<Row extends Record<string, string>>({
   }
 
   return (
-    <fieldset className="flex flex-col gap-3">
-      <legend className="text-sm font-medium text-charcoal">{title}</legend>
-
+    <FormSection title={title}>
       {rows.map((row, index) => (
         <div
           key={index}
-          className="flex flex-col gap-3 rounded-xl border border-border p-3"
+          className="flex flex-col gap-3 rounded-xl bg-card p-3 sm:p-4"
         >
-          {fields.map(({ key, label }) => (
-            <Input
-              key={key}
-              value={row[key]}
-              placeholder={label}
-              aria-label={`${title} ${index + 1}: ${label}`}
-              className={INPUT_CLASSES}
-              onChange={(event) => updateRow(index, key, event.target.value)}
-            />
-          ))}
+          <div className="grid gap-3 sm:grid-cols-2">
+            {fields.map(({ key, label }) => (
+              <Input
+                key={key}
+                value={row[key]}
+                placeholder={label}
+                aria-label={`${title} ${index + 1}: ${label}`}
+                className={INPUT_CLASSES}
+                onChange={(event) => updateRow(index, key, event.target.value)}
+              />
+            ))}
+          </div>
           <Button
             type="button"
             variant="soft"
@@ -88,6 +89,6 @@ export default function AdminRepeater<Row extends Record<string, string>>({
           {error}
         </p>
       )}
-    </fieldset>
+    </FormSection>
   );
 }

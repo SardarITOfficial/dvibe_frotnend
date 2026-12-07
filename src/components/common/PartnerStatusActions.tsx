@@ -17,6 +17,8 @@ export default function PartnerStatusActions<S extends PartnerBookingStatus>({
 }: PartnerStatusActionsProps<S>) {
   const t = useTranslations("Partner");
 
+  const getLabel = (status: PartnerBookingStatus) => t(`actions.${status}`);
+
   return (
     <>
       {statuses.map((status) => (
@@ -28,7 +30,7 @@ export default function PartnerStatusActions<S extends PartnerBookingStatus>({
           disabled={disabled}
           onClick={() => onSelect(status)}
         >
-          {t(`actions.${status}`)}
+          {getLabel(status)}
         </Button>
       ))}
     </>

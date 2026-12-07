@@ -3,7 +3,7 @@ import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 
 import StatusPage from "@/components/common/StatusPage";
-import ErrorPage from "@/app/[locale]/error";
+import ErrorPage from "@/app/[locale]/error_sadfadsfa";
 import NotFound from "@/app/[locale]/not-found";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
 

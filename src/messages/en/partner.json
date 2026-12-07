@@ -54,7 +54,8 @@
       "restaurantStatus": {
         "label": "Restaurant",
         "OPEN": "Open",
-        "CLOSED": "Closed"
+        "CLOSED": "Closed",
+        "INACTIVE": "Inactive"
       },
       "charts": {
         "itemsPerCategory": "Items per category",

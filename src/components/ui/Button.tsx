@@ -45,7 +45,7 @@ const VARIANT_CLASSES: Record<
     lgSpacing: "px-6 py-3 text-base font-medium",
   },
   brand: {
-    look: "rounded-xl bg-brand text-background shadow-sm",
+    look: "rounded-xl bg-accent text-background shadow-sm",
     lgSpacing: "px-5 py-3 text-base font-semibold",
   },
 };

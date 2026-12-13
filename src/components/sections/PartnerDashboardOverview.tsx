@@ -59,7 +59,7 @@ export default function PartnerDashboardOverview() {
         <p className="text-muted">{t("dashboard.needProfile")}</p>
         <Link
           href="/partner/restaurant/profile"
-          className="inline-flex items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-80"
+          className="inline-flex items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-80"
         >
           {t("dashboard.goToProfile")}
         </Link>
@@ -74,7 +74,7 @@ export default function PartnerDashboardOverview() {
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="flex items-start gap-3">
-          <FiGrid size={32} aria-hidden className="mt-1 shrink-0 text-brand" />
+          <FiGrid size={32} aria-hidden className="mt-1 shrink-0 text-accent" />
           <div className="flex flex-col gap-1">
             <h1 className="text-3xl font-bold text-ink">
               {t("dashboard.title")}
@@ -175,9 +175,9 @@ export default function PartnerDashboardOverview() {
               <Link
                 key={key}
                 href={href}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4 font-semibold text-ink shadow-sm transition-all hover:border-brand hover:shadow-md"
+                className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4 font-semibold text-ink shadow-sm transition-all hover:border-accent hover:shadow-md"
               >
-                <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
                   <Icon size={18} aria-hidden />
                 </span>
                 {t(`nav.${key}`)}

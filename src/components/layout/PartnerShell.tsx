@@ -6,7 +6,7 @@ import { useTranslations } from "next-intl";
 import { FiChevronDown, FiLogOut, FiMenu, FiUser, FiX } from "react-icons/fi";
 import PartnerForbidden from "@/components/sections/PartnerForbidden";
 import { Button } from "@/components/ui/Button";
-import PartnerBanner from "@/components/layout/PartnerBanner";
+import PartnerOrdersBadge from "@/components/layout/PartnerOrdersBadge";
 import {
   PARTNER_DASHBOARD_ITEM,
   PARTNER_MODULES,
@@ -61,12 +61,13 @@ export default function PartnerShell({ children }: PartnerShellProps) {
         onClick={() => setIsMenuOpen(false)}
         className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
           isActive
-            ? "bg-brand text-background shadow-sm"
+            ? "bg-accent text-background shadow-sm"
             : "text-background/80 hover:bg-background/10 hover:text-background"
         }`}
       >
         <Icon size={20} aria-hidden />
         {t(`nav.${key}`)}
+        {key === "orders" && <PartnerOrdersBadge />}
       </Link>
     );
   }
@@ -113,7 +114,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
           />
         </Link>
 
-        <p className="rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-background">
+        <p className="rounded-xl bg-teal px-4 py-3 text-center text-sm font-semibold text-background">
           {t("shell.title")}
         </p>
 

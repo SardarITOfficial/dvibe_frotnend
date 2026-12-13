@@ -152,7 +152,7 @@ describe("Button", () => {
     render(<Button variant="brand">Add Event</Button>);
 
     expect(screen.getByRole("button", { name: "Add Event" })).toHaveClass(
-      "bg-brand",
+      "bg-accent",
       "rounded-xl",
     );
   });

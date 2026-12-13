@@ -1,0 +1,61 @@
+"use client";
+
+import Image from "next/image";
+import { useTranslations } from "next-intl";
+import { FiMapPin } from "react-icons/fi";
+
+import { StatusBadge, type StatusTone } from "@/components/ui/StatusBadge";
+import { useAsyncResource } from "@/hooks/useAsyncResource";
+import { getPartnerRestaurant } from "@/lib/api/partnerRestaurant";
+import type { PartnerRestaurantStatus } from "@/types";
+
+const FALLBACK_COVER = "/heroImage.jpg";
+
+const STATUS_TONES: Record<PartnerRestaurantStatus, StatusTone> = {
+  OPEN: "success",
+  CLOSED: "danger",
+  INACTIVE: "neutral",
+};
+
+export default function PartnerBanner() {
+  const t = useTranslations("Partner");
+  const { data: restaurant } = useAsyncResource(getPartnerRestaurant);
+
+  return (
+    <>
+      <Image
+        src={restaurant?.coverImage ?? FALLBACK_COVER}
+        alt=""
+        fill
+        sizes="100vw"
+        priority
+        unoptimized={Boolean(restaurant?.coverImage)}
+        className="-z-10 object-cover"
+      />
+      <div
+        aria-hidden
+        className="absolute inset-0 -z-10 bg-linear-to-r from-navy/80 via-navy/40 to-transparent"
+      />
+
+      <div className="relative hidden min-w-0 flex-1 sm:block">
+        {restaurant && (
+          <div className="flex min-w-0 flex-col gap-1 text-background">
+            <div className="flex min-w-0 items-center gap-3">
+              <p className="truncate text-lg font-bold lg:text-2xl">
+                {restaurant.name}
+              </p>
+              <StatusBadge
+                label={t(`dashboard.restaurantStatus.${restaurant.status}`)}
+                tone={STATUS_TONES[restaurant.status]}
+              />
+            </div>
+            <p className="hidden items-center gap-1.5 truncate text-sm text-background/90 lg:flex">
+              <FiMapPin size={14} aria-hidden className="shrink-0" />
+              <span className="truncate">{restaurant.address}</span>
+            </p>
+          </div>
+        )}
+      </div>
+    </>
+  );
+}

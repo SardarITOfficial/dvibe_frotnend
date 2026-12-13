@@ -1,0 +1,51 @@
+{
+  "PartnerEvents": {
+    "title": "Events",
+    "description": "Create events and publish them on your profile and the Vibe page.",
+    "loading": "Loading...",
+    "loadFailed": "Could not load your events.",
+    "retry": "Try again",
+    "generic": "Something went wrong. Please try again.",
+    "needProfile": "Create your restaurant profile before adding events.",
+    "goToProfile": "Go to profile",
+    "close": "Close",
+    "cancel": "Cancel",
+    "save": "Save",
+    "add": "Add event",
+    "addTitle": "Add event",
+    "editTitle": "Edit event",
+    "edit": "Edit",
+    "delete": "Delete",
+    "publish": "Publish",
+    "unpublish": "Unpublish",
+    "confirmDelete": "Delete this event?",
+    "empty": "No events yet.",
+    "noLimit": "No limit",
+    "columns": {
+      "title": "Event",
+      "when": "Date & time",
+      "capacity": "Capacity",
+      "status": "Status",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "DRAFT": "Draft",
+      "PUBLISHED": "Published"
+    },
+    "fields": {
+      "title": "Event title",
+      "description": "Description",
+      "eventDate": "Date",
+      "startTime": "Start time",
+      "endTime": "End time (optional)",
+      "capacity": "Capacity (optional)",
+      "status": "Status"
+    },
+    "errors": {
+      "title": "Enter the event title.",
+      "eventDate": "Choose the event date.",
+      "startTime": "Choose the start time.",
+      "capacity": "Capacity must be a whole number of 1 or more."
+    }
+  }
+}

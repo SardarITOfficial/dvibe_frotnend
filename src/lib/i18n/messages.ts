@@ -15,6 +15,7 @@ const MESSAGE_FILES = [
   "partner",
   "partnerRestaurant",
   "partnerMenu",
+  "partnerEvents",
   "admin",
 ] as const;
 

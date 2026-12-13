@@ -10,7 +10,8 @@
       "menu": "Menu items",
       "categories": "Categories",
       "orders": "Orders",
-      "reservations": "Reservations"
+      "reservations": "Reservations",
+      "events": "Events"
     },
     "shell": {
       "title": "Partner Portal",

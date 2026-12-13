@@ -4,6 +4,7 @@ import {
   FiGrid,
   FiImage,
   FiList,
+  FiMusic,
   FiShoppingBag,
   FiHome,
 } from "react-icons/fi";
@@ -29,6 +30,7 @@ const restaurantModule: PartnerModule = {
       href: "/partner/restaurant/reservations",
       icon: FiCalendar,
     },
+    { key: "events", href: "/partner/restaurant/events", icon: FiMusic },
   ],
 };
 

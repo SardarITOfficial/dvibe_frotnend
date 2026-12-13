@@ -1,0 +1,51 @@
+{
+  "PartnerEvents": {
+    "title": "Eventos",
+    "description": "Crie eventos e publique-os no seu perfil e na página Vibe.",
+    "loading": "A carregar...",
+    "loadFailed": "Não foi possível carregar os seus eventos.",
+    "retry": "Tentar novamente",
+    "generic": "Algo correu mal. Tente novamente.",
+    "needProfile": "Crie o perfil do restaurante antes de adicionar eventos.",
+    "goToProfile": "Ir para o perfil",
+    "close": "Fechar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "add": "Adicionar evento",
+    "addTitle": "Adicionar evento",
+    "editTitle": "Editar evento",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "publish": "Publicar",
+    "unpublish": "Despublicar",
+    "confirmDelete": "Eliminar este evento?",
+    "empty": "Ainda não há eventos.",
+    "noLimit": "Sem limite",
+    "columns": {
+      "title": "Evento",
+      "when": "Data e hora",
+      "capacity": "Capacidade",
+      "status": "Estado",
+      "actions": "Ações"
+    },
+    "statuses": {
+      "DRAFT": "Rascunho",
+      "PUBLISHED": "Publicado"
+    },
+    "fields": {
+      "title": "Título do evento",
+      "description": "Descrição",
+      "eventDate": "Data",
+      "startTime": "Hora de início",
+      "endTime": "Hora de fim (opcional)",
+      "capacity": "Capacidade (opcional)",
+      "status": "Estado"
+    },
+    "errors": {
+      "title": "Introduza o título do evento.",
+      "eventDate": "Escolha a data do evento.",
+      "startTime": "Escolha a hora de início.",
+      "capacity": "A capacidade deve ser um número inteiro igual ou superior a 1."
+    }
+  }
+}

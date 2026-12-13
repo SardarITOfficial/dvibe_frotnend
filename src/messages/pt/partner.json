@@ -10,7 +10,8 @@
       "menu": "Itens do menu",
       "categories": "Categorias",
       "orders": "Pedidos",
-      "reservations": "Reservas"
+      "reservations": "Reservas",
+      "events": "Eventos"
     },
     "shell": {
       "title": "Portal de Parceiros",

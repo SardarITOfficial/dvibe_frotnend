@@ -128,7 +128,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 overflow-hidden bg-navy px-4 sm:px-6 lg:relative lg:h-28 lg:px-8">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 bg-navy px-4 sm:px-6 lg:relative lg:h-28 lg:px-8">
           <div className="relative flex min-w-0 items-center gap-2 sm:gap-4">
             <Button
               type="button"

@@ -24,19 +24,21 @@ export default function PartnerBanner() {
 
   return (
     <>
-      <Image
-        src={restaurant?.coverImage ?? FALLBACK_COVER}
-        alt=""
-        fill
-        sizes="100vw"
-        priority
-        unoptimized={Boolean(restaurant?.coverImage)}
-        className="-z-10 object-cover"
-      />
       <div
         aria-hidden
-        className="absolute inset-0 -z-10 bg-linear-to-r from-navy/80 via-navy/40 to-transparent"
-      />
+        className="pointer-events-none absolute inset-0 -z-10 overflow-hidden"
+      >
+        <Image
+          src={restaurant?.coverImage ?? FALLBACK_COVER}
+          alt=""
+          fill
+          sizes="100vw"
+          priority
+          unoptimized={Boolean(restaurant?.coverImage)}
+          className="object-cover"
+        />
+        <div className="absolute inset-0 bg-linear-to-r from-navy/80 via-navy/40 to-transparent" />
+      </div>
 
       <div className="relative hidden min-w-0 flex-1 sm:block">
         {restaurant && (

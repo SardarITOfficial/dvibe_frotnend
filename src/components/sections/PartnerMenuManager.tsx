@@ -17,11 +17,12 @@ import {
   setPartnerItemAvailability,
 } from "@/lib/api/partnerMenu";
 import type { PartnerMenuItem } from "@/types";
-
+import PartnerEmptyState from "@/components/common/PartnerEmptyState";
+import PartnerPanel from "@/components/common/PartnerPanel";
 type EditorState = { item: PartnerMenuItem | null } | null;
 
 const LINK_CLASSES =
-  "inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-xs text-background transition-opacity hover:opacity-80";
+  "inline-flex items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-80";
 
 const HEAD_CELL_CLASSES = "px-5 py-3 font-medium";
 
@@ -100,22 +101,40 @@ export default function PartnerMenuManager() {
 
   if (!data) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-muted">{t("needProfile")}</p>
-        <Link href="/partner/restaurant/profile" className={LINK_CLASSES}>
-          {t("goToProfile")}
-        </Link>
-      </div>
+      <PartnerPanel>
+        <PartnerEmptyState
+          message={t("needProfile")}
+          action={
+            <Link href="/partner/restaurant/profile" className={LINK_CLASSES}>
+              {t("goToProfile")}
+            </Link>
+          }
+        />
+      </PartnerPanel>
     );
   }
 
   if (data.length === 0) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-muted">{t("menu.noCategories")}</p>
-        <Link href="/partner/restaurant/categories" className={LINK_CLASSES}>
-          {t("menu.goToCategories")}
-        </Link>
+      <div className="flex w-full flex-col gap-6">
+        <PartnerPageHeader
+          icon={FiClipboard}
+          title={t("menu.title")}
+          description={t("menu.description")}
+        />
+        <PartnerPanel>
+          <PartnerEmptyState
+            message={t("menu.noCategories")}
+            action={
+              <Link
+                href="/partner/restaurant/categories"
+                className={LINK_CLASSES}
+              >
+                {t("menu.goToCategories")}
+              </Link>
+            }
+          />
+        </PartnerPanel>
       </div>
     );
   }

@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-
+import { FiClipboard, FiPlus } from "react-icons/fi";
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
+import { StatusBadge } from "@/components/ui/StatusBadge";
 import PartnerMenuItemForm from "@/components/sections/PartnerMenuItemForm";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -120,20 +122,21 @@ export default function PartnerMenuManager() {
 
   return (
     <div className="flex w-full flex-col gap-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-ink">{t("menu.title")}</h1>
-          <p className="text-muted">{t("menu.description")}</p>
-        </div>
-        <Button
-          type="button"
-          variant="accent"
-          size="md"
-          onClick={() => setEditor({ item: null })}
-        >
-          {t("menu.add")}
-        </Button>
-      </div>
+      <PartnerPageHeader
+        icon={FiClipboard}
+        title={t("menu.title")}
+        description={t("menu.description")}
+        action={
+          <Button
+            type="button"
+            variant="brand"
+            onClick={() => setEditor({ item: null })}
+          >
+            <FiPlus size={18} aria-hidden />
+            {t("menu.add")}
+          </Button>
+        }
+      />
 
       {message && (
         <p role="alert" className="text-sm font-medium text-danger">
@@ -208,17 +211,14 @@ export default function PartnerMenuManager() {
                       {item.price}
                     </td>
                     <td className="md:table-cell md:px-5 md:py-3">
-                      <span
-                        className={`rounded-full px-2.5 py-0.5 text-xs font-semibold ${
+                      <StatusBadge
+                        label={
                           item.isAvailable
-                            ? "bg-success/10 text-success"
-                            : "bg-danger/10 text-danger"
-                        }`}
-                      >
-                        {item.isAvailable
-                          ? t("menu.available")
-                          : t("menu.unavailable")}
-                      </span>
+                            ? t("menu.available")
+                            : t("menu.unavailable")
+                        }
+                        tone={item.isAvailable ? "success" : "danger"}
+                      />
                     </td>
                     <td className="w-full md:table-cell md:w-auto md:px-5 md:py-3">
                       <div className="flex flex-wrap gap-2 md:justify-end">

@@ -24,8 +24,7 @@ import {
 import { Link } from "@/lib/i18n/navigation";
 import { getPartnerMenuStats } from "@/utils/partnerDashboard";
 
-const CARD_CLASSES =
-  "flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 shadow-sm";
+
 export default function PartnerDashboardOverview() {
   const t = useTranslations("Partner");
   const restaurant = useAsyncResource(getPartnerRestaurant);

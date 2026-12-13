@@ -218,7 +218,7 @@ export default function PartnerRestaurantForm({
 
       <Button
         type="submit"
-        variant="accent"
+        variant="brand"
         disabled={isSubmitting}
         className="w-full sm:w-auto sm:self-end"
       >

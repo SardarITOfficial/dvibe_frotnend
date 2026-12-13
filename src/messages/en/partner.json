@@ -28,7 +28,10 @@
     "login": {
       "title": "Partner login",
       "description": "Sign in to manage your business on DVIBE.",
-      "submit": "Log in"
+      "submit": "Log in",
+      "badge": "Restaurant partner",
+      "panelTitle": "Run your restaurant on DVIBE",
+      "panelDescription": "Manage your menu, takeaway orders and reservations from one dashboard."
     },
     "fields": {
       "email": "Email address",

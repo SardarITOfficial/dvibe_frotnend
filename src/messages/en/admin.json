@@ -17,7 +17,10 @@
     "login": {
       "title": "Admin login",
       "description": "Sign in to manage DVIBE content.",
-      "submit": "Log in"
+      "submit": "Log in",
+      "badge": "Admin console",
+      "panelTitle": "Everything DVIBE, in one place",
+      "panelDescription": "Manage events, sunset spots and users securely."
     },
     "dashboard": {
       "title": "Dashboard",

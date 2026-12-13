@@ -28,7 +28,10 @@
     "login": {
       "title": "Login de parceiro",
       "description": "Inicie sessão para gerir o seu negócio no DVIBE.",
-      "submit": "Entrar"
+      "submit": "Entrar",
+      "badge": "Parceiro restaurante",
+      "panelTitle": "Gira o teu restaurante na DVIBE",
+      "panelDescription": "Gere o menu, as encomendas takeaway e as reservas num só painel."
     },
     "fields": {
       "email": "Endereço de email",

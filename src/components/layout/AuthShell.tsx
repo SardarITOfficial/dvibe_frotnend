@@ -3,17 +3,20 @@ import Image from "next/image";
 import { useTranslations } from "next-intl";
 import { FiArrowLeft } from "react-icons/fi";
 
+import Footer from "@/components/layout/Footer";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import { Link } from "@/lib/i18n/navigation";
 
 type AuthShellProps = {
   children: ReactNode;
   showLanguageSwitcher?: boolean;
+  showFooter?: boolean;
 };
 
 export default function AuthShell({
   children,
   showLanguageSwitcher = true,
+  showFooter = true,
 }: AuthShellProps) {
   const t = useTranslations("Auth");
   const tFooter = useTranslations("Footer");
@@ -48,9 +51,7 @@ export default function AuthShell({
         {children}
       </main>
 
-      <footer className="bg-navy px-4 py-5 text-center text-sm text-background/70 sm:px-6 lg:px-8">
-        <p>{tFooter("copyright", { year: new Date().getFullYear() })}</p>
-      </footer>
+      {showFooter && <Footer />}
     </div>
   );
 }

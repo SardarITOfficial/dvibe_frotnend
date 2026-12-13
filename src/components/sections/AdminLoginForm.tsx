@@ -110,7 +110,7 @@ export default function AdminLoginForm() {
 
       <Button
         type="submit"
-        variant="accent"
+        variant="brand"
         disabled={isSubmitting}
         className="w-full"
       >

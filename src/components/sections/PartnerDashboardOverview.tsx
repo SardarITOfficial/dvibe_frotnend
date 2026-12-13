@@ -8,7 +8,8 @@ import {
   FiImage,
   FiList,
 } from "react-icons/fi";
-
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
+import PartnerPanel from "@/components/common/PartnerPanel";
 import { BarChart } from "@/components/ui/BarChart";
 import { Button } from "@/components/ui/Button";
 import { DonutChart } from "@/components/ui/DonutChart";
@@ -25,7 +26,6 @@ import { getPartnerMenuStats } from "@/utils/partnerDashboard";
 
 const CARD_CLASSES =
   "flex flex-col gap-4 rounded-2xl border border-border bg-background p-5 shadow-sm";
-
 export default function PartnerDashboardOverview() {
   const t = useTranslations("Partner");
   const restaurant = useAsyncResource(getPartnerRestaurant);
@@ -72,30 +72,25 @@ export default function PartnerDashboardOverview() {
 
   return (
     <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex items-start gap-3">
-          <FiGrid size={32} aria-hidden className="mt-1 shrink-0 text-accent" />
-          <div className="flex flex-col gap-1">
-            <h1 className="text-3xl font-bold text-ink">
-              {t("dashboard.title")}
-            </h1>
-            <p className="text-muted">{t("dashboard.description")}</p>
-          </div>
-        </div>
-
-        <span
-          className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${
-            isOpen ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
-          }`}
-        >
+      <PartnerPageHeader
+        icon={FiGrid}
+        title={t("dashboard.title")}
+        description={t("dashboard.description")}
+        action={
           <span
-            aria-hidden
-            className={`size-2 rounded-full ${isOpen ? "bg-success" : "bg-danger"}`}
-          />
-          {t("dashboard.restaurantStatus.label")}:{" "}
-          {t(`dashboard.restaurantStatus.${restaurant.data.status}`)}
-        </span>
-      </div>
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${
+              isOpen ? "bg-success/10 text-success" : "bg-danger/10 text-danger"
+            }`}
+          >
+            <span
+              aria-hidden
+              className={`size-2 rounded-full ${isOpen ? "bg-success" : "bg-danger"}`}
+            />
+            {t("dashboard.restaurantStatus.label")}:{" "}
+            {t(`dashboard.restaurantStatus.${restaurant.data.status}`)}
+          </span>
+        }
+      />
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -121,10 +116,7 @@ export default function PartnerDashboardOverview() {
       </div>
 
       <div className="grid gap-4 lg:grid-cols-2">
-        <section className={CARD_CLASSES}>
-          <h2 className="font-semibold text-ink">
-            {t("dashboard.charts.itemsPerCategory")}
-          </h2>
+        <PartnerPanel title={t("dashboard.charts.itemsPerCategory")}>
           {stats.itemsPerCategory.length === 0 ? (
             <p className="text-sm text-muted">{t("dashboard.charts.noData")}</p>
           ) : (
@@ -136,12 +128,9 @@ export default function PartnerDashboardOverview() {
               }))}
             />
           )}
-        </section>
+        </PartnerPanel>
 
-        <section className={CARD_CLASSES}>
-          <h2 className="font-semibold text-ink">
-            {t("dashboard.charts.availability")}
-          </h2>
+        <PartnerPanel title={t("dashboard.charts.availability")}>
           {stats.totalItems === 0 ? (
             <p className="text-sm text-muted">{t("dashboard.charts.noData")}</p>
           ) : (
@@ -162,7 +151,7 @@ export default function PartnerDashboardOverview() {
               ]}
             />
           )}
-        </section>
+        </PartnerPanel>
       </div>
 
       {PARTNER_MODULES.map((partnerModule) => (

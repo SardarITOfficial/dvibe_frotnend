@@ -2,10 +2,12 @@
 
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
-import { FiRefreshCw } from "react-icons/fi";
+import { FiRefreshCw, FiShoppingBag } from "react-icons/fi";
 
 import PartnerFilterChips from "@/components/common/PartnerFilterChips";
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 import PartnerPager from "@/components/common/PartnerPager";
+import PartnerPanel from "@/components/common/PartnerPanel";
 import PartnerStatusActions from "@/components/common/PartnerStatusActions";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -127,109 +129,117 @@ export default function PartnerOrdersManager() {
 
   return (
     <div className="flex w-full flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-ink">{t("orders.title")}</h1>
-          <p className="text-muted">{t("orders.description")}</p>
-        </div>
-        <Button type="button" variant="soft" size="sm" onClick={reload}>
-          <FiRefreshCw size={14} aria-hidden />
-          {t("list.refresh")}
-        </Button>
-      </div>
-
-      <PartnerFilterChips
-        options={filterOptions}
-        value={status}
-        onChange={handleFilter}
+      <PartnerPageHeader
+        icon={FiShoppingBag}
+        title={t("orders.title")}
+        description={t("orders.description")}
+        action={
+          <Button type="button" variant="soft" size="sm" onClick={reload}>
+            <FiRefreshCw size={14} aria-hidden />
+            {t("list.refresh")}
+          </Button>
+        }
       />
 
-      {message && (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {message}
-        </p>
-      )}
+      <PartnerPanel
+        title={`${t("orders.title")} (${data.pagination.total})`}
+        action={
+          <PartnerFilterChips
+            options={filterOptions}
+            value={status}
+            onChange={handleFilter}
+          />
+        }
+      >
+        {message && (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {message}
+          </p>
+        )}
 
-      {data.orders.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border bg-background p-8 text-center text-muted">
-          {t("orders.empty")}
-        </p>
-      ) : (
-        <div className="overflow-hidden rounded-2xl border border-border bg-background shadow-sm">
-          <table className="block w-full text-left md:table md:border-collapse">
-            <thead className="hidden bg-card text-xs uppercase tracking-wider text-subtle md:table-header-group">
-              <tr>
-                <th className={HEAD_CELL_CLASSES}>{t("orders.order")}</th>
-                <th className={HEAD_CELL_CLASSES}>{t("list.customer")}</th>
-                <th className={HEAD_CELL_CLASSES}>{t("list.total")}</th>
-                <th className={HEAD_CELL_CLASSES}>{t("list.status")}</th>
-                <th className={HEAD_CELL_CLASSES}>{t("orders.placed")}</th>
-                <th className={`${HEAD_CELL_CLASSES} text-right`}>
-                  {t("list.actions")}
-                </th>
-              </tr>
-            </thead>
-            <tbody className="block md:table-row-group">
-              {data.orders.map((order) => (
-                <tr
-                  key={order.id}
-                  className="flex flex-wrap items-center gap-3 border-t border-border p-4 first:border-t-0 md:table-row md:p-0 md:hover:bg-card"
-                >
-                  <td className="md:table-cell md:px-5 md:py-4">
-                    <p className="font-semibold text-ink">
-                      {order.orderNumber}
-                    </p>
-                    <p className="text-xs text-muted">
-                      {order.items.length} {t("list.items")}
-                    </p>
-                  </td>
-                  <td className="min-w-0 flex-1 md:table-cell md:px-5 md:py-4">
-                    <p className="truncate font-medium text-ink">
-                      {order.customerName}
-                    </p>
-                    <p className="text-sm text-muted">{order.customerPhone}</p>
-                  </td>
-                  <td className="font-semibold text-ink md:table-cell md:px-5 md:py-4">
-                    {order.total}
-                  </td>
-                  <td className="md:table-cell md:px-5 md:py-4">
-                    <StatusBadge
-                      label={t(`status.${order.status}`)}
-                      tone={STATUS_TONES[order.status]}
-                    />
-                  </td>
-                  <td className="text-sm text-muted md:table-cell md:px-5 md:py-4">
-                    {formatDate(order.createdAt)}
-                  </td>
-                  <td className="w-full md:table-cell md:w-auto md:px-5 md:py-4">
-                    <div className="flex flex-wrap gap-2 md:justify-end">
-                      <Button
-                        type="button"
-                        variant="soft"
-                        size="sm"
-                        onClick={() => setSelected(order)}
-                      >
-                        {t("list.view")}
-                      </Button>
-                      <PartnerStatusActions
-                        statuses={ORDER_TRANSITIONS[order.status]}
-                        disabled={busyId === order.id}
-                        onSelect={(next) => handleTransition(order, next)}
-                      />
-                    </div>
-                  </td>
+        {data.orders.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted">
+            {t("orders.empty")}
+          </p>
+        ) : (
+          <div className="overflow-hidden rounded-xl">
+            <table className="block w-full text-left md:table md:border-collapse">
+              <thead className="hidden bg-card text-xs uppercase tracking-wider text-subtle md:table-header-group">
+                <tr>
+                  <th className={HEAD_CELL_CLASSES}>{t("orders.order")}</th>
+                  <th className={HEAD_CELL_CLASSES}>{t("list.customer")}</th>
+                  <th className={HEAD_CELL_CLASSES}>{t("list.total")}</th>
+                  <th className={HEAD_CELL_CLASSES}>{t("list.status")}</th>
+                  <th className={HEAD_CELL_CLASSES}>{t("orders.placed")}</th>
+                  <th className={`${HEAD_CELL_CLASSES} text-right`}>
+                    {t("list.actions")}
+                  </th>
                 </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      )}
+              </thead>
+              <tbody className="block md:table-row-group">
+                {data.orders.map((order) => (
+                  <tr
+                    key={order.id}
+                    className="flex flex-wrap items-center gap-3 border-t border-border p-4 first:border-t-0 md:table-row md:p-0 md:hover:bg-card"
+                  >
+                    <td className="md:table-cell md:px-5 md:py-4">
+                      <p className="font-semibold text-ink">
+                        {order.orderNumber}
+                      </p>
+                      <p className="text-xs text-muted">
+                        {order.items.length} {t("list.items")}
+                      </p>
+                    </td>
+                    <td className="min-w-0 flex-1 md:table-cell md:px-5 md:py-4">
+                      <p className="truncate font-medium text-ink">
+                        {order.customerName}
+                      </p>
+                      <p className="text-sm text-muted">
+                        {order.customerPhone}
+                      </p>
+                    </td>
+                    <td className="font-semibold text-ink md:table-cell md:px-5 md:py-4">
+                      {order.total}
+                    </td>
+                    <td className="md:table-cell md:px-5 md:py-4">
+                      <StatusBadge
+                        label={t(`status.${order.status}`)}
+                        tone={STATUS_TONES[order.status]}
+                      />
+                    </td>
+                    <td className="text-sm text-muted md:table-cell md:px-5 md:py-4">
+                      {formatDate(order.createdAt)}
+                    </td>
+                    <td className="w-full md:table-cell md:w-auto md:px-5 md:py-4">
+                      <div className="flex flex-wrap gap-2 md:justify-end">
+                        <Button
+                          type="button"
+                          variant="soft"
+                          size="sm"
+                          onClick={() => setSelected(order)}
+                        >
+                          {t("list.view")}
+                        </Button>
+                        <PartnerStatusActions
+                          statuses={ORDER_TRANSITIONS[order.status]}
+                          disabled={busyId === order.id}
+                          onSelect={(next) => handleTransition(order, next)}
+                        />
+                      </div>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
 
-      <PartnerPager
-        page={data.pagination.page}
-        totalPages={data.pagination.totalPages}
-        onChange={setPage}
-      />
+        <PartnerPager
+          page={data.pagination.page}
+          totalPages={data.pagination.totalPages}
+          onChange={setPage}
+        />
+      </PartnerPanel>
 
       <Modal
         isOpen={selected !== null}

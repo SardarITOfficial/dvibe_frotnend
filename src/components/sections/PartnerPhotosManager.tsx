@@ -3,6 +3,10 @@
 import { useState, type ChangeEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { FiImage, FiUpload } from "react-icons/fi";
+
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
+import PartnerPanel from "@/components/common/PartnerPanel";
 import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -140,92 +144,95 @@ export default function PartnerPhotosManager() {
   const gallery = photos.data ?? [];
 
   return (
-    <div className="flex flex-col gap-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-ink">{t("photos.title")}</h1>
-          <p className="text-muted">{t("photos.description")}</p>
-        </div>
+    <div className="flex flex-col gap-6">
+      <PartnerPageHeader
+        icon={FiImage}
+        title={t("photos.title")}
+        description={t("photos.description")}
+        action={
+          <label
+            className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-base font-semibold text-background shadow-sm transition-opacity hover:opacity-80 ${isBusy ? "pointer-events-none opacity-60" : ""}`}
+          >
+            <FiUpload size={18} aria-hidden />
+            {isBusy ? t("photos.uploading") : t("photos.upload")}
+            <Input
+              type="file"
+              accept={ACCEPTED_IMAGE_TYPES.join(",")}
+              className="sr-only"
+              disabled={isBusy}
+              onChange={handleUpload}
+            />
+          </label>
+        }
+      />
 
-        <label
-          className={`inline-flex cursor-pointer items-center justify-center rounded-full bg-accent px-6 py-3 text-base font-semibold text-background transition-opacity hover:opacity-80 ${isBusy ? "pointer-events-none opacity-60" : ""}`}
-        >
-          {isBusy ? t("photos.uploading") : t("photos.upload")}
-          <Input
-            type="file"
-            accept={ACCEPTED_IMAGE_TYPES.join(",")}
-            className="sr-only"
-            disabled={isBusy}
-            onChange={handleUpload}
-          />
-        </label>
-      </div>
+      <PartnerPanel title={`${t("photos.title")} (${gallery.length})`}>
+        {message && (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {message}
+          </p>
+        )}
 
-      {message && (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {message}
-        </p>
-      )}
+        {gallery.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted">
+            {t("photos.empty")}
+          </p>
+        ) : (
+          <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
+            {gallery.map((photo) => {
+              const isCover = restaurant.data?.coverImage === photo.media.url;
 
-      {gallery.length === 0 ? (
-        <p className="rounded-2xl border border-dashed border-border bg-background p-8 text-center text-muted">
-          {t("photos.empty")}
-        </p>
-      ) : (
-        <ul className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4">
-          {gallery.map((photo) => {
-            const isCover = restaurant.data?.coverImage === photo.media.url;
-
-            return (
-              <li
-                key={photo.id}
-                className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm transition-shadow hover:shadow-md"
-              >
-                <div className="relative aspect-4/3">
-                  <Image
-                    src={photo.media.url}
-                    alt={photo.media.fileName}
-                    fill
-                    unoptimized
-                    className="object-cover"
-                  />
-                  {isCover && (
-                    <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-background shadow-sm">
-                      {t("photos.cover")}
-                    </span>
-                  )}
-                </div>
-                <div className="flex items-center justify-between gap-2 p-3">
-                  {isCover ? (
-                    <span aria-hidden />
-                  ) : (
+              return (
+                <li
+                  key={photo.id}
+                  className="flex flex-col overflow-hidden rounded-2xl border border-border bg-background shadow-sm transition-shadow hover:shadow-md"
+                >
+                  <div className="relative aspect-4/3">
+                    <Image
+                      src={photo.media.url}
+                      alt={photo.media.fileName}
+                      fill
+                      unoptimized
+                      className="object-cover"
+                    />
+                    {isCover && (
+                      <span className="absolute left-3 top-3 rounded-full bg-accent px-3 py-1 text-xs font-semibold text-background shadow-sm">
+                        {t("photos.cover")}
+                      </span>
+                    )}
+                  </div>
+                  <div className="flex items-center justify-between gap-2 p-3">
+                    {isCover ? (
+                      <span aria-hidden />
+                    ) : (
+                      <Button
+                        type="button"
+                        variant="soft"
+                        size="sm"
+                        disabled={isBusy}
+                        onClick={() => handleSetCover(photo.media.url)}
+                      >
+                        {t("photos.setCover")}
+                      </Button>
+                    )}
                     <Button
                       type="button"
-                      variant="soft"
+                      variant="danger"
                       size="sm"
                       disabled={isBusy}
-                      onClick={() => handleSetCover(photo.media.url)}
+                      onClick={() =>
+                        handleRemove(photo.id, photo.mediaId, photo.media.url)
+                      }
                     >
-                      {t("photos.setCover")}
+                      {t("photos.remove")}
                     </Button>
-                  )}
-                  <Button
-                    type="button"
-                    variant="danger"
-                    size="sm"
-                    disabled={isBusy}
-                    onClick={() =>
-                      handleRemove(photo.id, photo.mediaId, photo.media.url)
-                    }
-                  >
-                    {t("photos.remove")}
-                  </Button>
-                </div>
-              </li>
-            );
-          })}
-        </ul>
-      )}
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
+        )}
+      </PartnerPanel>
     </div>
   );
 }

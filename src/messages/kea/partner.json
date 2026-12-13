@@ -19,7 +19,11 @@
       "closeMenu": "Fecha menu",
       "loading": "Ta karega...",
       "account": "Kónta",
-      "viewOnDvibe": "Odja na DVIBE"
+      "viewOnDvibe": "Odja na DVIBE",
+      "helpTitle": "Bu meste djuda?",
+      "helpDescription": "Fla ku ekipa di DVIBE",
+      "helpAction": "Konbérsa na WhatsApp",
+      "helpMessage": "Olá ekipa di DVIBE, mi ta meste djuda ku nha kónta di parseru."
     },
     "login": {
       "title": "Login di parseru",

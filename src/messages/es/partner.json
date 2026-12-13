@@ -19,7 +19,11 @@
       "closeMenu": "Cerrar menú",
       "loading": "Cargando...",
       "account": "Cuenta",
-      "viewOnDvibe": "Ver en DVIBE"
+      "viewOnDvibe": "Ver en DVIBE",
+      "helpTitle": "¿Necesitas ayuda?",
+      "helpDescription": "Contacta con el equipo de DVIBE",
+      "helpAction": "Chatear por WhatsApp",
+      "helpMessage": "Hola equipo de DVIBE, necesito ayuda con mi cuenta de socio."
     },
     "login": {
       "title": "Acceso de socios",

@@ -2,7 +2,8 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-
+import { FiHome } from "react-icons/fi";
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 import PartnerRestaurantForm from "@/components/sections/PartnerRestaurantForm";
 import { Button } from "@/components/ui/Button";
 import { useAsyncResource } from "@/hooks/useAsyncResource";
@@ -52,14 +53,13 @@ export default function PartnerRestaurantProfile() {
 
   return (
     <div className="flex w-full flex-col gap-8">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-ink">
-          {data ? t("profile.title") : t("profile.createTitle")}
-        </h1>
-        <p className="text-muted">
-          {data ? t("profile.description") : t("profile.createDescription")}
-        </p>
-      </div>
+      <PartnerPageHeader
+        icon={FiHome}
+        title={data ? t("profile.title") : t("profile.createTitle")}
+        description={
+          data ? t("profile.description") : t("profile.createDescription")
+        }
+      />
 
       {data && (
         <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 shadow-sm">

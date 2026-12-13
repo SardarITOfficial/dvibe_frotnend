@@ -19,7 +19,11 @@
       "closeMenu": "Lukk meny",
       "loading": "Laster...",
       "account": "Konto",
-      "viewOnDvibe": "Se på DVIBE"
+      "viewOnDvibe": "Se på DVIBE",
+      "helpTitle": "Trenger du hjelp?",
+      "helpDescription": "Kontakt DVIBE-teamet",
+      "helpAction": "Chat på WhatsApp",
+      "helpMessage": "Hei DVIBE-teamet, jeg trenger hjelp med partnerkontoen min."
     },
     "login": {
       "title": "Partnerinnlogging",

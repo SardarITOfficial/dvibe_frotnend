@@ -19,7 +19,11 @@
       "closeMenu": "Fechar menu",
       "loading": "A carregar...",
       "account": "Conta",
-      "viewOnDvibe": "Ver no DVIBE"
+      "viewOnDvibe": "Ver no DVIBE",
+      "helpTitle": "Precisa de ajuda?",
+      "helpDescription": "Contacte a equipa DVIBE",
+      "helpAction": "Conversar no WhatsApp",
+      "helpMessage": "Olá equipa DVIBE, preciso de ajuda com a minha conta de parceiro."
     },
     "login": {
       "title": "Login de parceiro",

@@ -14,7 +14,7 @@ import {
 import { getPartnerSession, partnerLogout } from "@/lib/api/partnerAuth";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import type { PartnerNavItem } from "@/types";
-
+import PartnerHelpCard from "@/components/layout/PartnerHelpCard";
 type PartnerShellProps = { children: ReactNode };
 
 export default function PartnerShell({ children }: PartnerShellProps) {
@@ -120,10 +120,11 @@ export default function PartnerShell({ children }: PartnerShellProps) {
 
         <nav className="flex flex-1 flex-col gap-1">
           {renderLink(PARTNER_DASHBOARD_ITEM)}
-          {PARTNER_MODULES.flatMap((partnerModule) =>
-            partnerModule.navItems,
+          {PARTNER_MODULES.flatMap(
+            (partnerModule) => partnerModule.navItems,
           ).map(renderLink)}
         </nav>
+        <PartnerHelpCard />
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">

@@ -5,6 +5,7 @@ import { useLocale, useTranslations } from "next-intl";
 import { FiMusic, FiPlus } from "react-icons/fi";
 
 import PartnerPageHeader from "@/components/common/PartnerPageHeader";
+import PartnerEmptyState from "@/components/common/PartnerEmptyState";
 import PartnerPanel from "@/components/common/PartnerPanel";
 import PartnerEventForm from "@/components/sections/PartnerEventForm";
 import { Button } from "@/components/ui/Button";
@@ -86,14 +87,26 @@ export default function PartnerEventsManager() {
 
   if (!data) {
     return (
-      <div className="flex flex-col items-start gap-3">
-        <p className="text-muted">{t("needProfile")}</p>
-        <Link
-          href="/partner/restaurant/profile"
-          className="inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-xs text-background transition-opacity hover:opacity-80"
-        >
-          {t("goToProfile")}
-        </Link>
+      <div className="flex w-full flex-col gap-6">
+        <PartnerPageHeader
+          icon={FiMusic}
+          title={t("title")}
+          description={t("description")}
+        />
+
+        <PartnerPanel>
+          <PartnerEmptyState
+            message={t("needProfile")}
+            action={
+              <Link
+                href="/partner/restaurant/profile"
+                className="inline-flex items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-80"
+              >
+                {t("goToProfile")}
+              </Link>
+            }
+          />
+        </PartnerPanel>
       </div>
     );
   }

@@ -1,4 +1,3 @@
-
 name: CD
 
 on:
@@ -6,8 +5,8 @@ on:
     workflows: ["CI"]
     types:
       - completed
-       branches:
-        - main
+    branches:
+      - main
 
 jobs:
   deploy:

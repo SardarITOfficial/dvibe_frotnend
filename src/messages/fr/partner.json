@@ -18,7 +18,8 @@
       "openMenu": "Ouvrir le menu",
       "closeMenu": "Fermer le menu",
       "loading": "Chargement...",
-      "account": "Compte"
+      "account": "Compte",
+      "viewOnDvibe": "Voir sur DVIBE"
     },
     "login": {
       "title": "Connexion partenaire",

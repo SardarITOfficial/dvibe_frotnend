@@ -2,11 +2,12 @@
 
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { FiMapPin } from "react-icons/fi";
+import { FiArrowUpRight, FiMapPin } from "react-icons/fi";
 
 import { StatusBadge, type StatusTone } from "@/components/ui/StatusBadge";
 import { useAsyncResource } from "@/hooks/useAsyncResource";
 import { getPartnerRestaurant } from "@/lib/api/partnerRestaurant";
+import { Link } from "@/lib/i18n/navigation";
 import type { PartnerRestaurantStatus } from "@/types";
 
 const FALLBACK_COVER = "/heroImage.jpg";
@@ -56,6 +57,18 @@ export default function PartnerBanner() {
           </div>
         )}
       </div>
+
+      {restaurant && (
+        <Link
+          href={`/restaurants/${restaurant.id}`}
+          target="_blank"
+          rel="noopener noreferrer"
+          className="relative hidden shrink-0 items-center gap-2 rounded-full bg-background px-4 py-2 text-sm font-semibold text-navy transition-opacity hover:opacity-80 md:inline-flex"
+        >
+          {t("shell.viewOnDvibe")}
+          <FiArrowUpRight size={16} aria-hidden />
+        </Link>
+      )}
     </>
   );
 }

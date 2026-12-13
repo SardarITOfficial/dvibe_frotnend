@@ -28,8 +28,8 @@ export default function PartnerFilterChips<V extends string>({
             aria-pressed={isActive}
             className={`shrink-0 cursor-pointer rounded-full px-4 py-1.5 text-sm font-semibold transition-colors ${
               isActive
-                ? "bg-accent text-background"
-                : "border border-border bg-background text-ink hover:bg-accent-soft"
+                ? "border border-brand bg-brand-soft text-brand"
+                : "border border-border bg-background text-ink hover:bg-brand-soft"
             }`}
             onClick={() => onChange(option.value)}
           >

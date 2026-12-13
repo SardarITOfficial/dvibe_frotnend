@@ -1,7 +1,13 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { FiCheckCircle, FiClipboard, FiImage, FiList } from "react-icons/fi";
+import {
+  FiCheckCircle,
+  FiClipboard,
+  FiGrid,
+  FiImage,
+  FiList,
+} from "react-icons/fi";
 
 import { BarChart } from "@/components/ui/BarChart";
 import { Button } from "@/components/ui/Button";
@@ -53,7 +59,7 @@ export default function PartnerDashboardOverview() {
         <p className="text-muted">{t("dashboard.needProfile")}</p>
         <Link
           href="/partner/restaurant/profile"
-          className="inline-flex items-center justify-center rounded-full bg-accent px-4 py-2 text-xs text-background transition-opacity hover:opacity-80"
+          className="inline-flex items-center justify-center rounded-xl bg-brand px-5 py-3 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-80"
         >
           {t("dashboard.goToProfile")}
         </Link>
@@ -67,11 +73,14 @@ export default function PartnerDashboardOverview() {
   return (
     <div className="flex flex-col gap-8">
       <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-ink">
-            {t("dashboard.title")}
-          </h1>
-          <p className="text-muted">{t("dashboard.description")}</p>
+        <div className="flex items-start gap-3">
+          <FiGrid size={32} aria-hidden className="mt-1 shrink-0 text-brand" />
+          <div className="flex flex-col gap-1">
+            <h1 className="text-3xl font-bold text-ink">
+              {t("dashboard.title")}
+            </h1>
+            <p className="text-muted">{t("dashboard.description")}</p>
+          </div>
         </div>
 
         <span
@@ -166,9 +175,9 @@ export default function PartnerDashboardOverview() {
               <Link
                 key={key}
                 href={href}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4 font-semibold text-ink shadow-sm transition-all hover:border-accent hover:shadow-md"
+                className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4 font-semibold text-ink shadow-sm transition-all hover:border-brand hover:shadow-md"
               >
-                <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <span className="flex size-10 items-center justify-center rounded-xl bg-brand-soft text-brand">
                   <Icon size={18} aria-hidden />
                 </span>
                 {t(`nav.${key}`)}

@@ -58,13 +58,13 @@ export default function PartnerShell({ children }: PartnerShellProps) {
         key={key}
         href={href}
         onClick={() => setIsMenuOpen(false)}
-        className={`flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold transition-colors ${
+        className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
           isActive
-            ? "bg-accent text-background shadow-sm"
-            : "text-ink hover:bg-accent-soft"
+            ? "bg-brand text-background shadow-sm"
+            : "text-background/80 hover:bg-background/10 hover:text-background"
         }`}
       >
-        <Icon size={18} aria-hidden />
+        <Icon size={20} aria-hidden />
         {t(`nav.${key}`)}
       </Link>
     );
@@ -83,113 +83,138 @@ export default function PartnerShell({ children }: PartnerShellProps) {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-section-bg">
-      <header className="sticky top-0 z-40 flex h-16 items-center justify-between gap-3 border-b border-border bg-background px-4 sm:px-6 lg:h-20 lg:px-8">
-        <div className="flex min-w-0 items-center gap-2 sm:gap-4">
-          <Button
-            type="button"
-            className="flex size-10 shrink-0 items-center justify-center rounded-xl text-ink transition-colors hover:bg-accent-soft lg:hidden"
-            aria-label={isMenuOpen ? t("shell.closeMenu") : t("shell.openMenu")}
-            aria-expanded={isMenuOpen}
-            onClick={() => setIsMenuOpen((previous) => !previous)}
-          >
-            {isMenuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
-          </Button>
+    <div className="min-h-screen bg-section-bg lg:flex">
+      {isMenuOpen && (
+        <div
+          aria-hidden
+          className="fixed inset-0 z-30 bg-background_deep/60 lg:hidden"
+          onClick={() => setIsMenuOpen(false)}
+        />
+      )}
 
-          <Link
-            href="/partner/dashboard"
-            className="flex shrink-0 items-center"
-          >
-            <Image
-              src="/logo.svg"
-              alt={t("shell.title")}
-              width={200}
-              height={60}
-              priority
-              className="h-10 w-auto lg:h-14"
-            />
-          </Link>
+      <aside
+        className={`fixed inset-y-0 left-0 z-40 flex w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto bg-navy p-5 text-background transition-transform lg:sticky lg:top-0 lg:z-10 lg:h-screen lg:w-64 lg:max-w-none lg:shrink-0 lg:translate-x-0 ${
+          isMenuOpen ? "translate-x-0" : "-translate-x-full"
+        }`}
+      >
+        <Link
+          href="/partner/dashboard"
+          onClick={() => setIsMenuOpen(false)}
+          className="flex items-center"
+        >
+          <Image
+            src="/logo_light.png"
+            alt={t("shell.title")}
+            width={160}
+            height={56}
+            priority
+            className="h-12 w-auto"
+          />
+        </Link>
 
-          <span className="hidden border-l border-border pl-4 text-sm font-semibold text-muted md:block">
-            {t("shell.title")}
-          </span>
-        </div>
+        <p className="rounded-xl bg-accent px-4 py-3 text-center text-sm font-semibold text-background">
+          {t("shell.title")}
+        </p>
 
-        <div className="relative shrink-0">
-          <Button
-            type="button"
-            className="flex items-center gap-2 rounded-full border border-border bg-background p-1 pr-3 transition-colors hover:border-accent hover:bg-accent-soft"
-            aria-label={t("shell.account")}
-            aria-haspopup="menu"
-            aria-expanded={isUserMenuOpen}
-            onClick={() => setIsUserMenuOpen((previous) => !previous)}
-          >
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-accent text-background">
-              <FiUser size={18} aria-hidden />
-            </span>
-            <FiChevronDown
-              size={16}
-              aria-hidden
-              className={`text-muted transition-transform ${isUserMenuOpen ? "rotate-180" : ""}`}
-            />
-          </Button>
+        <nav className="flex flex-1 flex-col gap-1">
+          {renderLink(PARTNER_DASHBOARD_ITEM)}
+          {PARTNER_MODULES.flatMap((partnerModule) =>
+            partnerModule.navItems,
+          ).map(renderLink)}
+        </nav>
+      </aside>
 
-          {isUserMenuOpen && (
-            <>
-              <div
-                aria-hidden
-                className="fixed inset-0 z-40"
-                onClick={() => setIsUserMenuOpen(false)}
-              />
-              <div
-                role="menu"
-                className="absolute right-0 z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-border bg-background shadow-md"
-              >
-                <p className="border-b border-border px-4 py-3 text-xs font-medium uppercase tracking-wider text-subtle">
-                  {t("shell.account")}
-                </p>
-                <div className="p-2">
-                  <Button
-                    type="button"
-                    role="menuitem"
-                    className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger/10"
-                    onClick={handleLogout}
-                  >
-                    <FiLogOut size={16} aria-hidden />
-                    {t("shell.logout")}
-                  </Button>
-                </div>
-              </div>
-            </>
-          )}
-        </div>
-      </header>
-
-      <div className="flex flex-1">
-        {isMenuOpen && (
+      <div className="flex min-w-0 flex-1 flex-col">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 overflow-hidden bg-navy px-4 sm:px-6 lg:static lg:h-28 lg:px-8">
+          <Image
+            src="/heroImage.jpg"
+            alt=""
+            fill
+            sizes="100vw"
+            className="object-cover"
+            priority
+          />
           <div
             aria-hidden
-            className="fixed inset-0 z-20 bg-background_deep/60 lg:hidden"
-            onClick={() => setIsMenuOpen(false)}
+            className="absolute inset-0 bg-linear-to-r from-navy/80 via-navy/40 to-transparent"
           />
-        )}
 
-        <aside
-          className={`${isMenuOpen ? "flex" : "hidden"} fixed bottom-0 left-0 top-16 z-30 w-72 max-w-[85vw] flex-col gap-6 overflow-y-auto border-r border-border bg-background p-4 shadow-md lg:sticky lg:top-20 lg:bottom-auto lg:z-10 lg:flex lg:h-[calc(100vh-5rem)] lg:w-64 lg:max-w-none lg:shrink-0 lg:self-start lg:shadow-none`}
-        >
-          <nav className="flex flex-1 flex-col gap-6">
-            {renderLink(PARTNER_DASHBOARD_ITEM)}
+          <div className="relative flex min-w-0 items-center gap-2 sm:gap-4">
+            <Button
+              type="button"
+              className="flex size-10 shrink-0 items-center justify-center rounded-xl bg-navy/70 text-background transition-colors hover:bg-navy lg:hidden"
+              aria-label={
+                isMenuOpen ? t("shell.closeMenu") : t("shell.openMenu")
+              }
+              aria-expanded={isMenuOpen}
+              onClick={() => setIsMenuOpen((previous) => !previous)}
+            >
+              {isMenuOpen ? <FiX size={22} /> : <FiMenu size={22} />}
+            </Button>
 
-            {PARTNER_MODULES.map((partnerModule) => (
-              <div key={partnerModule.id} className="flex flex-col gap-1">
-                <p className="px-3 text-xs font-medium uppercase tracking-wider text-subtle">
-                  {t(`modules.${partnerModule.id}`)}
-                </p>
-                {partnerModule.navItems.map(renderLink)}
-              </div>
-            ))}
-          </nav>
-        </aside>
+            <Link
+              href="/partner/dashboard"
+              className="flex shrink-0 items-center lg:hidden"
+            >
+              <Image
+                src="/logo_light.png"
+                alt={t("shell.title")}
+                width={120}
+                height={40}
+                className="h-9 w-auto"
+              />
+            </Link>
+          </div>
+
+          <div className="relative shrink-0">
+            <Button
+              type="button"
+              className="flex items-center gap-2 rounded-full bg-navy/80 p-1 pr-3 text-background backdrop-blur-sm transition-colors hover:bg-navy"
+              aria-label={t("shell.account")}
+              aria-haspopup="menu"
+              aria-expanded={isUserMenuOpen}
+              onClick={() => setIsUserMenuOpen((previous) => !previous)}
+            >
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-navy">
+                <FiUser size={18} aria-hidden />
+              </span>
+              <FiChevronDown
+                size={16}
+                aria-hidden
+                className={`transition-transform ${isUserMenuOpen ? "rotate-180" : ""}`}
+              />
+            </Button>
+
+            {isUserMenuOpen && (
+              <>
+                <div
+                  aria-hidden
+                  className="fixed inset-0 z-40"
+                  onClick={() => setIsUserMenuOpen(false)}
+                />
+                <div
+                  role="menu"
+                  className="absolute right-0 z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-border bg-background shadow-md"
+                >
+                  <p className="border-b border-border px-4 py-3 text-xs font-medium uppercase tracking-wider text-subtle">
+                    {t("shell.account")}
+                  </p>
+                  <div className="p-2">
+                    <Button
+                      type="button"
+                      role="menuitem"
+                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger/10"
+                      onClick={handleLogout}
+                    >
+                      <FiLogOut size={16} aria-hidden />
+                      {t("shell.logout")}
+                    </Button>
+                  </div>
+                </div>
+              </>
+            )}
+          </div>
+        </header>
 
         <main className="min-w-0 flex-1 p-4 sm:p-6 lg:p-8">{children}</main>
       </div>

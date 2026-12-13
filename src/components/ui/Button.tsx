@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { ComponentProps } from "react";
 
-type ButtonVariant = "accent" | "soft" | "glass" | "outline" | "danger";
+type ButtonVariant = "accent" | "soft" | "glass" | "outline" | "danger" | "brand";
 type ButtonSize = "sm" | "md" | "lg" | "icon-wide";
 
 type ButtonAsButtonProps = ComponentProps<"button"> & {
@@ -18,31 +18,35 @@ type ButtonProps = (ButtonAsButtonProps | ButtonAsLinkProps) & {
 };
 
 const BASE_CLASSES =
-  "inline-flex items-center justify-center rounded-full transition-opacity hover:opacity-80 cursor-pointer";
+  "inline-flex items-center justify-center transition-opacity hover:opacity-80 cursor-pointer";
 
 const VARIANT_CLASSES: Record<
   ButtonVariant,
   { look: string; lgSpacing: string }
 > = {
   accent: {
-    look: "bg-accent text-background",
+    look: "rounded-full bg-accent text-background",
     lgSpacing: "px-6 py-3 text-md font-semibold",
   },
   soft: {
-    look: "bg-accent-soft text-ink",
+    look: "rounded-full bg-accent-soft text-ink",
     lgSpacing: "px-6 py-3 text-base font-medium",
   },
   glass: {
-    look: "border-[0.5px] border-stroke bg-background/5 text-background backdrop-blur-md",
+    look: "rounded-full border-[0.5px] border-stroke bg-background/5 text-background backdrop-blur-md",
     lgSpacing: "px-6 py-3 text-base font-medium",
   },
   outline: {
-    look: "border-2 border-accent bg-background/54 text-accent",
+    look: "rounded-full border-2 border-accent bg-background/54 text-accent",
     lgSpacing: "px-6 py-3 text-base font-medium",
   },
   danger: {
-    look: "bg-danger text-background",
+    look: "rounded-full bg-danger text-background",
     lgSpacing: "px-6 py-3 text-base font-medium",
+  },
+  brand: {
+    look: "rounded-xl bg-brand text-background shadow-sm",
+    lgSpacing: "px-5 py-3 text-base font-semibold",
   },
 };
 

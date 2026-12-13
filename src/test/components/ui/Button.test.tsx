@@ -148,4 +148,12 @@ describe("Button", () => {
       "w-20.5",
     );
   });
+  it("should apply the brand variant", () => {
+    render(<Button variant="brand">Add Event</Button>);
+
+    expect(screen.getByRole("button", { name: "Add Event" })).toHaveClass(
+      "bg-brand",
+      "rounded-xl",
+    );
+  });
 });

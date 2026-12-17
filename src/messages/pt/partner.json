@@ -72,6 +72,51 @@
         "unavailable": "Indisponíveis",
         "noData": "Ainda sem dados.",
         "total": "itens"
+      },
+      "viewAll": "Ver tudo",
+      "today": {
+        "title": "Hoje",
+        "pendingOrders": "Pedidos pendentes",
+        "pendingReservations": "Reservas pendentes",
+        "reservations": "Reservas de hoje",
+        "noReservations": "Sem reservas para hoje.",
+        "events": "Próximos eventos",
+        "noEvents": "Sem eventos próximos.",
+        "guests": "{count, plural, one {# pessoa} other {# pessoas}}"
+      },
+      "insights": {
+        "title": "Resumo da semana",
+        "period": "Últimos 7 dias",
+        "revenue": "Receita",
+        "orders": "Pedidos",
+        "averageOrder": "Pedido médio",
+        "topItems": "Mais populares",
+        "noSales": "Sem pedidos nos últimos 7 dias.",
+        "noComparison": "Primeira semana de vendas — ainda não há semana anterior para comparar.",
+        "comparison": "face à semana anterior",
+        "recentOrders": "Pedidos recentes",
+        "noRecentOrders": "Ainda sem pedidos."
+      },
+      "completion": {
+        "title": "Conclusão do perfil",
+        "description": "Complete o seu perfil para atrair mais clientes.",
+        "add": "Adicionar",
+        "items": {
+          "description": "Descrição",
+          "whatsapp": "Número de WhatsApp",
+          "cover": "Imagem de capa",
+          "hours": "Horário de funcionamento",
+          "photos": "Fotos na galeria",
+          "menu": "Itens do menu"
+        }
+      },
+      "recommendations": {
+        "title": "Recomendações",
+        "allGood": "Tudo em ordem. Nada precisa da sua atenção.",
+        "review": "Rever",
+        "itemsWithoutPhoto": "{count, plural, one {# item do menu não tem foto.} other {# itens do menu não têm foto.}}",
+        "unavailableItems": "{count, plural, one {# item do menu está indisponível.} other {# itens do menu estão indisponíveis.}}",
+        "emptyCategories": "{count, plural, one {# categoria não tem itens e está oculta para os clientes.} other {# categorias não têm itens e estão ocultas para os clientes.}}"
       }
     },
     "forbidden": {

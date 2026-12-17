@@ -68,6 +68,51 @@
         "unavailable": "Ikke tilgjengelig",
         "noData": "Ingen data ennå.",
         "total": "elementer"
+      },
+      "viewAll": "Se alle",
+      "today": {
+        "title": "I dag",
+        "pendingOrders": "Ventende bestillinger",
+        "pendingReservations": "Ventende reservasjoner",
+        "reservations": "Dagens reservasjoner",
+        "noReservations": "Ingen reservasjoner i dag.",
+        "events": "Kommende arrangementer",
+        "noEvents": "Ingen kommende arrangementer.",
+        "guests": "{count, plural, one {# gjest} other {# gjester}}"
+      },
+      "insights": {
+        "title": "Ukens oversikt",
+        "period": "Siste 7 dager",
+        "revenue": "Omsetning",
+        "orders": "Bestillinger",
+        "averageOrder": "Gjennomsnittlig bestilling",
+        "topItems": "Mest populære",
+        "noSales": "Ingen bestillinger de siste 7 dagene.",
+        "noComparison": "Første salgsuke – ingen forrige uke å sammenligne med ennå.",
+        "comparison": "sammenlignet med forrige uke",
+        "recentOrders": "Siste bestillinger",
+        "noRecentOrders": "Ingen bestillinger ennå."
+      },
+      "completion": {
+        "title": "Profilfullføring",
+        "description": "Fullfør profilen din for å tiltrekke flere kunder.",
+        "add": "Legg til",
+        "items": {
+          "description": "Beskrivelse",
+          "whatsapp": "WhatsApp-nummer",
+          "cover": "Forsidebilde",
+          "hours": "Åpningstider",
+          "photos": "Bilder i galleriet",
+          "menu": "Retter på menyen"
+        }
+      },
+      "recommendations": {
+        "title": "Anbefalinger",
+        "allGood": "Alt ser bra ut. Ingenting krever oppmerksomhet.",
+        "review": "Gå gjennom",
+        "itemsWithoutPhoto": "{count, plural, one {# rett på menyen mangler bilde.} other {# retter på menyen mangler bilde.}}",
+        "unavailableItems": "{count, plural, one {# rett på menyen er utilgjengelig.} other {# retter på menyen er utilgjengelige.}}",
+        "emptyCategories": "{count, plural, one {# kategori har ingen retter og er skjult for kunder.} other {# kategorier har ingen retter og er skjult for kunder.}}"
       }
     },
     "forbidden": {

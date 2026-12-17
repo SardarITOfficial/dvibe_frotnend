@@ -28,6 +28,14 @@ export async function listPartnerReservations(
   }
 }
 
+export async function countPartnerReservations(
+  status: PartnerReservationStatus,
+) {
+  const result = await listPartnerReservations({ status, page: 1, limit: 1 });
+
+  return result?.pagination.total ?? 0;
+}
+
 export function updatePartnerReservationStatus(
   id: string,
   status: PartnerReservationStatus,

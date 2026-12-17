@@ -68,6 +68,51 @@
         "unavailable": "No disponibles",
         "noData": "Aún no hay datos.",
         "total": "platos"
+      },
+      "viewAll": "Ver todo",
+      "today": {
+        "title": "Hoy",
+        "pendingOrders": "Pedidos pendientes",
+        "pendingReservations": "Reservas pendientes",
+        "reservations": "Reservas de hoy",
+        "noReservations": "No hay reservas para hoy.",
+        "events": "Próximos eventos",
+        "noEvents": "No hay eventos próximos.",
+        "guests": "{count, plural, one {# persona} other {# personas}}"
+      },
+      "insights": {
+        "title": "Resumen de la semana",
+        "period": "Últimos 7 días",
+        "revenue": "Ingresos",
+        "orders": "Pedidos",
+        "averageOrder": "Pedido promedio",
+        "topItems": "Más populares",
+        "noSales": "No hay pedidos en los últimos 7 días.",
+        "noComparison": "Primera semana de ventas: todavía no hay una semana anterior con la que comparar.",
+        "comparison": "respecto a la semana anterior",
+        "recentOrders": "Pedidos recientes",
+        "noRecentOrders": "Todavía no hay pedidos."
+      },
+      "completion": {
+        "title": "Perfil completado",
+        "description": "Completa tu perfil para atraer a más clientes.",
+        "add": "Añadir",
+        "items": {
+          "description": "Descripción",
+          "whatsapp": "Número de WhatsApp",
+          "cover": "Imagen de portada",
+          "hours": "Horario de apertura",
+          "photos": "Fotos en la galería",
+          "menu": "Platos del menú"
+        }
+      },
+      "recommendations": {
+        "title": "Recomendaciones",
+        "allGood": "Todo en orden. Nada requiere tu atención.",
+        "review": "Revisar",
+        "itemsWithoutPhoto": "{count, plural, one {# plato del menú no tiene foto.} other {# platos del menú no tienen foto.}}",
+        "unavailableItems": "{count, plural, one {# plato del menú no está disponible.} other {# platos del menú no están disponibles.}}",
+        "emptyCategories": "{count, plural, one {# categoría no tiene platos y está oculta para los clientes.} other {# categorías no tienen platos y están ocultas para los clientes.}}"
       }
     },
     "forbidden": {

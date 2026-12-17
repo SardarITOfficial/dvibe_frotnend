@@ -37,3 +37,5 @@ describe("isOpenNow", () => {
     expect(isOpenNow("always", at("12:00"))).toBe(false);
   });
 });
+
+

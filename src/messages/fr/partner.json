@@ -68,6 +68,51 @@
         "unavailable": "Indisponibles",
         "noData": "Aucune donnée pour le moment.",
         "total": "articles"
+      },
+      "viewAll": "Tout voir",
+      "today": {
+        "title": "Aujourd'hui",
+        "pendingOrders": "Commandes en attente",
+        "pendingReservations": "Réservations en attente",
+        "reservations": "Réservations du jour",
+        "noReservations": "Aucune réservation aujourd'hui.",
+        "events": "Événements à venir",
+        "noEvents": "Aucun événement à venir.",
+        "guests": "{count, plural, one {# personne} other {# personnes}}"
+      },
+      "insights": {
+        "title": "Aperçu de la semaine",
+        "period": "7 derniers jours",
+        "revenue": "Chiffre d'affaires",
+        "orders": "Commandes",
+        "averageOrder": "Panier moyen",
+        "topItems": "Les plus populaires",
+        "noSales": "Aucune commande ces 7 derniers jours.",
+        "noComparison": "Première semaine de ventes — pas encore de semaine précédente à comparer.",
+        "comparison": "par rapport à la semaine précédente",
+        "recentOrders": "Commandes récentes",
+        "noRecentOrders": "Aucune commande pour le moment."
+      },
+      "completion": {
+        "title": "Complétion du profil",
+        "description": "Complétez votre profil pour attirer plus de clients.",
+        "add": "Ajouter",
+        "items": {
+          "description": "Description",
+          "whatsapp": "Numéro WhatsApp",
+          "cover": "Image de couverture",
+          "hours": "Horaires d'ouverture",
+          "photos": "Photos dans la galerie",
+          "menu": "Plats au menu"
+        }
+      },
+      "recommendations": {
+        "title": "Recommandations",
+        "allGood": "Tout est en ordre. Rien ne demande votre attention.",
+        "review": "Vérifier",
+        "itemsWithoutPhoto": "{count, plural, one {# plat du menu n'a pas de photo.} other {# plats du menu n'ont pas de photo.}}",
+        "unavailableItems": "{count, plural, one {# plat du menu est indisponible.} other {# plats du menu sont indisponibles.}}",
+        "emptyCategories": "{count, plural, one {# catégorie ne contient aucun plat et est masquée pour les clients.} other {# catégories ne contiennent aucun plat et sont masquées pour les clients.}}"
       }
     },
     "forbidden": {

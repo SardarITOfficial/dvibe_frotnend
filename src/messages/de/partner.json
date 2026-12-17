@@ -68,6 +68,51 @@
         "unavailable": "Nicht verfügbar",
         "noData": "Noch keine Daten.",
         "total": "Einträge"
+      },
+      "viewAll": "Alle anzeigen",
+      "today": {
+        "title": "Heute",
+        "pendingOrders": "Offene Bestellungen",
+        "pendingReservations": "Offene Reservierungen",
+        "reservations": "Reservierungen heute",
+        "noReservations": "Keine Reservierungen für heute.",
+        "events": "Kommende Veranstaltungen",
+        "noEvents": "Keine kommenden Veranstaltungen.",
+        "guests": "{count, plural, one {# Gast} other {# Gäste}}"
+      },
+      "insights": {
+        "title": "Wochenübersicht",
+        "period": "Letzte 7 Tage",
+        "revenue": "Umsatz",
+        "orders": "Bestellungen",
+        "averageOrder": "Durchschnittliche Bestellung",
+        "topItems": "Am beliebtesten",
+        "noSales": "Keine Bestellungen in den letzten 7 Tagen.",
+        "noComparison": "Erste Verkaufswoche – noch keine Vorwoche zum Vergleich.",
+        "comparison": "gegenüber der Vorwoche",
+        "recentOrders": "Letzte Bestellungen",
+        "noRecentOrders": "Noch keine Bestellungen."
+      },
+      "completion": {
+        "title": "Profilvollständigkeit",
+        "description": "Vervollständigen Sie Ihr Profil, um mehr Kunden zu gewinnen.",
+        "add": "Hinzufügen",
+        "items": {
+          "description": "Beschreibung",
+          "whatsapp": "WhatsApp-Nummer",
+          "cover": "Titelbild",
+          "hours": "Öffnungszeiten",
+          "photos": "Fotos in der Galerie",
+          "menu": "Gerichte im Menü"
+        }
+      },
+      "recommendations": {
+        "title": "Empfehlungen",
+        "allGood": "Alles in Ordnung. Nichts erfordert Ihre Aufmerksamkeit.",
+        "review": "Prüfen",
+        "itemsWithoutPhoto": "{count, plural, one {# Gericht im Menü hat kein Foto.} other {# Gerichte im Menü haben kein Foto.}}",
+        "unavailableItems": "{count, plural, one {# Gericht im Menü ist nicht verfügbar.} other {# Gerichte im Menü sind nicht verfügbar.}}",
+        "emptyCategories": "{count, plural, one {# Kategorie enthält keine Gerichte und ist für Kunden ausgeblendet.} other {# Kategorien enthalten keine Gerichte und sind für Kunden ausgeblendet.}}"
       }
     },
     "forbidden": {

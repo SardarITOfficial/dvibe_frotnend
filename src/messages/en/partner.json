@@ -73,6 +73,51 @@
         "unavailable": "Unavailable",
         "noData": "No data yet.",
         "total": "items"
+      },
+      "viewAll": "View all",
+      "today": {
+        "title": "Today",
+        "pendingOrders": "Pending orders",
+        "pendingReservations": "Pending reservations",
+        "reservations": "Today's reservations",
+        "noReservations": "No reservations for today.",
+        "events": "Upcoming events",
+        "noEvents": "No upcoming events.",
+        "guests": "{count, plural, one {# guest} other {# guests}}"
+      },
+      "insights": {
+        "title": "Insights of the week",
+        "period": "Last 7 days",
+        "revenue": "Revenue",
+        "orders": "Orders",
+        "averageOrder": "Average order",
+        "topItems": "Most popular",
+        "noSales": "No orders in the last 7 days.",
+        "noComparison": "First week of sales — no previous week to compare yet.",
+        "comparison": "vs previous week",
+        "recentOrders": "Recent orders",
+        "noRecentOrders": "No orders yet."
+      },
+      "completion": {
+        "title": "Profile completion",
+        "description": "Complete your profile to attract more customers.",
+        "add": "Add",
+        "items": {
+          "description": "Description",
+          "whatsapp": "WhatsApp number",
+          "cover": "Cover image",
+          "hours": "Opening hours",
+          "photos": "Photos in the gallery",
+          "menu": "Menu items"
+        }
+      },
+      "recommendations": {
+        "title": "Recommendations",
+        "allGood": "Everything looks good. Nothing needs your attention.",
+        "review": "Review",
+        "itemsWithoutPhoto": "{count, plural, one {# menu item has no photo.} other {# menu items have no photo.}}",
+        "unavailableItems": "{count, plural, one {# menu item is marked unavailable.} other {# menu items are marked unavailable.}}",
+        "emptyCategories": "{count, plural, one {# category has no items and is hidden from customers.} other {# categories have no items and are hidden from customers.}}"
       }
     },
     "forbidden": {

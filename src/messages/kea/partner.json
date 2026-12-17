@@ -68,6 +68,51 @@
         "unavailable": "Indisponível",
         "noData": "Inda ka ten dadu.",
         "total": "itens"
+      },
+      "viewAll": "Odja tudu",
+      "today": {
+        "title": "Oji",
+        "pendingOrders": "Pedidu pendenti",
+        "pendingReservations": "Reserva pendenti",
+        "reservations": "Reserva di oji",
+        "noReservations": "Ka ten reserva pa oji.",
+        "events": "Evento ki ta bem",
+        "noEvents": "Ka ten evento ki ta bem.",
+        "guests": "{count, plural, other {# pesoa}}"
+      },
+      "insights": {
+        "title": "Rezumu di simana",
+        "period": "Últimu 7 dia",
+        "revenue": "Venda",
+        "orders": "Pedidu",
+        "averageOrder": "Média di pedidu",
+        "topItems": "Mas pedidu",
+        "noSales": "Ka ten pedidu na últimu 7 dia.",
+        "noComparison": "Primeru simana ku venda — inda ka ten simana pasadu pa compara.",
+        "comparison": "kompara ku simana pasadu",
+        "recentOrders": "Pedidu resenti",
+        "noRecentOrders": "Inda ka ten pedidu."
+      },
+      "completion": {
+        "title": "Kompletu di perfil",
+        "description": "Kompleta bu perfil pa atrai mas kliente.",
+        "add": "Djunta",
+        "items": {
+          "description": "Diskrison",
+          "whatsapp": "Númeru di WhatsApp",
+          "cover": "Imagen di kapa",
+          "hours": "Oráriu",
+          "photos": "Fotu na galeria",
+          "menu": "Pratu na menu"
+        }
+      },
+      "recommendations": {
+        "title": "Rekomendason",
+        "allGood": "Tudu sta bon. Ka ten nada ki meresi bu atenson.",
+        "review": "Odja",
+        "itemsWithoutPhoto": "{count, plural, other {# pratu ka ten fotu.}}",
+        "unavailableItems": "{count, plural, other {# pratu sta skabadu.}}",
+        "emptyCategories": "{count, plural, other {# kategoria ka ten pratu i sta skondidu di kliente.}}"
       }
     },
     "forbidden": {

@@ -10,6 +10,10 @@ import {
 } from "react-icons/fi";
 import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 import PartnerPanel from "@/components/common/PartnerPanel";
+import PartnerDashboardCompletion from "@/components/sections/PartnerDashboardCompletion";
+import PartnerDashboardInsights from "@/components/sections/PartnerDashboardInsights";
+import PartnerDashboardRecommendations from "@/components/sections/PartnerDashboardRecommendations";
+import PartnerDashboardToday from "@/components/sections/PartnerDashboardToday";
 import { BarChart } from "@/components/ui/BarChart";
 import { Button } from "@/components/ui/Button";
 import { DonutChart } from "@/components/ui/DonutChart";
@@ -22,8 +26,11 @@ import {
   listPartnerPhotos,
 } from "@/lib/api/partnerRestaurant";
 import { Link } from "@/lib/i18n/navigation";
-import { getPartnerMenuStats } from "@/utils/partnerDashboard";
-
+import {
+  getPartnerMenuStats,
+  getPartnerRecommendations,
+  getProfileCompletion,
+} from "@/utils/partnerDashboard";
 
 export default function PartnerDashboardOverview() {
   const t = useTranslations("Partner");
@@ -66,15 +73,22 @@ export default function PartnerDashboardOverview() {
     );
   }
 
-  const stats = getPartnerMenuStats(menu.data ?? []);
+  const categories = menu.data ?? [];
+  const stats = getPartnerMenuStats(categories);
+  const completion = getProfileCompletion(
+    restaurant.data,
+    photos.data?.length ?? 0,
+    stats.totalItems,
+  );
+  const recommendations = getPartnerRecommendations(categories);
   const isOpen = restaurant.data.status === "OPEN";
 
   return (
     <div className="flex flex-col gap-8">
       <PartnerPageHeader
         icon={FiGrid}
-        title={t("dashboard.title")}
-        description={t("dashboard.description")}
+        title={restaurant.data.name}
+        description={restaurant.data.address}
         action={
           <span
             className={`inline-flex items-center gap-2 rounded-full px-4 py-1.5 text-sm font-semibold ${
@@ -90,6 +104,15 @@ export default function PartnerDashboardOverview() {
           </span>
         }
       />
+
+      <PartnerDashboardToday />
+
+      <PartnerDashboardInsights />
+
+      <div className="grid gap-4 lg:grid-cols-2">
+        <PartnerDashboardCompletion completion={completion} />
+        <PartnerDashboardRecommendations recommendations={recommendations} />
+      </div>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <StatCard
@@ -153,13 +176,13 @@ export default function PartnerDashboardOverview() {
         </PartnerPanel>
       </div>
 
-      {PARTNER_MODULES.map((partnerModule) => (
-        <section key={partnerModule.id} className="flex flex-col gap-3">
-          <h2 className="text-sm font-medium uppercase tracking-wider text-subtle">
-            {t("dashboard.quickActions")}
-          </h2>
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {partnerModule.navItems.map(({ key, href, icon: Icon }) => (
+      <section className="flex flex-col gap-3">
+        <h2 className="text-sm font-medium uppercase tracking-wider text-subtle">
+          {t("dashboard.quickActions")}
+        </h2>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          {PARTNER_MODULES.flatMap((partnerModule) => partnerModule.navItems).map(
+            ({ key, href, icon: Icon }) => (
               <Link
                 key={key}
                 href={href}
@@ -170,10 +193,10 @@ export default function PartnerDashboardOverview() {
                 </span>
                 {t(`nav.${key}`)}
               </Link>
-            ))}
-          </div>
-        </section>
-      ))}
+            ),
+          )}
+        </div>
+      </section>
     </div>
   );
 }

@@ -7,6 +7,13 @@ const timeFormatter = new Intl.DateTimeFormat("en-GB", {
   hourCycle: "h23",
 });
 
+const dateKeyFormatter = new Intl.DateTimeFormat("en-CA", {
+  timeZone: CAPE_VERDE_TIME_ZONE,
+  year: "numeric",
+  month: "2-digit",
+  day: "2-digit",
+});
+
 function toMinutes(value: string | undefined): number | null {
   const match = /^(\d{1,2}):(\d{2})$/.exec(value?.trim() ?? "");
 
@@ -19,6 +26,10 @@ export function getCapeVerdeMinutes(date: Date): number {
   const minute = Number(parts.find((part) => part.type === "minute")?.value);
 
   return hour * 60 + minute;
+}
+
+export function getCapeVerdeDateKey(date = new Date()): string {
+  return dateKeyFormatter.format(date);
 }
 
 export function isOpenNow(hours: string, now = new Date()): boolean {

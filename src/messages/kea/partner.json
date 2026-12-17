@@ -113,6 +113,22 @@
         "itemsWithoutPhoto": "{count, plural, other {# pratu ka ten fotu.}}",
         "unavailableItems": "{count, plural, other {# pratu sta skabadu.}}",
         "emptyCategories": "{count, plural, other {# kategoria ka ten pratu i sta skondidu di kliente.}}"
+      },
+      "actions": {
+        "open": "Abri",
+        "badges": {
+          "pending": "{count} pendenti",
+          "complete": "{percent}% kompletu"
+        },
+        "descriptions": {
+          "profile": "Atualiza nómi, kontaktu i oráriu.",
+          "photos": "Jere galeria ki kliente ta odja na bu pájina.",
+          "menu": "Djunta pratu, presu i disponibilidadi.",
+          "categories": "Organiza bu menu na seson.",
+          "orders": "Aseta i prepara pedidu pa leba.",
+          "reservations": "Konfirma o rejeita reserva di mesa.",
+          "events": "Publika múzika ao vivu i note spesial."
+        }
       }
     },
     "forbidden": {

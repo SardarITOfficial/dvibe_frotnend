@@ -31,7 +31,7 @@ import {
   getPartnerRecommendations,
   getProfileCompletion,
 } from "@/utils/partnerDashboard";
-
+import PartnerDashboardQuickActions from "@/components/sections/PartnerDashboardQuickActions";
 export default function PartnerDashboardOverview() {
   const t = useTranslations("Partner");
   const restaurant = useAsyncResource(getPartnerRestaurant);
@@ -106,7 +106,11 @@ export default function PartnerDashboardOverview() {
       />
 
       <PartnerDashboardToday />
-
+      <PartnerDashboardQuickActions
+        stats={stats}
+        photoCount={photos.data?.length ?? 0}
+        completionPercent={completion.percent}
+      />
       <PartnerDashboardInsights />
 
       <div className="grid gap-4 lg:grid-cols-2">
@@ -181,20 +185,20 @@ export default function PartnerDashboardOverview() {
           {t("dashboard.quickActions")}
         </h2>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {PARTNER_MODULES.flatMap((partnerModule) => partnerModule.navItems).map(
-            ({ key, href, icon: Icon }) => (
-              <Link
-                key={key}
-                href={href}
-                className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4 font-semibold text-ink shadow-sm transition-all hover:border-accent hover:shadow-md"
-              >
-                <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
-                  <Icon size={18} aria-hidden />
-                </span>
-                {t(`nav.${key}`)}
-              </Link>
-            ),
-          )}
+          {PARTNER_MODULES.flatMap(
+            (partnerModule) => partnerModule.navItems,
+          ).map(({ key, href, icon: Icon }) => (
+            <Link
+              key={key}
+              href={href}
+              className="flex items-center gap-3 rounded-2xl border border-border bg-background p-4 font-semibold text-ink shadow-sm transition-all hover:border-accent hover:shadow-md"
+            >
+              <span className="flex size-10 items-center justify-center rounded-xl bg-accent-soft text-accent">
+                <Icon size={18} aria-hidden />
+              </span>
+              {t(`nav.${key}`)}
+            </Link>
+          ))}
         </div>
       </section>
     </div>

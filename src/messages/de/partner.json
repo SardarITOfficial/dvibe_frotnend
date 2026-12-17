@@ -113,6 +113,22 @@
         "itemsWithoutPhoto": "{count, plural, one {# Gericht im Menü hat kein Foto.} other {# Gerichte im Menü haben kein Foto.}}",
         "unavailableItems": "{count, plural, one {# Gericht im Menü ist nicht verfügbar.} other {# Gerichte im Menü sind nicht verfügbar.}}",
         "emptyCategories": "{count, plural, one {# Kategorie enthält keine Gerichte und ist für Kunden ausgeblendet.} other {# Kategorien enthalten keine Gerichte und sind für Kunden ausgeblendet.}}"
+      },
+      "actions": {
+        "open": "Öffnen",
+        "badges": {
+          "pending": "{count} offen",
+          "complete": "{percent}% vollständig"
+        },
+        "descriptions": {
+          "profile": "Aktualisieren Sie Name, Kontaktdaten und Öffnungszeiten.",
+          "photos": "Verwalten Sie die Galerie, die Kunden auf Ihrer Seite sehen.",
+          "menu": "Fügen Sie Gerichte, Preise und Verfügbarkeit hinzu.",
+          "categories": "Gliedern Sie Ihr Menü in Abschnitte.",
+          "orders": "Nehmen Sie Take-away-Bestellungen an und bereiten Sie sie zu.",
+          "reservations": "Bestätigen oder lehnen Sie Tischreservierungen ab.",
+          "events": "Veröffentlichen Sie Live-Musik und besondere Abende."
+        }
       }
     },
     "forbidden": {

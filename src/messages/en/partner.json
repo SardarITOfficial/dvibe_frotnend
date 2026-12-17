@@ -118,6 +118,22 @@
         "itemsWithoutPhoto": "{count, plural, one {# menu item has no photo.} other {# menu items have no photo.}}",
         "unavailableItems": "{count, plural, one {# menu item is marked unavailable.} other {# menu items are marked unavailable.}}",
         "emptyCategories": "{count, plural, one {# category has no items and is hidden from customers.} other {# categories have no items and are hidden from customers.}}"
+      },
+      "actions": {
+        "open": "Open",
+        "badges": {
+          "pending": "{count} pending",
+          "complete": "{percent}% complete"
+        },
+        "descriptions": {
+          "profile": "Update your name, contact details and opening hours.",
+          "photos": "Manage the gallery customers see on your page.",
+          "menu": "Add dishes, prices and availability.",
+          "categories": "Organise your menu into sections.",
+          "orders": "Accept and prepare takeaway orders.",
+          "reservations": "Confirm or decline table bookings.",
+          "events": "Publish live music and special nights."
+        }
       }
     },
     "forbidden": {

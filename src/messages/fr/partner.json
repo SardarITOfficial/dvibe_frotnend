@@ -113,6 +113,22 @@
         "itemsWithoutPhoto": "{count, plural, one {# plat du menu n'a pas de photo.} other {# plats du menu n'ont pas de photo.}}",
         "unavailableItems": "{count, plural, one {# plat du menu est indisponible.} other {# plats du menu sont indisponibles.}}",
         "emptyCategories": "{count, plural, one {# catégorie ne contient aucun plat et est masquée pour les clients.} other {# catégories ne contiennent aucun plat et sont masquées pour les clients.}}"
+      },
+      "actions": {
+        "open": "Ouvrir",
+        "badges": {
+          "pending": "{count} en attente",
+          "complete": "{percent}% complet"
+        },
+        "descriptions": {
+          "profile": "Mettez à jour le nom, les coordonnées et les horaires.",
+          "photos": "Gérez la galerie que les clients voient sur votre page.",
+          "menu": "Ajoutez des plats, des prix et leur disponibilité.",
+          "categories": "Organisez votre menu en sections.",
+          "orders": "Acceptez et préparez les commandes à emporter.",
+          "reservations": "Confirmez ou refusez les réservations de table.",
+          "events": "Publiez de la musique live et des soirées spéciales."
+        }
       }
     },
     "forbidden": {

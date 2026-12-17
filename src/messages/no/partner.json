@@ -113,6 +113,22 @@
         "itemsWithoutPhoto": "{count, plural, one {# rett på menyen mangler bilde.} other {# retter på menyen mangler bilde.}}",
         "unavailableItems": "{count, plural, one {# rett på menyen er utilgjengelig.} other {# retter på menyen er utilgjengelige.}}",
         "emptyCategories": "{count, plural, one {# kategori har ingen retter og er skjult for kunder.} other {# kategorier har ingen retter og er skjult for kunder.}}"
+      },
+      "actions": {
+        "open": "Åpne",
+        "badges": {
+          "pending": "{count} ventende",
+          "complete": "{percent}% fullført"
+        },
+        "descriptions": {
+          "profile": "Oppdater navn, kontaktinformasjon og åpningstider.",
+          "photos": "Administrer galleriet kundene ser på siden din.",
+          "menu": "Legg til retter, priser og tilgjengelighet.",
+          "categories": "Organiser menyen i seksjoner.",
+          "orders": "Godta og forbered takeaway-bestillinger.",
+          "reservations": "Bekreft eller avslå bordreservasjoner.",
+          "events": "Publiser levende musikk og spesielle kvelder."
+        }
       }
     },
     "forbidden": {

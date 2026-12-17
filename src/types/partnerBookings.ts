@@ -68,3 +68,21 @@ export type PaginatedPartnerReservations = {
   reservations: PartnerReservation[];
   pagination: PartnerPagination;
 };
+
+export type SalesPeriod = "today" | "week" | "month" | "year";
+
+export type PartnerSale = {
+  id: string;
+  orderNumber: string;
+  total: string;
+  createdAt: string;
+  completedAt: string;
+};
+
+export type PartnerSalesSummary = {
+  orderCount: number;
+  revenue: string;
+  average: string;
+  largest: string;
+  sales: PartnerSale[];
+};

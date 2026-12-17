@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useLocale, useTranslations } from "next-intl";
 import { FiRefreshCw, FiShoppingBag } from "react-icons/fi";
-
 import PartnerFilterChips from "@/components/common/PartnerFilterChips";
 import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 import PartnerPager from "@/components/common/PartnerPager";
@@ -26,11 +25,10 @@ import {
 } from "@/lib/api/partnerOrders";
 import { Link } from "@/lib/i18n/navigation";
 import type { PartnerOrder, PartnerOrderStatus } from "@/types";
-
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { toast } from "@/components/ui/Toaster";
 type StatusFilter = PartnerOrderStatus | "";
-
 const HEAD_CELL_CLASSES = "px-5 py-3 font-medium";
-
 export default function PartnerOrdersManager() {
   const t = useTranslations("Partner");
   const locale = useLocale();
@@ -39,7 +37,10 @@ export default function PartnerOrdersManager() {
   const [reloadToken, setReloadToken] = useState(0);
   const [selected, setSelected] = useState<PartnerOrder | null>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [message, setMessage] = useState("");
+  const [pending, setPending] = useState<{
+    order: PartnerOrder;
+    next: PartnerOrderStatus;
+  } | null>(null);
 
   const { data, isLoading, hasError } = useKeyedResource(
     `${status}|${page}|${reloadToken}`,
@@ -75,26 +76,27 @@ export default function PartnerOrdersManager() {
     }).format(new Date(iso));
   }
 
-  async function handleTransition(
-    order: PartnerOrder,
-    next: PartnerOrderStatus,
-  ) {
-    if (busyId) return;
+  function requestTransition(order: PartnerOrder, next: PartnerOrderStatus) {
+    setSelected(null);
+    setPending({ order, next });
+  }
 
-    setBusyId(order.id);
-    setMessage("");
+  async function handleTransition() {
+    if (!pending || busyId) return;
+
+    setBusyId(pending.order.id);
 
     try {
-      const updated = await updatePartnerOrderStatus(order.id, next);
-
-      setSelected((current) => (current?.id === updated.id ? updated : current));
+      await updatePartnerOrderStatus(pending.order.id, pending.next);
+      toast.success(t("list.statusUpdated"));
       reload();
     } catch (error) {
       const isInvalid = error instanceof ApiError && error.status === 409;
 
-      setMessage(t(isInvalid ? "list.invalidTransition" : "list.generic"));
+      toast.error(t(isInvalid ? "list.invalidTransition" : "list.generic"));
     } finally {
       setBusyId(null);
+      setPending(null);
     }
   }
 
@@ -151,11 +153,23 @@ export default function PartnerOrdersManager() {
           />
         }
       >
-        {message && (
-          <p role="alert" className="text-sm font-medium text-danger">
-            {message}
-          </p>
-        )}
+        <ConfirmModal
+          isOpen={pending !== null}
+          title={t("list.confirmTitle")}
+          message={
+            pending
+              ? t("list.confirmStatus", {
+                  order: pending.order.orderNumber,
+                  status: t(`status.${pending.next}`),
+                })
+              : ""
+          }
+          confirmLabel={t("list.confirm")}
+          cancelLabel={t("list.cancel")}
+          isBusy={busyId !== null}
+          onConfirm={handleTransition}
+          onClose={() => setPending(null)}
+        />
 
         {data.orders.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted">

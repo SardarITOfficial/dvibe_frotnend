@@ -7,6 +7,8 @@ import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 import PartnerRestaurantForm from "@/components/sections/PartnerRestaurantForm";
 import { Button } from "@/components/ui/Button";
 import { useAsyncResource } from "@/hooks/useAsyncResource";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { toast } from "@/components/ui/Toaster";
 import {
   getPartnerRestaurant,
   updatePartnerRestaurantStatus,
@@ -17,13 +19,11 @@ export default function PartnerRestaurantProfile() {
   const { data, setData, isLoading, hasError, reload } =
     useAsyncResource(getPartnerRestaurant);
   const [isUpdating, setIsUpdating] = useState(false);
-  const [hasStatusError, setHasStatusError] = useState(false);
-
+  const [isConfirming, setIsConfirming] = useState(false);
   async function handleStatusToggle() {
     if (!data || isUpdating) return;
 
     setIsUpdating(true);
-    setHasStatusError(false);
 
     try {
       setData(
@@ -31,10 +31,12 @@ export default function PartnerRestaurantProfile() {
           data.status === "OPEN" ? "CLOSED" : "OPEN",
         ),
       );
+      toast.success(t("status.updated"));
     } catch {
-      setHasStatusError(true);
+      toast.error(t("generic"));
     } finally {
       setIsUpdating(false);
+      setIsConfirming(false);
     }
   }
 
@@ -62,31 +64,22 @@ export default function PartnerRestaurantProfile() {
       />
 
       {data && (
-        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border bg-background p-4 shadow-sm">
-          <p className="flex items-center gap-2 text-sm font-semibold text-ink">
-            <span
-              aria-hidden
-              className={`size-2.5 rounded-full ${data.status === "OPEN" ? "bg-success" : "bg-danger"}`}
-            />
-            {t("status.label")}: {t(`status.${data.status}`)}
-          </p>
-          <Button
-            type="button"
-            variant="soft"
-            size="sm"
-            disabled={isUpdating}
-            onClick={handleStatusToggle}
-          >
-            {data.status === "OPEN"
-              ? t("status.makeClosed")
-              : t("status.makeOpen")}
-          </Button>
-          {hasStatusError && (
-            <p role="alert" className="w-full text-sm font-medium text-danger">
-              {t("generic")}
-            </p>
+        <ConfirmModal
+          isOpen={isConfirming}
+          title={t(
+            data.status === "OPEN" ? "status.makeClosed" : "status.makeOpen",
           )}
-        </div>
+          message={t(
+            data.status === "OPEN"
+              ? "status.confirmClose"
+              : "status.confirmOpen",
+          )}
+          confirmLabel={t("confirm")}
+          cancelLabel={t("cancel")}
+          isBusy={isUpdating}
+          onConfirm={handleStatusToggle}
+          onClose={() => setIsConfirming(false)}
+        />
       )}
 
       <PartnerRestaurantForm restaurant={data} onSaved={setData} />

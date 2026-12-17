@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useState, type FormEvent, type ReactNode } from "react";
 import { useTranslations } from "next-intl";
 import {
   FiAlignLeft,
@@ -11,11 +11,10 @@ import {
   FiPhone,
   FiType,
 } from "react-icons/fi";
-
+import { toast } from "@/components/ui/Toaster";
 import FormField from "@/components/common/FormField";
 import PartnerOpeningHoursFields from "@/components/sections/PartnerOpeningHoursFields";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { useFormErrors } from "@/hooks/useFormErrors";
 import {
   createPartnerRestaurant,
@@ -29,26 +28,35 @@ import {
 } from "@/utils/partnerRestaurant";
 import { getInvalidFields } from "@/utils/validation";
 import { partnerRestaurantSchema } from "@/validations/partnerRestaurant.schema";
-
+import PartnerRestaurantDetailsFields from "@/components/sections/PartnerRestaurantDetailsFields";
 type PartnerRestaurantFormProps = {
   restaurant: PartnerRestaurant | null;
   onSaved: (restaurant: PartnerRestaurant) => void;
 };
-
+function FormGroup({
+  title,
+  children,
+}: {
+  title: string;
+  children: ReactNode;
+}) {
+  return (
+    <section className="@container flex flex-col gap-4 rounded-2xl border border-border bg-background p-4 shadow-sm sm:p-6">
+      <h2 className="text-base font-semibold text-ink">{title}</h2>
+      {children}
+    </section>
+  );
+}
 export default function PartnerRestaurantForm({
   restaurant,
   onSaved,
 }: PartnerRestaurantFormProps) {
   const t = useTranslations("PartnerRestaurant");
-  const { errors, setMultipleErrors, setFieldError, clearError } =
-    useFormErrors();
+  const { errors, setMultipleErrors, clearError } = useFormErrors();
   const [isSubmitting, setIsSubmitting] = useState(false);
-  const [isSaved, setIsSaved] = useState(false);
 
   const clearFieldError = (field: string) => () => {
     clearError(field);
-    clearError("form");
-    setIsSaved(false);
   };
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
@@ -56,9 +64,11 @@ export default function PartnerRestaurantForm({
 
     if (isSubmitting) return;
 
-    const { values, week: submittedWeek } = readRestaurantForm(
-      new FormData(event.currentTarget),
-    );
+    const {
+      values,
+      week: submittedWeek,
+      options,
+    } = readRestaurantForm(new FormData(event.currentTarget));
     const invalid = getInvalidFields(partnerRestaurantSchema, values);
 
     if (getInvalidHourDays(submittedWeek).length > 0) invalid.push("hours");
@@ -75,15 +85,15 @@ export default function PartnerRestaurantForm({
     setIsSubmitting(true);
 
     try {
-      const payload = buildRestaurantPayload(values, submittedWeek);
+      const payload = buildRestaurantPayload(values, submittedWeek, options);
       const saved = restaurant
         ? await updatePartnerRestaurant(payload)
         : await createPartnerRestaurant(payload);
 
       onSaved(saved);
-      setIsSaved(true);
+      toast.success(t(restaurant ? "saved" : "created"));
     } catch {
-      setFieldError("form", t("generic"));
+      toast.error(t("generic"));
     } finally {
       setIsSubmitting(false);
     }
@@ -93,9 +103,9 @@ export default function PartnerRestaurantForm({
     <form
       onSubmit={handleSubmit}
       noValidate
-      className="flex w-full flex-col gap-8 rounded-2xl border border-border bg-background p-5 shadow-sm sm:p-8"
+      className="flex w-full flex-col gap-5"
     >
-      <div className="grid gap-5 md:grid-cols-2">
+      <FormGroup title={t("sections.basic")}>
         <FormField
           name="name"
           label={t("fields.name")}
@@ -105,6 +115,53 @@ export default function PartnerRestaurantForm({
           onChange={clearFieldError("name")}
         />
         <FormField
+          name="description"
+          label={t("fields.description")}
+          icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
+          defaultValue={restaurant?.description ?? ""}
+          multiline
+          onChange={clearFieldError("description")}
+        />
+      </FormGroup>
+      <FormGroup title={t("sections.details")}>
+        <PartnerRestaurantDetailsFields
+          restaurant={restaurant}
+          onChange={clearFieldError("details")}
+        />
+      </FormGroup>
+      <FormGroup title={t("sections.contact")}>
+        <div className="grid gap-4 @2xl:grid-cols-2">
+          <FormField
+            name="phone"
+            type="tel"
+            label={t("fields.phone")}
+            icon={<FiPhone size={16} strokeWidth={1.5} />}
+            defaultValue={restaurant?.phone}
+            error={errors.phone}
+            onChange={clearFieldError("phone")}
+          />
+          <FormField
+            name="whatsappNumber"
+            type="tel"
+            label={t("fields.whatsappNumber")}
+            icon={<FiMessageCircle size={16} strokeWidth={1.5} />}
+            defaultValue={restaurant?.whatsappNumber ?? ""}
+            onChange={clearFieldError("whatsappNumber")}
+          />
+          <FormField
+            name="email"
+            type="email"
+            label={t("fields.email")}
+            icon={<FiMail size={16} strokeWidth={1.5} />}
+            defaultValue={restaurant?.email ?? ""}
+            error={errors.email}
+            onChange={clearFieldError("email")}
+          />
+        </div>
+      </FormGroup>
+
+      <FormGroup title={t("sections.location")}>
+        <FormField
           name="address"
           label={t("fields.address")}
           icon={<FiMapPin size={16} strokeWidth={1.5} />}
@@ -112,43 +169,7 @@ export default function PartnerRestaurantForm({
           error={errors.address}
           onChange={clearFieldError("address")}
         />
-        <div className="md:col-span-2">
-          <FormField
-            name="description"
-            label={t("fields.description")}
-            icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
-            defaultValue={restaurant?.description ?? ""}
-            multiline
-            onChange={clearFieldError("description")}
-          />
-        </div>
-        <FormField
-          name="phone"
-          type="tel"
-          label={t("fields.phone")}
-          icon={<FiPhone size={16} strokeWidth={1.5} />}
-          defaultValue={restaurant?.phone}
-          error={errors.phone}
-          onChange={clearFieldError("phone")}
-        />
-        <FormField
-          name="whatsappNumber"
-          type="tel"
-          label={t("fields.whatsappNumber")}
-          icon={<FiMessageCircle size={16} strokeWidth={1.5} />}
-          defaultValue={restaurant?.whatsappNumber ?? ""}
-          onChange={clearFieldError("whatsappNumber")}
-        />
-        <FormField
-          name="email"
-          type="email"
-          label={t("fields.email")}
-          icon={<FiMail size={16} strokeWidth={1.5} />}
-          defaultValue={restaurant?.email ?? ""}
-          error={errors.email}
-          onChange={clearFieldError("email")}
-        />
-        <div className="grid grid-cols-2 gap-3">
+        <div className="grid gap-4 @md:grid-cols-2">
           <FormField
             name="latitude"
             label={t("fields.latitude")}
@@ -166,22 +187,19 @@ export default function PartnerRestaurantForm({
             onChange={clearFieldError("longitude")}
           />
         </div>
-      </div>
+      </FormGroup>
 
-      <PartnerOpeningHoursFields
-        hours={restaurant?.openingHours ?? null}
-        error={errors.hours}
-        onChange={clearFieldError("hours")}
-      />
+      <FormGroup title={t("fields.openingHours")}>
+        <PartnerOpeningHoursFields
+          hours={restaurant?.openingHours ?? null}
+          error={errors.hours}
+          onChange={clearFieldError("hours")}
+        />
+      </FormGroup>
 
       {errors.form && (
         <p role="alert" className="text-sm font-medium text-danger">
           {errors.form}
-        </p>
-      )}
-      {isSaved && (
-        <p role="status" className="text-sm font-medium text-success">
-          {t("saved")}
         </p>
       )}
 

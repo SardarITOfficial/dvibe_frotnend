@@ -1,0 +1,34 @@
+{
+  "Reservation": {
+    "eyebrow": "Table reservation",
+    "title": "Reserve a table at {restaurant}",
+    "description": "Add your details and send your request directly to the restaurant on WhatsApp.",
+    "back": "Back to {restaurant}",
+    "reservationTitle": "Reservation details",
+    "contactTitle": "Your details",
+    "fields": {
+      "date": "Date",
+      "time": "Time",
+      "guests": "Number of guests",
+      "name": "Full name",
+      "phone": "Phone number",
+      "note": "Special request (optional)"
+    },
+    "errors": {
+      "date": "Choose today or a date within the next 90 days.",
+      "time": "Choose a time.",
+      "guests": "Enter a valid number of guests (1 to 20).",
+      "name": "Enter your full name.",
+      "phone": "Enter a valid phone number.",
+      "note": "Keep your request under 300 characters."
+    },
+    "submit": "Request on WhatsApp",
+    "direct": "Your request opens in WhatsApp. The restaurant confirms availability directly.",
+    "message": {
+      "greeting": "Hello! I would like to reserve a table at {restaurant}.",
+      "customer": "Name: {name} · Phone: {phone}",
+      "schedule": "Date: {date} · Time: {time} · Guests: {guests}",
+      "note": "Special request: {note}"
+    }
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "Reservation": {
+    "eyebrow": "Reserva de mesa",
+    "title": "Reservar mesa em {restaurant}",
+    "description": "Preencha os seus dados e envie o pedido diretamente ao restaurante pelo WhatsApp.",
+    "back": "Voltar a {restaurant}",
+    "reservationTitle": "Detalhes da reserva",
+    "contactTitle": "Os seus dados",
+    "fields": {
+      "date": "Data",
+      "time": "Hora",
+      "guests": "Número de pessoas",
+      "name": "Nome completo",
+      "phone": "Número de telefone",
+      "note": "Pedido especial (opcional)"
+    },
+    "errors": {
+      "date": "Escolha hoje ou uma data nos próximos 90 dias.",
+      "time": "Escolha uma hora.",
+      "guests": "Indique um número válido de pessoas (1 a 20).",
+      "name": "Introduza o seu nome completo.",
+      "phone": "Introduza um número de telefone válido.",
+      "note": "Mantenha o pedido abaixo de 300 caracteres."
+    },
+    "submit": "Pedir pelo WhatsApp",
+    "direct": "O seu pedido abre no WhatsApp. O restaurante confirma a disponibilidade diretamente.",
+    "message": {
+      "greeting": "Olá! Gostaria de reservar uma mesa em {restaurant}.",
+      "customer": "Nome: {name} · Telefone: {phone}",
+      "schedule": "Data: {date} · Hora: {time} · Pessoas: {guests}",
+      "note": "Pedido especial: {note}"
+    }
+  }
+}

@@ -16,7 +16,33 @@ export const WEEK_DAYS = [
 export type WeekDay = (typeof WEEK_DAYS)[number];
 export type DayHours = { open: string; close: string };
 export type WeekHours = Record<WeekDay, DayHours[]>;
+export const RESTAURANT_CATEGORIES = [
+  "seafood",
+  "grilled",
+  "cachupa",
+  "localCuisine",
+  "international",
+  "petiscos",
+  "pizza",
+  "desserts",
+  "vegetarian",
+  "bar",
+  "cafe",
+  "fastFood",
+  "drinks",
+  "noStress",
+  "capeVerdeanNight",
+  "liveMusic",
+  "cocktails",
+  "seaView",
+] as const;
 
+export const PRICE_LEVELS = [1, 2, 3, 4] as const;
+
+export type RestaurantOptions = {
+  takeawayEnabled: boolean;
+  categories: string[];
+};
 export const RESTAURANT_FORM_FIELDS = [
   "name",
   "description",
@@ -26,6 +52,7 @@ export const RESTAURANT_FORM_FIELDS = [
   "email",
   "latitude",
   "longitude",
+  "priceLevel",
 ] as const;
 
 export type RestaurantFormValues = Record<
@@ -58,9 +85,7 @@ export function getInvalidHourDays(week: WeekHours): WeekDay[] {
   );
 }
 
-export function buildOpeningHours(
-  week: WeekHours,
-): PartnerOpeningHours | null {
+export function buildOpeningHours(week: WeekHours): PartnerOpeningHours | null {
   const entries = WEEK_DAYS.flatMap((day) => {
     const value = week[day]
       .filter(({ open, close }) => open && close)
@@ -75,7 +100,10 @@ export function buildOpeningHours(
 
 export function readRestaurantForm(data: FormData) {
   const values = Object.fromEntries(
-    RESTAURANT_FORM_FIELDS.map((field) => [field, String(data.get(field) ?? "")]),
+    RESTAURANT_FORM_FIELDS.map((field) => [
+      field,
+      String(data.get(field) ?? ""),
+    ]),
   ) as RestaurantFormValues;
 
   const week = Object.fromEntries(
@@ -90,15 +118,21 @@ export function readRestaurantForm(data: FormData) {
     }),
   ) as WeekHours;
 
-  return { values, week };
+    const options: RestaurantOptions = {
+    takeawayEnabled: data.get("takeawayEnabled") === "on",
+    categories: data.getAll("categories").map(String),
+  };
+
+  return { values, week, options };
 }
 
 export function buildRestaurantPayload(
   values: RestaurantFormValues,
   week: WeekHours,
+  options: RestaurantOptions,
 ): CreatePartnerRestaurantInput {
   const optional = (value: string) => value.trim() || null;
-  const coordinate = (value: string) =>
+  const optionalNumber = (value: string) =>
     value.trim() === "" ? null : Number(value);
 
   return {
@@ -108,8 +142,10 @@ export function buildRestaurantPayload(
     description: optional(values.description),
     whatsappNumber: optional(values.whatsappNumber),
     email: optional(values.email),
-    latitude: coordinate(values.latitude),
-    longitude: coordinate(values.longitude),
+    latitude: optionalNumber(values.latitude),
+    longitude: optionalNumber(values.longitude),
     openingHours: buildOpeningHours(week),
+    priceLevel: optionalNumber(values.priceLevel),
+    ...options,
   };
 }

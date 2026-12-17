@@ -24,34 +24,55 @@ import {
   updatePartnerRestaurant,
   uploadPartnerMedia,
 } from "@/lib/api/partnerRestaurant";
-
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { toast } from "@/components/ui/Toaster";
+import type { PartnerPhoto } from "@/types";
 export default function PartnerPhotosManager() {
   const t = useTranslations("PartnerRestaurant");
   const restaurant = useAsyncResource(getPartnerRestaurant);
   const photos = useAsyncResource(listPartnerPhotos);
   const [isBusy, setIsBusy] = useState(false);
-  const [message, setMessage] = useState("");
+  const [pendingRemove, setPendingRemove] = useState<PartnerPhoto | null>(null);
 
-  async function handleUpload(event: ChangeEvent<HTMLInputElement>) {
+  function pickImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
 
-    if (!file || isBusy) return;
+    if (!file || isBusy) return null;
 
     if (!ACCEPTED_IMAGE_TYPES.includes(file.type)) {
-      setMessage(t("photos.invalidType"));
-      return;
+      toast.error(t("photos.invalidType"));
+      return null;
     }
 
     if (file.size > MAX_IMAGE_BYTES) {
-      setMessage(t("photos.tooLarge"));
-      return;
+      toast.error(t("photos.tooLarge"));
+      return null;
     }
 
+    return file;
+  }
+
+  async function runAction(action: () => Promise<void>, success: string) {
+    if (isBusy) return;
+
     setIsBusy(true);
-    setMessage("");
 
     try {
+      await action();
+      toast.success(success);
+    } catch {
+      toast.error(t("generic"));
+    } finally {
+      setIsBusy(false);
+    }
+  }
+
+  async function handleUpload(event: ChangeEvent<HTMLInputElement>) {
+    const file = pickImage(event);
+    if (!file) return;
+
+    await runAction(async () => {
       const media = await uploadPartnerMedia(file);
 
       try {
@@ -62,46 +83,42 @@ export default function PartnerPhotosManager() {
       }
 
       photos.reload();
-    } catch {
-      setMessage(t("generic"));
-    } finally {
-      setIsBusy(false);
-    }
+    }, t("photos.uploaded"));
+  }
+
+  async function handleLogoUpload(event: ChangeEvent<HTMLInputElement>) {
+    const file = pickImage(event);
+    if (!file) return;
+
+    await runAction(async () => {
+      const media = await uploadPartnerMedia(file);
+
+      try {
+        restaurant.setData(await updatePartnerRestaurant({ logo: media.url }));
+      } catch (error) {
+        await deletePartnerMedia(media.id).catch(() => undefined);
+        throw error;
+      }
+    }, t("photos.logoSaved"));
   }
 
   async function handleSetCover(url: string) {
-    if (isBusy) return;
-
-    setIsBusy(true);
-    setMessage("");
-
-    try {
+    await runAction(async () => {
       restaurant.setData(await updatePartnerRestaurant({ coverImage: url }));
-    } catch {
-      setMessage(t("generic"));
-    } finally {
-      setIsBusy(false);
-    }
+    }, t("photos.coverSaved"));
   }
 
-  async function handleRemove(photoId: string, mediaId: string, url: string) {
-    if (isBusy) return;
-
-    setIsBusy(true);
-    setMessage("");
-
-    try {
-      if (restaurant.data?.coverImage === url) {
+  async function handleRemove({ id, mediaId, media }: PartnerPhoto) {
+    await runAction(async () => {
+      if (restaurant.data?.coverImage === media.url) {
         restaurant.setData(await updatePartnerRestaurant({ coverImage: null }));
       }
 
-      await removePartnerPhoto(photoId, mediaId);
+      await removePartnerPhoto(id, mediaId);
       photos.reload();
-    } catch {
-      setMessage(t("generic"));
-    } finally {
-      setIsBusy(false);
-    }
+    }, t("photos.removed"));
+
+    setPendingRemove(null);
   }
 
   if (restaurant.isLoading || photos.isLoading) {
@@ -165,7 +182,33 @@ export default function PartnerPhotosManager() {
           </label>
         }
       />
-
+      <PartnerPanel title={t("photos.logo")}>
+        <div className="flex items-center gap-4">
+          {restaurant.data.logo && (
+            <Image
+              src={restaurant.data.logo}
+              alt={t("photos.logo")}
+              width={80}
+              height={80}
+              unoptimized
+              className="size-20 rounded-full border border-border object-cover"
+            />
+          )}
+          <label
+            className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-ink ${isBusy ? "pointer-events-none opacity-60" : ""}`}
+          >
+            <FiUpload size={16} aria-hidden />
+            {t("photos.uploadLogo")}
+            <Input
+              type="file"
+              accept={ACCEPTED_IMAGE_TYPES.join(",")}
+              className="sr-only"
+              disabled={isBusy}
+              onChange={handleLogoUpload}
+            />
+          </label>
+        </div>
+      </PartnerPanel>
       <PartnerPanel title={`${t("photos.title")} (${gallery.length})`}>
         {message && (
           <p role="alert" className="text-sm font-medium text-danger">
@@ -220,9 +263,7 @@ export default function PartnerPhotosManager() {
                       variant="danger"
                       size="sm"
                       disabled={isBusy}
-                      onClick={() =>
-                        handleRemove(photo.id, photo.mediaId, photo.media.url)
-                      }
+                      onClick={() => setPendingRemove(photo)}
                     >
                       {t("photos.remove")}
                     </Button>
@@ -233,6 +274,16 @@ export default function PartnerPhotosManager() {
           </ul>
         )}
       </PartnerPanel>
+      <ConfirmModal
+        isOpen={pendingRemove !== null}
+        title={t("photos.remove")}
+        message={t("photos.confirmRemove")}
+        confirmLabel={t("photos.remove")}
+        cancelLabel={t("cancel")}
+        isBusy={isBusy}
+        onConfirm={() => pendingRemove && handleRemove(pendingRemove)}
+        onClose={() => setPendingRemove(null)}
+      />
     </div>
   );
 }

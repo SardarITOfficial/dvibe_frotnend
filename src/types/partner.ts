@@ -18,3 +18,8 @@ export type PartnerModule = {
   id: string;
   navItems: PartnerNavItem[];
 };
+
+export type PartnerSidebarItem = PartnerNavItem & {
+  children?: PartnerNavItem[];
+  isComingSoon?: boolean;
+};

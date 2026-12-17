@@ -1,0 +1,34 @@
+{
+  "Reservation": {
+    "eyebrow": "Reserva di mesa",
+    "title": "Reserva un mesa na {restaurant}",
+    "description": "Pui bu dadu i manda bu pedidu diretamenti pa restaurante na WhatsApp.",
+    "back": "Volta pa {restaurant}",
+    "reservationTitle": "Dadu di reserva",
+    "contactTitle": "Bu dadu",
+    "fields": {
+      "date": "Data",
+      "time": "Ora",
+      "guests": "Númeru di pesoa",
+      "name": "Nómi kompletu",
+      "phone": "Númeru di telefone",
+      "note": "Pedidu spesial (opsional)"
+    },
+    "errors": {
+      "date": "Skodje oji ô un data dentu di 90 dia ki ta ben.",
+      "time": "Skodje un ora.",
+      "guests": "Pui un númeru di pesoa válidu (1 a 20).",
+      "name": "Pui bu nómi kompletu.",
+      "phone": "Pui un númeru di telefone válidu.",
+      "note": "Mantén bu pedidu abaxu di 300 karakter."
+    },
+    "submit": "Pidi na WhatsApp",
+    "direct": "Bu pedidu ta abri na WhatsApp. Restaurante ta konfirma diretamenti si tem lugar.",
+    "message": {
+      "greeting": "Olá! N kre reserva un mesa na {restaurant}.",
+      "customer": "Nómi: {name} · Telefone: {phone}",
+      "schedule": "Data: {date} · Ora: {time} · Pesoa: {guests}",
+      "note": "Pedidu spesial: {note}"
+    }
+  }
+}

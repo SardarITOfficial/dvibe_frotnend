@@ -1,0 +1,34 @@
+{
+  "Reservation": {
+    "eyebrow": "Bordreservasjon",
+    "title": "Reserver bord hos {restaurant}",
+    "description": "Fyll inn opplysningene dine og send forespørselen direkte til restauranten på WhatsApp.",
+    "back": "Tilbake til {restaurant}",
+    "reservationTitle": "Reservasjonsdetaljer",
+    "contactTitle": "Dine opplysninger",
+    "fields": {
+      "date": "Dato",
+      "time": "Klokkeslett",
+      "guests": "Antall gjester",
+      "name": "Fullt navn",
+      "phone": "Telefonnummer",
+      "note": "Spesielt ønske (valgfritt)"
+    },
+    "errors": {
+      "date": "Velg i dag eller en dato innen de neste 90 dagene.",
+      "time": "Velg et klokkeslett.",
+      "guests": "Oppgi et gyldig antall gjester (1 til 20).",
+      "name": "Skriv inn fullt navn.",
+      "phone": "Skriv inn et gyldig telefonnummer.",
+      "note": "Hold ønsket under 300 tegn."
+    },
+    "submit": "Send forespørsel på WhatsApp",
+    "direct": "Forespørselen åpnes i WhatsApp. Restauranten bekrefter tilgjengelighet direkte.",
+    "message": {
+      "greeting": "Hei! Jeg vil gjerne reservere et bord hos {restaurant}.",
+      "customer": "Navn: {name} · Telefon: {phone}",
+      "schedule": "Dato: {date} · Klokkeslett: {time} · Gjester: {guests}",
+      "note": "Spesielt ønske: {note}"
+    }
+  }
+}

@@ -9,13 +9,21 @@ import { Button } from "@/components/ui/Button";
 import PartnerOrdersBadge from "@/components/layout/PartnerOrdersBadge";
 import {
   PARTNER_DASHBOARD_ITEM,
-  PARTNER_MODULES,
+  PARTNER_SIDEBAR_ITEMS,
 } from "@/constants/partnerModules";
 import { getPartnerSession, partnerLogout } from "@/lib/api/partnerAuth";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
-import type { PartnerNavItem } from "@/types";
+import type { PartnerNavItem, PartnerSidebarItem } from "@/types";
 import PartnerHelpCard from "@/components/layout/PartnerHelpCard";
 type PartnerShellProps = { children: ReactNode };
+
+type NavLinkState = "active" | "open" | "idle";
+
+const NAV_LINK_STATE_CLASSES: Record<NavLinkState, string> = {
+  active: "bg-accent text-background shadow-sm",
+  open: "bg-background/10 text-background",
+  idle: "text-background/80 hover:bg-background/10 hover:text-background",
+};
 
 export default function PartnerShell({ children }: PartnerShellProps) {
   const t = useTranslations("Partner");
@@ -26,7 +34,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
   );
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-
+  const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   useEffect(() => {
     let isActive = true;
 
@@ -48,27 +56,89 @@ export default function PartnerShell({ children }: PartnerShellProps) {
     router.replace("/partner/login");
   }
 
-  function renderLink({ key, href, icon: Icon }: PartnerNavItem) {
-    const isActive =
-      href === PARTNER_DASHBOARD_ITEM.href
-        ? pathname === href
-        : pathname.startsWith(href);
+  function isItemActive({ href }: PartnerNavItem) {
+    return href === PARTNER_DASHBOARD_ITEM.href
+      ? pathname === href
+      : pathname.startsWith(href);
+  }
 
+  function renderLink(
+    { key, href, icon: Icon }: PartnerNavItem,
+    state: NavLinkState,
+    isChild = false,
+  ) {
     return (
       <Link
         key={key}
         href={href}
         onClick={() => setIsMenuOpen(false)}
-        className={`flex items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-          isActive
-            ? "bg-accent text-background shadow-sm"
-            : "text-background/80 hover:bg-background/10 hover:text-background"
-        }`}
+        className={`flex items-center gap-3 rounded-xl text-sm transition-colors ${
+          isChild ? "py-2 pl-12 pr-4 font-medium" : "px-4 py-3 font-semibold"
+        } ${NAV_LINK_STATE_CLASSES[state]}`}
       >
-        <Icon size={20} aria-hidden />
+        {!isChild && <Icon size={20} aria-hidden />}
         {t(`nav.${key}`)}
         {key === "orders" && <PartnerOrdersBadge />}
       </Link>
+    );
+  }
+
+  function renderComingSoon({ key, icon: Icon }: PartnerSidebarItem) {
+    return (
+      <span
+        key={key}
+        aria-disabled="true"
+        className="flex cursor-not-allowed items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold text-background/40"
+      >
+        <Icon size={20} aria-hidden />
+        {t(`nav.${key}`)}
+        <span className="ml-auto rounded-full bg-background/10 px-2 py-0.5 text-xs font-medium text-background/60">
+          {t("shell.soon")}
+        </span>
+      </span>
+    );
+  }
+
+  function renderSidebarItem(item: PartnerSidebarItem) {
+    if (item.isComingSoon) return renderComingSoon(item);
+
+    const children = item.children ?? [];
+
+    if (children.length === 0) {
+      return renderLink(item, isItemActive(item) ? "active" : "idle");
+    }
+
+      const isGroupActive = children.some(isItemActive);
+    const isOpen = openGroups[item.key] ?? isGroupActive;
+    const Icon = item.icon;
+
+    return (
+      <div key={item.key} className="flex flex-col gap-1">
+        <Button
+          type="button"
+          aria-expanded={isOpen}
+          onClick={() =>
+            setOpenGroups((current) => ({ ...current, [item.key]: !isOpen }))
+          }
+          className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
+            isOpen
+              ? "bg-teal text-background"
+              : NAV_LINK_STATE_CLASSES.idle
+          }`}
+        >
+          <Icon size={20} aria-hidden />
+          {t(`nav.${item.key}`)}
+          <FiChevronDown
+            size={16}
+            aria-hidden
+            className={`ml-auto transition-transform ${isOpen ? "rotate-180" : ""}`}
+          />
+        </Button>
+        {isOpen &&
+          children.map((child) =>
+            renderLink(child, isItemActive(child) ? "active" : "idle", true),
+          )}
+      </div>
     );
   }
 
@@ -119,10 +189,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
         </p>
 
         <nav className="flex flex-1 flex-col gap-1">
-          {renderLink(PARTNER_DASHBOARD_ITEM)}
-          {PARTNER_MODULES.flatMap(
-            (partnerModule) => partnerModule.navItems,
-          ).map(renderLink)}
+          {PARTNER_SIDEBAR_ITEMS.map(renderSidebarItem)}
         </nav>
         <PartnerHelpCard />
       </aside>

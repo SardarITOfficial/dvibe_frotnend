@@ -22,6 +22,24 @@
       "promotions": "Promotions",
       "settings": "Settings"
     },
+    "invoicing": {
+      "title": "Invoicing",
+      "description": "Sales from completed orders.",
+      "periods": {
+        "today": "Today",
+        "week": "This week",
+        "month": "This month",
+        "year": "This year"
+      },
+      "revenue": "Revenue",
+      "orders": "Completed orders",
+      "average": "Average order",
+      "largest": "Largest order",
+      "latest": "Latest sales",
+      "completed": "Completed",
+      "amount": "Amount",
+      "empty": "No invoices yet."
+    },
     "shell": {
       "title": "Partner Portal",
       "logout": "Log out",
@@ -186,7 +204,12 @@
       "actions": "Actions",
       "items": "Items",
       "generic": "Something went wrong. Please try again.",
-      "invalidTransition": "This status change is not allowed."
+      "invalidTransition": "This status change is not allowed.",
+      "confirmTitle": "Confirm status change",
+      "confirmStatus": "Change order {order} to {status}?",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "statusUpdated": "Order status updated."
     },
     "orders": {
       "title": "Orders",

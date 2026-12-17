@@ -21,6 +21,11 @@
       "makeOpen": "Abrir para pedidos",
       "makeClosed": "Fechar para pedidos"
     },
+    "sections": {
+      "basic": "Informações básicas",
+      "contact": "Contacto",
+      "location": "Localização"
+    },
     "fields": {
       "name": "Nome do restaurante",
       "description": "Descrição",
@@ -32,7 +37,9 @@
       "longitude": "Longitude",
       "openingHours": "Horário de funcionamento",
       "opens": "Abre",
-      "closes": "Fecha"
+      "addPeriod": "Adicionar período",
+      "removePeriod": "Remover período",
+      "closed": "Fechado"
     },
     "days": {
       "mon": "Seg",

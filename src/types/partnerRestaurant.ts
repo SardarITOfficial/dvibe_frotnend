@@ -15,6 +15,10 @@ export type PartnerRestaurant = {
   email: string | null;
   openingHours: PartnerOpeningHours | null;
   coverImage: string | null;
+  logo: string | null;
+  takeawayEnabled: boolean;
+  priceLevel: number | null;
+  categories: string[];
   status: PartnerRestaurantStatus;
 };
 

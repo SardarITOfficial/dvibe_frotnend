@@ -1,0 +1,2 @@
+export const RESERVATION_MAX_GUESTS = 20;
+export const RESERVATION_MAX_DAYS_AHEAD = 90;

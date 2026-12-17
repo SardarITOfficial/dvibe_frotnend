@@ -3,7 +3,7 @@ import type {
   PartnerOrder,
   PartnerOrderStatus,
 } from "@/types";
-
+import { getPartnerRestaurant } from "./partnerRestaurant";
 import { ApiError, request } from "./partnerClient";
 
 type ListPartnerOrdersParams = {
@@ -66,4 +66,25 @@ export function updatePartnerOrderStatus(
     method: "PATCH",
     data: { status },
   });
+}
+
+export async function getPartnerSalesSummary(
+  period: SalesPeriod,
+): Promise<PartnerSalesSummary | null> {
+  try {
+    return await request<PartnerSalesSummary>({
+      url: "/partner/orders/summary",
+      method: "GET",
+      params: { period },
+    });
+  } catch (error) {
+    if (
+      error instanceof ApiError &&
+      error.status === 404 &&
+      !(await getPartnerRestaurant())
+    ) {
+      return null;
+    }
+    throw error;
+  }
 }

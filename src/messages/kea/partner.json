@@ -10,7 +10,16 @@
       "menu": "Itens di menu",
       "categories": "Kategoria",
       "orders": "Pedidu",
-      "reservations": "Reserva"
+      "reservations": "Reserva",
+      "restaurant": "Restaurante",
+      "menuSection": "Menu",
+      "modifiers": "Modifikadór",
+      "moments": "Momentu",
+      "invoicing": "Fakturason",
+      "tables": "Mesa",
+      "notes": "Avaliason",
+      "promotions": "Promoson",
+      "settings": "Konfigurason"
     },
     "shell": {
       "title": "Portal di Parseru",
@@ -23,7 +32,8 @@
       "helpTitle": "Bu meste djuda?",
       "helpDescription": "Fla ku ekipa di DVIBE",
       "helpAction": "Konbérsa na WhatsApp",
-      "helpMessage": "Olá ekipa di DVIBE, mi ta meste djuda ku nha kónta di parseru."
+      "helpMessage": "Olá ekipa di DVIBE, mi ta meste djuda ku nha kónta di parseru.",
+      "soon": "Brevi"
     },
     "login": {
       "title": "Login di parseru",

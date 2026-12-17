@@ -11,7 +11,16 @@
       "categories": "Categorias",
       "orders": "Pedidos",
       "reservations": "Reservas",
-      "events": "Eventos"
+      "events": "Eventos",
+      "restaurant": "Restaurante",
+      "menuSection": "Menu",
+      "modifiers": "Modificadores",
+      "moments": "Momentos",
+      "invoicing": "Faturação",
+      "tables": "Mesas",
+      "notes": "Avaliações",
+      "promotions": "Promoções",
+      "settings": "Definições"
     },
     "shell": {
       "title": "Portal de Parceiros",
@@ -24,7 +33,8 @@
       "helpTitle": "Precisa de ajuda?",
       "helpDescription": "Contacte a equipa DVIBE",
       "helpAction": "Conversar no WhatsApp",
-      "helpMessage": "Olá equipa DVIBE, preciso de ajuda com a minha conta de parceiro."
+      "helpMessage": "Olá equipa DVIBE, preciso de ajuda com a minha conta de parceiro.",
+      "soon": "Em breve"
     },
     "login": {
       "title": "Login de parceiro",

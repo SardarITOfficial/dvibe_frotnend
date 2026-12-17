@@ -11,7 +11,16 @@
       "categories": "Categories",
       "orders": "Orders",
       "reservations": "Reservations",
-      "events": "Events"
+      "events": "Events",
+      "restaurant": "Restaurant",
+      "menuSection": "Menu",
+      "modifiers": "Modifiers",
+      "moments": "Moments",
+      "invoicing": "Invoicing",
+      "tables": "Tables",
+      "notes": "Reviews",
+      "promotions": "Promotions",
+      "settings": "Settings"
     },
     "shell": {
       "title": "Partner Portal",
@@ -24,7 +33,8 @@
       "helpTitle": "Need help?",
       "helpDescription": "Contact the DVIBE team",
       "helpAction": "Chat on WhatsApp",
-      "helpMessage": "Hello DVIBE team, I need help with my partner account."
+      "helpMessage": "Hello DVIBE team, I need help with my partner account.",
+      "soon": "Soon"
     },
     "login": {
       "title": "Partner login",

@@ -13,6 +13,7 @@ import {
 } from "react-icons/fi";
 
 import FormField from "@/components/common/FormField";
+import PartnerOpeningHoursFields from "@/components/sections/PartnerOpeningHoursFields";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
 import { useFormErrors } from "@/hooks/useFormErrors";
@@ -22,10 +23,8 @@ import {
 } from "@/lib/api/partnerRestaurant";
 import type { PartnerRestaurant } from "@/types";
 import {
-  WEEK_DAYS,
   buildRestaurantPayload,
   getInvalidHourDays,
-  parseOpeningHours,
   readRestaurantForm,
 } from "@/utils/partnerRestaurant";
 import { getInvalidFields } from "@/utils/validation";
@@ -45,8 +44,6 @@ export default function PartnerRestaurantForm({
     useFormErrors();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [isSaved, setIsSaved] = useState(false);
-
-  const week = parseOpeningHours(restaurant?.openingHours ?? null);
 
   const clearFieldError = (field: string) => () => {
     clearError(field);
@@ -171,39 +168,11 @@ export default function PartnerRestaurantForm({
         </div>
       </div>
 
-      <fieldset className="flex flex-col gap-4">
-        <legend className="mb-1 text-sm font-medium text-charcoal">
-          {t("fields.openingHours")}
-        </legend>
-        <div className="grid gap-3 lg:grid-cols-2 lg:gap-x-10">
-          {WEEK_DAYS.map((day) => (
-            <div
-              key={day}
-              className="grid grid-cols-[4rem_1fr_1fr] items-center gap-3"
-            >
-              <span className="text-sm font-semibold text-ink">
-                {t(`days.${day}`)}
-              </span>
-              {(["open", "close"] as const).map((edge) => (
-                <Input
-                  key={edge}
-                  type="time"
-                  name={`hours-${day}-${edge}`}
-                  defaultValue={week[day][edge]}
-                  aria-label={`${t(`days.${day}`)} ${t(edge === "open" ? "fields.opens" : "fields.closes")}`}
-                  className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent"
-                  onChange={clearFieldError("hours")}
-                />
-              ))}
-            </div>
-          ))}
-        </div>
-        {errors.hours && (
-          <p role="alert" className="text-sm font-medium text-danger">
-            {errors.hours}
-          </p>
-        )}
-      </fieldset>
+      <PartnerOpeningHoursFields
+        hours={restaurant?.openingHours ?? null}
+        error={errors.hours}
+        onChange={clearFieldError("hours")}
+      />
 
       {errors.form && (
         <p role="alert" className="text-sm font-medium text-danger">

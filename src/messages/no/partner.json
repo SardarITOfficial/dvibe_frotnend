@@ -10,7 +10,16 @@
       "menu": "Menyelementer",
       "categories": "Kategorier",
       "orders": "Bestillinger",
-      "reservations": "Reservasjoner"
+      "reservations": "Reservasjoner",
+      "restaurant": "Restaurant",
+      "menuSection": "Meny",
+      "modifiers": "Tilvalg",
+      "moments": "Øyeblikk",
+      "invoicing": "Fakturering",
+      "tables": "Bord",
+      "notes": "Anmeldelser",
+      "promotions": "Kampanjer",
+      "settings": "Innstillinger"
     },
     "shell": {
       "title": "Partnerportal",
@@ -23,7 +32,8 @@
       "helpTitle": "Trenger du hjelp?",
       "helpDescription": "Kontakt DVIBE-teamet",
       "helpAction": "Chat på WhatsApp",
-      "helpMessage": "Hei DVIBE-teamet, jeg trenger hjelp med partnerkontoen min."
+      "helpMessage": "Hei DVIBE-teamet, jeg trenger hjelp med partnerkontoen min.",
+      "soon": "Snart"
     },
     "login": {
       "title": "Partnerinnlogging",

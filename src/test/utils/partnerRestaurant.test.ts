@@ -11,15 +11,22 @@ import {
 const emptyWeek = parseOpeningHours(null);
 
 function withDay(day: keyof WeekHours, open: string, close: string): WeekHours {
-  return { ...emptyWeek, [day]: { open, close } };
+  return { ...emptyWeek, [day]: [{ open, close }] };
 }
+
 
 describe("partner opening hours", () => {
   it("parses stored ranges into open and close times", () => {
     const week = parseOpeningHours({ mon: "09:00-22:00" });
 
-    expect(week.mon).toEqual({ open: "09:00", close: "22:00" });
-    expect(week.tue).toEqual({ open: "", close: "" });
+    expect(week.mon).toEqual([{ open: "09:00", close: "22:00" }]);
+    expect(week.tue).toEqual([{ open: "", close: "" }]);
+  });
+
+  it("keeps several periods in one day", () => {
+    const hours = { mon: "12:00-15:00,19:00-23:00" };
+
+    expect(buildOpeningHours(parseOpeningHours(hours))).toEqual(hours);
   });
 
   it("builds only the days that have both times", () => {

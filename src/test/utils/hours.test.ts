@@ -36,6 +36,13 @@ describe("isOpenNow", () => {
   it("is closed when the hours cannot be read", () => {
     expect(isOpenNow("always", at("12:00"))).toBe(false);
   });
+  it("handles several periods in a day", () => {
+  const hours = "12:00-15:00,19:00-23:00";
+
+  expect(isOpenNow(hours, at("14:00"))).toBe(true);
+  expect(isOpenNow(hours, at("18:00"))).toBe(false);
+  expect(isOpenNow(hours, at("21:00"))).toBe(true);
+});
 });
 
 

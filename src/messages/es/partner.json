@@ -10,7 +10,16 @@
       "menu": "Platos del menú",
       "categories": "Categorías",
       "orders": "Pedidos",
-      "reservations": "Reservas"
+      "reservations": "Reservas",
+      "restaurant": "Restaurante",
+      "menuSection": "Menú",
+      "modifiers": "Modificadores",
+      "moments": "Momentos",
+      "invoicing": "Facturación",
+      "tables": "Mesas",
+      "notes": "Reseñas",
+      "promotions": "Promociones",
+      "settings": "Ajustes"
     },
     "shell": {
       "title": "Portal de socios",
@@ -23,7 +32,8 @@
       "helpTitle": "¿Necesitas ayuda?",
       "helpDescription": "Contacta con el equipo de DVIBE",
       "helpAction": "Chatear por WhatsApp",
-      "helpMessage": "Hola equipo de DVIBE, necesito ayuda con mi cuenta de socio."
+      "helpMessage": "Hola equipo de DVIBE, necesito ayuda con mi cuenta de socio.",
+      "soon": "Pronto"
     },
     "login": {
       "title": "Acceso de socios",

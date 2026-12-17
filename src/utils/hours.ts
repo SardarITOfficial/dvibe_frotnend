@@ -32,16 +32,20 @@ export function getCapeVerdeDateKey(date = new Date()): string {
   return dateKeyFormatter.format(date);
 }
 
-export function isOpenNow(hours: string, now = new Date()): boolean {
-  const [openValue, closeValue] = hours.split("-");
+function isWithinPeriod(period: string, current: number): boolean {
+  const [openValue, closeValue] = period.split("-");
   const open = toMinutes(openValue);
   const close = toMinutes(closeValue);
 
   if (open === null || close === null) return false;
 
-  const current = getCapeVerdeMinutes(now);
-
   return open < close
     ? current >= open && current < close
     : current >= open || current < close;
+}
+
+export function isOpenNow(hours: string, now = new Date()): boolean {
+  const current = getCapeVerdeMinutes(now);
+
+  return hours.split(",").some((period) => isWithinPeriod(period, current));
 }

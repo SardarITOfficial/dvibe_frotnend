@@ -10,7 +10,16 @@
       "menu": "Articles du menu",
       "categories": "Catégories",
       "orders": "Commandes",
-      "reservations": "Réservations"
+      "reservations": "Réservations",
+      "restaurant": "Restaurant",
+      "menuSection": "Menu",
+      "modifiers": "Modificateurs",
+      "moments": "Moments",
+      "invoicing": "Facturation",
+      "tables": "Tables",
+      "notes": "Avis",
+      "promotions": "Promotions",
+      "settings": "Paramètres"
     },
     "shell": {
       "title": "Espace partenaire",
@@ -23,7 +32,8 @@
       "helpTitle": "Besoin d'aide ?",
       "helpDescription": "Contactez l'équipe DVIBE",
       "helpAction": "Discuter sur WhatsApp",
-      "helpMessage": "Bonjour l'équipe DVIBE, j'ai besoin d'aide avec mon compte partenaire."
+      "helpMessage": "Bonjour l'équipe DVIBE, j'ai besoin d'aide avec mon compte partenaire.",
+      "soon": "Bientôt"
     },
     "login": {
       "title": "Connexion partenaire",

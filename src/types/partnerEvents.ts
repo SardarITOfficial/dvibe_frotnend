@@ -7,6 +7,7 @@ export type PartnerEvent = {
   eventDate: string;
   startTime: string;
   endTime: string | null;
+  image: string | null;
   capacity: number | null;
   status: PartnerEventStatus;
 };

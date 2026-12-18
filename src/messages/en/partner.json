@@ -228,6 +228,23 @@
       "guests": "Guests",
       "request": "Special request",
       "clearDate": "Clear date"
+    },
+    "reviews": {
+      "title": "Reviews",
+      "description": "See what customers say and choose which reviews appear on your page.",
+      "empty": "No reviews found.",
+      "rating": "Rating",
+      "comment": "Comment",
+      "noComment": "No comment",
+      "status": {
+        "PENDING": "Pending",
+        "APPROVED": "Approved",
+        "HIDDEN": "Hidden"
+      },
+      "actions": {
+        "APPROVED": "Approve",
+        "HIDDEN": "Hide"
+      }
     }
   }
 }

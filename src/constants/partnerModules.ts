@@ -120,9 +120,8 @@ export const PARTNER_SIDEBAR_ITEMS: PartnerSidebarItem[] = [
   reservationsItem,
   {
     key: "notes",
-    href: "/partner/restaurant/notes",
+    href: "/partner/restaurant/reviews",
     icon: FiStar,
-    isComingSoon: true,
   },
   eventsItem,
   {

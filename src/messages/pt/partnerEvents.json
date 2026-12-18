@@ -36,6 +36,7 @@
       "title": "Título do evento",
       "description": "Descrição",
       "eventDate": "Data",
+      "image": "Imagem do evento (opcional)",
       "startTime": "Hora de início",
       "endTime": "Hora de fim (opcional)",
       "capacity": "Capacidade (opcional)",

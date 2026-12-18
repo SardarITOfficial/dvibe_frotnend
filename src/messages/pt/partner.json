@@ -221,6 +221,23 @@
       "guests": "Pessoas",
       "request": "Pedido especial",
       "clearDate": "Limpar data"
+    },
+    "reviews": {
+      "title": "Avaliações",
+      "description": "Veja o que os clientes dizem e escolha quais avaliações aparecem na sua página.",
+      "empty": "Nenhuma avaliação encontrada.",
+      "rating": "Classificação",
+      "comment": "Comentário",
+      "noComment": "Sem comentário",
+      "status": {
+        "PENDING": "Pendente",
+        "APPROVED": "Aprovada",
+        "HIDDEN": "Oculta"
+      },
+      "actions": {
+        "APPROVED": "Aprovar",
+        "HIDDEN": "Ocultar"
+      }
     }
   }
 }

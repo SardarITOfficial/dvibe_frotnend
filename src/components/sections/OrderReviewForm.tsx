@@ -120,14 +120,16 @@ export default function OrderReviewForm({ orderId }: OrderReviewFormProps) {
         >
           {t("order.review.commentLabel")}
         </label>
-        <Textarea
-          id="order-review-comment"
-          name="comment"
-          rows={4}
-          maxLength={1000}
-          value={comment}
-          onChange={(event) => setComment(event.target.value)}
-        />
+        <div className="rounded-xl border border-border bg-background px-4 py-3 transition-colors focus-within:border-accent">
+          <Textarea
+            id="order-review-comment"
+            name="comment"
+            rows={4}
+            maxLength={1000}
+            value={comment}
+            onChange={(event) => setComment(event.target.value)}
+          />
+        </div>
       </div>
 
       {error && (

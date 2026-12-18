@@ -50,7 +50,7 @@ export default function PartnerRestaurantDetailsFields({
               className="sr-only"
               onChange={onChange}
             />
-            {level === "" ? t("fields.priceNotSet") : "€".repeat(level)}
+            {typeof level === "number" ? "€".repeat(level) : t("fields.priceNotSet")}
           </label>
         ))}
       </fieldset>

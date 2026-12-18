@@ -26,6 +26,10 @@ const restaurant: PartnerRestaurant = {
   openingHours: null,
   coverImage: null,
   status: "OPEN",
+  logo: null,
+  takeawayEnabled: true,
+  priceLevel: null,
+  categories: [],
 };
 
 describe("PartnerBanner", () => {

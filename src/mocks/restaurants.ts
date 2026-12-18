@@ -20,6 +20,7 @@ export type RestaurantItem = {
   logo?: string;
   cover?: string;
   mapUrl?: string;
+  description?: string;
 };
 
 export const RESTAURANTS_CONFIG: {
@@ -124,5 +125,5 @@ export const RESTAURANTS_CONFIG: {
       isFeatured: true,
       isPopular: false,
     },
-    ],
+  ],
 };

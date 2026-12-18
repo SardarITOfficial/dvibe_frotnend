@@ -1,43 +1,30 @@
-export type FulfillmentType = "pickup";
+import type { PartnerOrder } from "./partnerBookings";
 
-export type OrderStatus =
-  | "pending"
-  | "accepted"
-  | "preparing"
-  | "ready"
-  | "completed"
-  | "rejected"
-  | "cancelled";
+export type OrderStatus = PartnerOrder["status"];
 
-export type OrderLine = {
-  menuItemId: string;
-  name: string;
-  price: number;
-  quantity: number;
-  note: string;
-};
-
-export type Order = {
-  id: string;
-  orderNumber: string;
-  publicToken: string;
-  restaurantId: string;
-  customerName: string;
-  customerPhone: string;
-  fulfillmentType: FulfillmentType;
-  orderNote: string;
-  lines: OrderLine[];
-  total: number;
-  status: OrderStatus;
-  createdAt: string;
-  idempotencyKey: string;
-};
+export type Order = PartnerOrder & { restaurantId: string };
 
 export type CreateOrderInput = {
   restaurantId: string;
   customerName: string;
   customerPhone: string;
-  orderNote: string;
-  lines: { menuItemId: string; quantity: number; note: string }[];
-  idempotencyKey: string;
+  notes: string;
+  items: { menuItemId: string; quantity: number }[];
+};
+
+export type OrderReview = {
+  id: string;
+  rating: number;
+  comment: string | null;
+  status: "PENDING" | "APPROVED" | "HIDDEN";
+};
+
+export type OrderReviewState = {
+  canReview: boolean;
+  review: OrderReview | null;
+};
+
+export type CreateOrderReviewInput = {
+  rating: number;
+  comment: string;
 };

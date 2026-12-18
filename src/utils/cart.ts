@@ -30,3 +30,20 @@ export function getPricedLines(
 export function getCartTotal(lines: PricedCartLine[]): number {
   return lines.reduce((total, line) => total + line.lineTotal, 0);
 }
+
+
+const MAX_ORDER_NOTES_LENGTH = 500;
+
+export function buildOrderNotes(
+  orderNote: string,
+  lines: PricedCartLine[],
+): string {
+  const lineNotes = lines
+    .filter((line) => line.note.trim())
+    .map((line) => `${line.item.name}: ${line.note.trim()}`);
+
+  return [orderNote.trim(), ...lineNotes]
+    .filter(Boolean)
+    .join("\n")
+    .slice(0, MAX_ORDER_NOTES_LENGTH);
+}

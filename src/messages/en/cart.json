@@ -27,15 +27,10 @@
       "nameError": "Enter your name.",
       "phoneError": "Enter a valid phone number.",
       "noteError": "The note is too long (300 characters maximum).",
-      "submit": "Order on WhatsApp",
-      "direct": "Your order goes directly to {restaurant} on WhatsApp.",
-      "orderError": "We could not place your order. Please try again."
-    },
-    "message": {
-      "header": "Hello! New takeaway order {orderNumber} from {name} ({phone}):",
-      "line": "{quantity} x {name} - {amount} CVE",
-      "total": "Total: {amount} CVE",
-      "note": "Note: {note}"
+      "submit": "Place order",
+      "direct": "Your order is sent to {restaurant} through DVIBE. You can follow its status after placing it.",
+      "orderError": "We could not place your order. Please try again.",
+      "closedError": "This restaurant is not accepting orders right now."
     }
   }
 }

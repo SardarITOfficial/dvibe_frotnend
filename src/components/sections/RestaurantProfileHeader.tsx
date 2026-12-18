@@ -7,7 +7,7 @@ import {
   FiMapPin,
   FiShoppingBag,
   FiStar,
-  FiNavigation
+  FiNavigation,
 } from "react-icons/fi";
 
 import RestaurantLogo from "@/components/sections/RestaurantLogo";
@@ -38,14 +38,23 @@ export default function RestaurantProfileHeader({
     rating,
     reviewCount,
     services,
-    mapUrl
+    mapUrl,
+    cuisines,
+    description,
   },
   whatsapp,
 }: RestaurantProfileHeaderProps) {
   const t = useTranslations("RestaurantProfile");
   const tRestaurants = useTranslations("Restaurants");
   const format = useFormatter();
-
+  const subtitle =
+    description === undefined
+      ? tRestaurants(`items.${id}`)
+      : cuisines.join(" · ");
+  const about =
+    description === undefined
+      ? tRestaurants(`descriptions.${id}`)
+      : description;
   const reserveHref = buildWhatsAppHref(
     whatsapp,
     t("reserve.message", { restaurant: name }),
@@ -139,9 +148,11 @@ export default function RestaurantProfileHeader({
               </li>
             </ul>
 
-            <p className="max-w-3xl text-base leading-relaxed text-muted">
-              {tRestaurants(`descriptions.${id}`)}
-            </p>
+            {about && (
+              <p className="max-w-3xl text-base leading-relaxed text-muted">
+                {about}
+              </p>
+            )}
 
             <ul className="flex flex-wrap gap-3">
               {services.map((service) => {

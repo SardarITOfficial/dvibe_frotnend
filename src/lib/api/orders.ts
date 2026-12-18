@@ -1,84 +1,47 @@
-import { getRestaurantMenu } from "@/lib/api/restaurants";
-import { getCartTotal, getPricedLines } from "@/utils/cart";
-import type { CreateOrderInput, Order } from "@/types";
+import { ApiError, request } from "@/lib/api/partnerClient";
+import type {
+  CreateOrderInput,
+  CreateOrderReviewInput,
+  Order,
+  OrderReview,
+  OrderReviewState,
+} from "@/types";
 
-export const ORDERS_STORAGE_KEY = "dvibe-orders";
-
-export class OrderError extends Error {
-  constructor(
-    public code: "restaurant-not-found" | "empty-order" | "item-unavailable",
-  ) {
-    super(code);
-  }
+export function createOrder(input: CreateOrderInput) {
+  return request<Order>({ url: "/orders", method: "POST", data: input });
 }
 
-function readOrders(): Order[] {
+export function getOrder(id: string) {
+  return request<Order>({ url: `/orders/${id}`, method: "GET" });
+}
+
+export function getOrderReview(id: string) {
+  return request<OrderReviewState>({
+    url: `/orders/${id}/review`,
+    method: "GET",
+  });
+}
+
+export function createOrderReview(id: string, data: CreateOrderReviewInput) {
+  return request<OrderReview>({
+    url: `/orders/${id}/review`,
+    method: "POST",
+    data,
+  });
+}
+
+export async function getOrderSupportNumber(
+  id: string,
+): Promise<string | null> {
   try {
-    const stored = localStorage.getItem(ORDERS_STORAGE_KEY);
-    const parsed: unknown = stored ? JSON.parse(stored) : [];
+    const { whatsappNumber } = await request<{ whatsappNumber: string }>({
+      url: `/orders/${id}/whatsapp`,
+      method: "GET",
+    });
 
-    return Array.isArray(parsed) ? (parsed as Order[]) : [];
-  } catch {
-    return [];
+    return whatsappNumber;
+  } catch (error) {
+    if (error instanceof ApiError && error.status === 404) return null;
+    throw error;
   }
-}
-
-function writeOrders(orders: Order[]): void {
-  localStorage.setItem(ORDERS_STORAGE_KEY, JSON.stringify(orders));
-}
-
-export async function createOrder(input: CreateOrderInput): Promise<Order> {
-  const existing = readOrders().find(
-    (order) => order.idempotencyKey === input.idempotencyKey,
-  );
-
-  if (existing) return existing;
-
-  const menu = await getRestaurantMenu(input.restaurantId);
-
-  if (!menu) throw new OrderError("restaurant-not-found");
-  if (input.lines.length === 0) throw new OrderError("empty-order");
-
-  const priced = getPricedLines(input.lines, menu.categories);
-
-  if (
-    priced.length !== input.lines.length ||
-    priced.some((line) => !line.item.isAvailable)
-  ) {
-    throw new OrderError("item-unavailable");
-  }
-
-  const orders = readOrders();
-
-  const order: Order = {
-    id: crypto.randomUUID(),
-    orderNumber: `DV-${String(orders.length + 1).padStart(4, "0")}`,
-    publicToken: crypto.randomUUID(),
-    restaurantId: input.restaurantId,
-    customerName: input.customerName.trim(),
-    customerPhone: input.customerPhone.trim(),
-    fulfillmentType: "pickup",
-    orderNote: input.orderNote.trim(),
-    lines: priced.map(({ item, quantity, note }) => ({
-      menuItemId: item.id,
-      name: item.name,
-      price: item.price,
-      quantity,
-      note,
-    })),
-    total: getCartTotal(priced),
-    status: "pending",
-    createdAt: new Date().toISOString(),
-    idempotencyKey: input.idempotencyKey,
-  };
-
-  writeOrders([...orders, order]);
-
-  return order;
-}
-
-export async function getOrderByToken(
-  publicToken: string,
-): Promise<Order | undefined> {
-  return readOrders().find((order) => order.publicToken === publicToken);
 }

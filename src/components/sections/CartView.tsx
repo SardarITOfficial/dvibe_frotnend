@@ -2,8 +2,13 @@
 
 import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
-import { FaWhatsapp } from "react-icons/fa";
-import { FiArrowLeft, FiMessageSquare, FiPhone, FiUser } from "react-icons/fi";
+import {
+  FiArrowLeft,
+  FiMessageSquare,
+  FiPhone,
+  FiShoppingBag,
+  FiUser,
+} from "react-icons/fi";
 
 import CartEmptyState from "@/components/sections/CartEmptyState";
 import CartLineItem from "@/components/sections/CartLineItem";
@@ -12,11 +17,11 @@ import { Input } from "@/components/ui/Input";
 import { useCart } from "@/hooks/useCart";
 import { useFormErrors } from "@/hooks/useFormErrors";
 import { createOrder } from "@/lib/api/orders";
+import { ApiError } from "@/lib/api/partnerClient";
 import { getRestaurant, getRestaurantMenu } from "@/lib/api/restaurants";
-import { Link } from "@/lib/i18n/navigation";
+import { Link, useRouter } from "@/lib/i18n/navigation";
 import type { RestaurantMenu } from "@/types";
-import { getCartTotal, getPricedLines } from "@/utils/cart";
-import { buildWhatsAppHref } from "@/utils/whatsapp";
+import { buildOrderNotes, getCartTotal, getPricedLines } from "@/utils/cart";
 import { isOrderFieldValid } from "@/validations/order.schema";
 
 type LoadedCart = { menu: RestaurantMenu; restaurantName: string };
@@ -94,12 +99,12 @@ function CartSkeleton({ label }: { label: string }) {
 export default function CartView() {
   const t = useTranslations("Cart");
   const format = useFormatter();
+  const router = useRouter();
   const { cart, updateQuantity, clear } = useCart();
   const { errors, setMultipleErrors, setFieldError, clearError } =
     useFormErrors();
 
   const [loaded, setLoaded] = useState<LoadedCart>();
-  const [idempotencyKey] = useState(() => crypto.randomUUID());
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   const { restaurantId } = cart;
@@ -176,40 +181,26 @@ export default function CartView() {
     try {
       const order = await createOrder({
         restaurantId: menu.restaurantId,
-        customerName: values.name,
-        customerPhone: values.phone,
-        orderNote: values.note,
-        lines: cart.lines.map(({ menuItemId, quantity, note }) => ({
+        customerName: values.name.trim(),
+        customerPhone: values.phone.trim(),
+        notes: buildOrderNotes(values.note, priced),
+        items: cart.lines.map(({ menuItemId, quantity }) => ({
           menuItemId,
           quantity,
-          note,
         })),
-        idempotencyKey,
       });
 
-      const message = [
-        t("message.header", {
-          orderNumber: order.orderNumber,
-          name: order.customerName,
-          phone: order.customerPhone,
-        }),
-        ...order.lines.map((line) =>
-          t("message.line", {
-            quantity: line.quantity,
-            name: line.name,
-            amount: format.number(line.price * line.quantity),
-          }),
-        ),
-        t("message.total", { amount: format.number(order.total) }),
-        order.orderNote && t("message.note", { note: order.orderNote }),
-      ]
-        .filter(Boolean)
-        .join("\n");
-
+      router.push(`/orders/${order.id}`);
       clear();
-      window.location.assign(buildWhatsAppHref(menu.whatsapp, message));
-    } catch {
-      setFieldError("form", t("form.orderError"));
+    } catch (error) {
+      setFieldError(
+        "form",
+        t(
+          error instanceof ApiError && error.status === 409
+            ? "form.closedError"
+            : "form.orderError",
+        ),
+      );
       setIsSubmitting(false);
     }
   }
@@ -334,7 +325,7 @@ export default function CartView() {
                 disabled={isSubmitting}
                 className="w-full"
               >
-                <FaWhatsapp size={18} aria-hidden />
+                <FiShoppingBag size={18} aria-hidden />
                 {t("form.submit")}
               </Button>
               <p className="text-center text-xs leading-relaxed text-muted">

@@ -32,3 +32,32 @@ export type RestaurantSearchParams = {
   page?: string | string[];
   city?: string | string[];
 };
+
+export type ApiRestaurant = {
+  id: string;
+  name: string;
+  description: string | null;
+  address: string;
+  latitude: number | null;
+  longitude: number | null;
+  whatsappNumber: string | null;
+  openingHours: unknown;
+  coverImage: string | null;
+  logo: string | null;
+  takeawayEnabled: boolean;
+  categories: string[];
+};
+
+export type ApiMenuCategory = {
+  id: string;
+  name: string;
+  items: {
+    id: string;
+    name: string;
+    description: string | null;
+    price: string;
+    image: string | null;
+  }[];
+};
+
+export type ApiReviewSummary = { average: number; count: number };

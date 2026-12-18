@@ -1,57 +1,85 @@
-import { beforeEach, describe, expect, it } from "vitest";
+import { beforeEach, describe, expect, it, vi } from "vitest";
 
-import { createOrder, getOrderByToken, OrderError } from "@/lib/api/orders";
-import { RESTAURANT_MENUS } from "@/mocks/restaurantMenus";
-const baseInput = {
-  restaurantId: "pizzar",
-  customerName: " Ana ",
-  customerPhone: "+238 991 00 00",
-  orderNote: "",
-  lines: [{ menuItemId: "margherita", quantity: 2, note: "" }],
-  idempotencyKey: "key-1",
-};
+import {
+  createOrder,
+  createOrderReview,
+  getOrder,
+  getOrderReview,
+  getOrderSupportNumber,
+} from "@/lib/api/orders";
+import { ApiError } from "@/lib/api/partnerClient";
 
-describe("orders service", () => {
+const request = vi.hoisted(() => vi.fn());
+
+vi.mock("@/lib/api/partnerClient", async (importOriginal) => {
+  const actual = await importOriginal<typeof import("@/lib/api/partnerClient")>();
+
+  return { ...actual, request };
+});
+
+describe("orders api", () => {
   beforeEach(() => {
-    localStorage.clear();
+    request.mockReset();
   });
 
-  it("creates a pending order with a server-side total", async () => {
-    const order = await createOrder(baseInput);
-    const margherita = RESTAURANT_MENUS[0].categories[0].items[0];
-    expect(order.status).toBe("pending");
-    expect(order.total).toBe(margherita.price * 2);
-    expect(order.customerName).toBe("Ana");
-    expect(order.lines[0].name).toBe("Margherita");
+  it("creates an order through the backend", async () => {
+    request.mockResolvedValue({ id: "o1" });
+    const input = {
+      restaurantId: "r1",
+      customerName: "Ana",
+      customerPhone: "+238 991 00 00",
+      notes: "",
+      items: [{ menuItemId: "m1", quantity: 2 }],
+    };
+
+    await createOrder(input);
+
+    expect(request).toHaveBeenCalledWith({
+      url: "/orders",
+      method: "POST",
+      data: input,
+    });
   });
 
-  it("returns the same order for the same idempotency key", async () => {
-    const first = await createOrder(baseInput);
-    const second = await createOrder(baseInput);
+  it("reads an order and its review state", async () => {
+    request.mockResolvedValue({});
 
-    expect(second.id).toBe(first.id);
+    await getOrder("o1");
+    await getOrderReview("o1");
+
+    expect(request).toHaveBeenNthCalledWith(1, {
+      url: "/orders/o1",
+      method: "GET",
+    });
+    expect(request).toHaveBeenNthCalledWith(2, {
+      url: "/orders/o1/review",
+      method: "GET",
+    });
   });
 
-  it("finds an order by its public token", async () => {
-    const order = await createOrder(baseInput);
+  it("posts a review for an order", async () => {
+    request.mockResolvedValue({});
 
-    expect((await getOrderByToken(order.publicToken))?.id).toBe(order.id);
-    expect(await getOrderByToken("unknown")).toBe(undefined);
+    await createOrderReview("o1", { rating: 5, comment: "Great" });
+
+    expect(request).toHaveBeenCalledWith({
+      url: "/orders/o1/review",
+      method: "POST",
+      data: { rating: 5, comment: "Great" },
+    });
   });
 
-  it("rejects an unknown restaurant, an empty order and unknown items", async () => {
-    await expect(
-      createOrder({ ...baseInput, restaurantId: "nope", idempotencyKey: "a" }),
-    ).rejects.toThrow(OrderError);
-    await expect(
-      createOrder({ ...baseInput, lines: [], idempotencyKey: "b" }),
-    ).rejects.toThrow(OrderError);
-    await expect(
-      createOrder({
-        ...baseInput,
-        lines: [{ menuItemId: "ghost", quantity: 1, note: "" }],
-        idempotencyKey: "c",
-      }),
-    ).rejects.toThrow(OrderError);
+  it("returns the restaurant support number", async () => {
+    request.mockResolvedValue({ whatsappNumber: "23800001" });
+
+    await expect(getOrderSupportNumber("o1")).resolves.toBe("23800001");
+  });
+
+  it("returns null when there is no support number and rethrows other errors", async () => {
+    request.mockRejectedValueOnce(new ApiError(404, "missing"));
+    await expect(getOrderSupportNumber("o1")).resolves.toBeNull();
+
+    request.mockRejectedValueOnce(new ApiError(500, "boom"));
+    await expect(getOrderSupportNumber("o1")).rejects.toBeInstanceOf(ApiError);
   });
 });

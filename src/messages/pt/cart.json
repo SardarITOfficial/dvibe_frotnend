@@ -27,15 +27,45 @@
       "nameError": "Indique o seu nome.",
       "phoneError": "Indique um número de telefone válido.",
       "noteError": "A nota é demasiado longa (máximo de 300 caracteres).",
-      "submit": "Pedir pelo WhatsApp",
-      "direct": "O seu pedido vai diretamente para {restaurant} pelo WhatsApp.",
-      "orderError": "Não foi possível fazer o pedido. Tente novamente."
+      "submit": "Fazer pedido",
+      "direct": "O seu pedido é enviado para {restaurant} através da DVIBE. Pode acompanhar o estado depois de o fazer.",
+      "closedError": "Este restaurante não está a aceitar pedidos neste momento."
     },
-    "message": {
-      "header": "Olá! Novo pedido take-away {orderNumber} de {name} ({phone}):",
-      "line": "{quantity} x {name} - {amount} CVE",
-      "total": "Total: {amount} CVE",
-      "note": "Nota: {note}"
+
+    "order": {
+      "eyebrow": "Pedido feito",
+      "title": "Pedido {orderNumber}",
+      "subtitle": "Feito em {date}. O estado atualiza automaticamente.",
+      "items": "O seu pedido",
+      "notes": "A sua nota",
+      "loadFailed": "Não foi possível carregar este pedido.",
+      "keepLink": "Guarde o link desta página para acompanhar o pedido e avaliá-lo depois de concluído.",
+      "status": {
+        "PENDING": "A aguardar o restaurante",
+        "ACCEPTED": "Aceite",
+        "PREPARING": "Em preparação",
+        "READY": "Pronto para levantar",
+        "COMPLETED": "Concluído",
+        "REJECTED": "Recusado pelo restaurante",
+        "CANCELLED": "Cancelado"
+      },
+      "support": {
+        "cta": "Precisa de ajuda? Fale com o restaurante",
+        "message": "Olá! Preciso de ajuda com o meu pedido DVIBE {orderNumber}."
+      },
+      "review": {
+        "afterCompleted": "Pode avaliar este pedido depois de concluído.",
+        "title": "Como foi o seu pedido?",
+        "ratingLabel": "Classificação",
+        "starLabel": "{count, plural, one {# estrela} other {# estrelas}}",
+        "commentLabel": "Comentário (opcional)",
+        "submit": "Enviar avaliação",
+        "ratingError": "Escolha uma classificação de 1 a 5 estrelas.",
+        "submitError": "Não foi possível enviar a avaliação. Tente novamente.",
+        "alreadyError": "Este pedido já foi avaliado.",
+        "thanks": "Obrigado pela sua avaliação!",
+        "pending": "A sua avaliação aparecerá depois de aprovada pelo restaurante."
+      }
     }
   }
 }

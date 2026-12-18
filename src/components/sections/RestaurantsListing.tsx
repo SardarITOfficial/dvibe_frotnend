@@ -38,8 +38,9 @@ export default function RestaurantsListing({
   results,
   page,
 }: RestaurantsListingProps) {
-  
-    const getCuisineLabel = (cuisine: string) =>
+  const t = useTranslations("Restaurants");
+
+  const getCuisineLabel = (cuisine: string) =>
     t.has(`cuisines.${cuisine}`) ? t(`cuisines.${cuisine}`) : cuisine;
 
   const isFiltering = hasActiveFilters(filters);

@@ -295,6 +295,30 @@ export default function PartnerOrdersManager() {
                   </a>
                 </dd>
               </div>
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wider text-subtle">
+                  {t("orders.typeLabel")}
+                </dt>
+                <dd className="font-semibold text-ink">
+                  {t(`orders.type.${selected.orderType}`)}
+                </dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wider text-subtle">
+                  {t("orders.paymentLabel")}
+                </dt>
+                <dd className="text-ink">
+                  {t(`orders.payment.${selected.paymentMethod}`)}
+                </dd>
+              </div>
+              {selected.deliveryAddress && (
+                <div className="sm:col-span-2">
+                  <dt className="text-xs font-medium uppercase tracking-wider text-subtle">
+                    {t("orders.addressLabel")}
+                  </dt>
+                  <dd className="text-ink">{selected.deliveryAddress}</dd>
+                </div>
+              )}
               {selected.notes && (
                 <div className="sm:col-span-2">
                   <dt className="text-xs font-medium uppercase tracking-wider text-subtle">

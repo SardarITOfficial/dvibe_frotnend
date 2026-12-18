@@ -29,13 +29,29 @@
       "noteError": "La nota es demasiado larga (máximo 300 caracteres).",
       "submit": "Pedir por WhatsApp",
       "direct": "Tu pedido va directamente a {restaurant} por WhatsApp.",
-      "orderError": "No pudimos realizar tu pedido. Inténtalo de nuevo."
+      "orderError": "No pudimos realizar tu pedido. Inténtalo de nuevo.",
+      "orderTypeLabel": "Tipo de pedido",
+      "orderType": {
+        "TAKEAWAY": "Para recoger",
+        "DELIVERY": "Entrega a domicilio"
+      },
+      "addressLabel": "Dirección de entrega",
+      "addressError": "Introduce tu dirección de entrega (máximo 200 caracteres).",
+      "paymentLabel": "Método de pago",
+      "payment": {
+        "CASH": "Efectivo al recoger / en la entrega"
+      }
     },
     "message": {
       "header": "¡Hola! Nuevo pedido para llevar {orderNumber} de {name} ({phone}):",
       "line": "{quantity} x {name} - {amount} CVE",
       "total": "Total: {amount} CVE",
       "note": "Nota: {note}"
+    },
+    "order": {
+      "typeLabel": "Tipo de pedido",
+      "addressLabel": "Dirección de entrega",
+      "paymentLabel": "Método de pago"
     }
   }
 }

@@ -1,7 +1,9 @@
 import type { PartnerOrder } from "./partnerBookings";
 
 export type OrderStatus = PartnerOrder["status"];
+export type OrderType = PartnerOrder["orderType"];
 
+export type PaymentMethod = PartnerOrder["paymentMethod"];
 export type Order = PartnerOrder & { restaurantId: string };
 
 export type CreateOrderInput = {
@@ -9,6 +11,9 @@ export type CreateOrderInput = {
   customerName: string;
   customerPhone: string;
   notes: string;
+  orderType: OrderType;
+  deliveryAddress: string;
+  paymentMethod: PaymentMethod;
   items: { menuItemId: string; quantity: number }[];
 };
 

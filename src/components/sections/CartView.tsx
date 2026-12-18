@@ -4,9 +4,12 @@ import { useEffect, useState, type FormEvent, type ReactNode } from "react";
 import { useFormatter, useTranslations } from "next-intl";
 import {
   FiArrowLeft,
+  FiCreditCard,
+  FiMapPin,
   FiMessageSquare,
   FiPhone,
   FiShoppingBag,
+  FiTruck,
   FiUser,
 } from "react-icons/fi";
 
@@ -14,13 +17,15 @@ import CartEmptyState from "@/components/sections/CartEmptyState";
 import CartLineItem from "@/components/sections/CartLineItem";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { Select } from "@/components/ui/Select";
+import { ORDER_TYPES, PAYMENT_METHODS } from "@/constants/order";
 import { useCart } from "@/hooks/useCart";
 import { useFormErrors } from "@/hooks/useFormErrors";
 import { createOrder } from "@/lib/api/orders";
 import { ApiError } from "@/lib/api/partnerClient";
 import { getRestaurant, getRestaurantMenu } from "@/lib/api/restaurants";
 import { Link, useRouter } from "@/lib/i18n/navigation";
-import type { RestaurantMenu } from "@/types";
+import type { OrderType, PaymentMethod, RestaurantMenu } from "@/types";
 import { buildOrderNotes, getCartTotal, getPricedLines } from "@/utils/cart";
 import { isOrderFieldValid } from "@/validations/order.schema";
 
@@ -80,7 +85,39 @@ function CartField({
     </div>
   );
 }
+type CartSelectFieldProps = {
+  name: string;
+  label: string;
+  icon: ReactNode;
+  options: { label: string; value: string }[];
+  value: string;
+  onChange: (value: string) => void;
+};
 
+function CartSelectField({
+  name,
+  label,
+  icon,
+  options,
+  value,
+  onChange,
+}: CartSelectFieldProps) {
+  return (
+    <div className="flex flex-col gap-1.5">
+      <span className="text-sm font-medium text-charcoal">{label}</span>
+      <Select
+        variant="bare"
+        name={name}
+        aria-label={label}
+        icon={icon}
+        options={options}
+        value={value}
+        onChange={onChange}
+        wrapperClassName="h-12 rounded-xl border border-border bg-background px-4 transition-colors focus-within:border-accent"
+      />
+    </div>
+  );
+}
 function CartSkeleton({ label }: { label: string }) {
   return (
     <div
@@ -106,7 +143,8 @@ export default function CartView() {
 
   const [loaded, setLoaded] = useState<LoadedCart>();
   const [isSubmitting, setIsSubmitting] = useState(false);
-
+  const [orderType, setOrderType] = useState<OrderType>("TAKEAWAY");
+  const [paymentMethod, setPaymentMethod] = useState<PaymentMethod>("CASH");
   const { restaurantId } = cart;
 
   useEffect(() => {
@@ -146,7 +184,26 @@ export default function CartView() {
     clearError(field);
     clearError("form");
   };
+  const orderTypeOptions = ORDER_TYPES.map((value) => ({
+    value,
+    label: t(`form.orderType.${value}`),
+  }));
+  const paymentOptions = PAYMENT_METHODS.map((value) => ({
+    value,
+    label: t(`form.payment.${value}`),
+  }));
 
+  const handleOrderTypeChange = (value: string) => {
+    setOrderType(ORDER_TYPES.find((type) => type === value) ?? "TAKEAWAY");
+    clearError("address");
+    clearError("form");
+  };
+
+  const handlePaymentChange = (value: string) => {
+    setPaymentMethod(
+      PAYMENT_METHODS.find((method) => method === value) ?? "CASH",
+    );
+  };
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -157,6 +214,8 @@ export default function CartView() {
       name: String(data.get("name") ?? ""),
       phone: String(data.get("phone") ?? ""),
       note: String(data.get("note") ?? ""),
+      orderType,
+      address: String(data.get("address") ?? ""),
     };
 
     const fieldErrors: Record<string, string> = {};
@@ -167,8 +226,8 @@ export default function CartView() {
     if (!isOrderFieldValid("phone", values)) {
       fieldErrors.phone = t("form.phoneError");
     }
-    if (!isOrderFieldValid("note", values)) {
-      fieldErrors.note = t("form.noteError");
+    if (!isOrderFieldValid("address", values)) {
+      fieldErrors.address = t("form.addressError");
     }
 
     if (Object.keys(fieldErrors).length > 0) {
@@ -184,6 +243,9 @@ export default function CartView() {
         customerName: values.name.trim(),
         customerPhone: values.phone.trim(),
         notes: buildOrderNotes(values.note, priced),
+        orderType,
+        deliveryAddress: orderType === "DELIVERY" ? values.address.trim() : "",
+        paymentMethod,
         items: cart.lines.map(({ menuItemId, quantity }) => ({
           menuItemId,
           quantity,
@@ -287,6 +349,33 @@ export default function CartView() {
               icon={<FiPhone size={16} strokeWidth={1.5} />}
               error={errors.phone}
               onChange={clearFieldError("phone")}
+            />
+            <CartSelectField
+              name="orderType"
+              label={t("form.orderTypeLabel")}
+              icon={<FiTruck size={16} strokeWidth={1.5} />}
+              options={orderTypeOptions}
+              value={orderType}
+              onChange={handleOrderTypeChange}
+            />
+            {orderType === "DELIVERY" && (
+              <CartField
+                name="address"
+                type="text"
+                autoComplete="street-address"
+                label={t("form.addressLabel")}
+                icon={<FiMapPin size={16} strokeWidth={1.5} />}
+                error={errors.address}
+                onChange={clearFieldError("address")}
+              />
+            )}
+            <CartSelectField
+              name="paymentMethod"
+              label={t("form.paymentLabel")}
+              icon={<FiCreditCard size={16} strokeWidth={1.5} />}
+              options={paymentOptions}
+              value={paymentMethod}
+              onChange={handlePaymentChange}
             />
             <CartField
               name="note"

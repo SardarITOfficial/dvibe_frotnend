@@ -8,7 +8,7 @@ import {
   getOrderSupportNumber,
 } from "@/lib/api/orders";
 import { ApiError } from "@/lib/api/partnerClient";
-
+import type { CreateOrderInput } from "@/types";
 const request = vi.hoisted(() => vi.fn());
 
 vi.mock("@/lib/api/partnerClient", async (importOriginal) => {
@@ -24,11 +24,14 @@ describe("orders api", () => {
 
   it("creates an order through the backend", async () => {
     request.mockResolvedValue({ id: "o1" });
-    const input = {
+    const input: CreateOrderInput = {
       restaurantId: "r1",
       customerName: "Ana",
       customerPhone: "+238 991 00 00",
       notes: "",
+      orderType: "TAKEAWAY",
+      deliveryAddress: "",
+      paymentMethod: "CASH",
       items: [{ menuItemId: "m1", quantity: 2 }],
     };
 

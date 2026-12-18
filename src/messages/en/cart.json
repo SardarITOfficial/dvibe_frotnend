@@ -30,7 +30,56 @@
       "submit": "Place order",
       "direct": "Your order is sent to {restaurant} through DVIBE. You can follow its status after placing it.",
       "orderError": "We could not place your order. Please try again.",
-      "closedError": "This restaurant is not accepting orders right now."
+      "closedError": "This restaurant is not accepting orders right now.",
+      "orderTypeLabel": "Order type",
+      "orderType": {
+        "TAKEAWAY": "Takeaway (pick up)",
+        "DELIVERY": "Delivery"
+      },
+      "addressLabel": "Delivery address",
+      "addressError": "Enter your delivery address (200 characters maximum).",
+      "paymentLabel": "Payment method",
+      "payment": {
+        "CASH": "Cash on pickup / delivery"
+      }
+    },
+    "order": {
+      "typeLabel": "Order type",
+      "addressLabel": "Delivery address",
+      "paymentLabel": "Payment method",
+      "eyebrow": "Order placed",
+      "title": "Order {orderNumber}",
+      "subtitle": "Placed on {date}. The status updates automatically.",
+      "items": "Your order",
+      "notes": "Your note",
+      "loadFailed": "We could not load this order.",
+      "keepLink": "Keep this page's link to follow your order and review it once completed.",
+      "status": {
+        "PENDING": "Waiting for the restaurant",
+        "ACCEPTED": "Accepted",
+        "PREPARING": "Being prepared",
+        "READY": "Ready for pickup",
+        "COMPLETED": "Completed",
+        "REJECTED": "Declined by the restaurant",
+        "CANCELLED": "Cancelled"
+      },
+      "support": {
+        "cta": "Need help? Contact the restaurant",
+        "message": "Hello! I need help with my DVIBE order {orderNumber}."
+      },
+      "review": {
+        "afterCompleted": "You can review this order once it is completed.",
+        "title": "How was your order?",
+        "ratingLabel": "Rating",
+        "starLabel": "{count, plural, one {# star} other {# stars}}",
+        "commentLabel": "Comment (optional)",
+        "submit": "Submit review",
+        "ratingError": "Choose a rating from 1 to 5 stars.",
+        "submitError": "We could not submit your review. Please try again.",
+        "alreadyError": "This order has already been reviewed.",
+        "thanks": "Thank you for your review!",
+        "pending": "Your review will appear once the restaurant approves it."
+      }
     }
   }
 }

@@ -29,13 +29,29 @@
       "noteError": "Der Hinweis ist zu lang (maximal 300 Zeichen).",
       "submit": "Per WhatsApp bestellen",
       "direct": "Deine Bestellung geht direkt per WhatsApp an {restaurant}.",
-      "orderError": "Wir konnten deine Bestellung nicht aufgeben. Bitte versuche es erneut."
+      "orderError": "Wir konnten deine Bestellung nicht aufgeben. Bitte versuche es erneut.",
+      "orderTypeLabel": "Bestellart",
+      "orderType": {
+        "TAKEAWAY": "Abholung",
+        "DELIVERY": "Lieferung"
+      },
+      "addressLabel": "Lieferadresse",
+      "addressError": "Geben Sie Ihre Lieferadresse ein (maximal 200 Zeichen).",
+      "paymentLabel": "Zahlungsart",
+      "payment": {
+        "CASH": "Barzahlung bei Abholung / Lieferung"
+      }
     },
     "message": {
       "header": "Hallo! Neue Takeaway-Bestellung {orderNumber} von {name} ({phone}):",
       "line": "{quantity} x {name} - {amount} CVE",
       "total": "Gesamt: {amount} CVE",
       "note": "Hinweis: {note}"
+    },
+    "order": {
+      "typeLabel": "Bestellart",
+      "addressLabel": "Lieferadresse",
+      "paymentLabel": "Zahlungsart"
     }
   }
 }

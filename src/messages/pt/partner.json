@@ -210,7 +210,17 @@
       "empty": "Ainda sem pedidos.",
       "placed": "Recebido",
       "order": "Pedido",
-      "itemsTitle": "Itens do pedido"
+      "itemsTitle": "Itens do pedido",
+      "typeLabel": "Tipo de pedido",
+      "addressLabel": "Morada de entrega",
+      "paymentLabel": "Forma de pagamento",
+      "type": {
+        "TAKEAWAY": "Levantamento no restaurante",
+        "DELIVERY": "Entrega"
+      },
+      "payment": {
+        "CASH": "Dinheiro no levantamento / na entrega"
+      }
     },
     "reservations": {
       "title": "Reservas",

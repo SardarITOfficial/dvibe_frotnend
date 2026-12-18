@@ -189,7 +189,17 @@
       "empty": "Inda ka ten pedidu.",
       "placed": "Risibidu",
       "order": "Pedidu",
-      "itemsTitle": "Itens di pedidu"
+      "itemsTitle": "Itens di pedidu",
+      "typeLabel": "Tipu di pididu",
+      "addressLabel": "Murada di entrega",
+      "paymentLabel": "Manera di pagamentu",
+      "type": {
+        "TAKEAWAY": "Levantamentu",
+        "DELIVERY": "Entrega"
+      },
+      "payment": {
+        "CASH": "Dinheru na levantamentu / na entrega"
+      }
     },
     "reservations": {
       "title": "Rezervas",

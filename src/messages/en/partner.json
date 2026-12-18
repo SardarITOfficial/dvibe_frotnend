@@ -217,7 +217,17 @@
       "empty": "No orders yet.",
       "placed": "Placed",
       "order": "Order",
-      "itemsTitle": "Order items"
+      "itemsTitle": "Order items",
+      "typeLabel": "Order type",
+      "addressLabel": "Delivery address",
+      "paymentLabel": "Payment method",
+      "type": {
+        "TAKEAWAY": "Takeaway (pick up)",
+        "DELIVERY": "Delivery"
+      },
+      "payment": {
+        "CASH": "Cash on pickup / delivery"
+      }
     },
     "reservations": {
       "title": "Reservations",

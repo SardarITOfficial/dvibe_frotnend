@@ -29,13 +29,29 @@
       "noteError": "Nota sta lunga dimás (máksimu 300 karátere).",
       "submit": "Pidi na WhatsApp",
       "direct": "Bu pedidu ta bai diretu pa {restaurant} na WhatsApp.",
-      "orderError": "No ka konsegi faze bu pedidu. Tenta di novu."
+      "orderError": "No ka konsegi faze bu pedidu. Tenta di novu.",
+      "orderTypeLabel": "Tipu di pididu",
+      "orderType": {
+        "TAKEAWAY": "Levantamentu",
+        "DELIVERY": "Entrega"
+      },
+      "addressLabel": "Murada di entrega",
+      "addressError": "Skrebe bu murada di entrega (maksimu 200 karaterís).",
+      "paymentLabel": "Manera di pagamentu",
+      "payment": {
+        "CASH": "Dinheru na levantamentu / na entrega"
+      }
     },
     "message": {
       "header": "Olá! Novu pedidu di takeaway {orderNumber} di {name} ({phone}):",
       "line": "{quantity} x {name} - {amount} CVE",
       "total": "Total: {amount} CVE",
       "note": "Nota: {note}"
+    },
+    "order": {
+      "typeLabel": "Tipu di pididu",
+      "addressLabel": "Murada di entrega",
+      "paymentLabel": "Manera di pagamentu"
     }
   }
 }

@@ -1,4 +1,8 @@
-import type { OrderStatus } from "@/types";
+import type { OrderStatus, OrderType, PaymentMethod } from "@/types";
+
+export const ORDER_TYPES: readonly OrderType[] = ["TAKEAWAY", "DELIVERY"];
+
+export const PAYMENT_METHODS: readonly PaymentMethod[] = ["CASH"];
 
 export const ORDER_POLL_INTERVAL_MS = 15_000;
 

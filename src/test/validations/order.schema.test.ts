@@ -13,6 +13,27 @@ describe("orderSchema", () => {
     expect(orderSchema.isValidSync({ ...valid, name: "" })).toBe(false);
     expect(orderSchema.isValidSync({ ...valid, phone: "abc" })).toBe(false);
   });
+  it("requires an address only for delivery", () => {
+    expect(
+      orderSchema.isValidSync({ ...valid, orderType: "TAKEAWAY", address: "" }),
+    ).toBe(true);
+    expect(
+      orderSchema.isValidSync({ ...valid, orderType: "DELIVERY", address: "" }),
+    ).toBe(false);
+    expect(
+      orderSchema.isValidSync({
+        ...valid,
+        orderType: "DELIVERY",
+        address: "Rua de Lisboa 12",
+      }),
+    ).toBe(true);
+  });
+
+  it("rejects an unknown order type", () => {
+    expect(orderSchema.isValidSync({ ...valid, orderType: "DRONE" })).toBe(
+      false,
+    );
+  });
 });
 
 describe("isOrderFieldValid", () => {
@@ -23,5 +44,28 @@ describe("isOrderFieldValid", () => {
     expect(isOrderFieldValid("note", { ...valid, note: "x".repeat(301) })).toBe(
       false,
     );
+  });
+  it("validates the address against the order type", () => {
+    expect(
+      isOrderFieldValid("address", {
+        ...valid,
+        orderType: "DELIVERY",
+        address: "",
+      }),
+    ).toBe(false);
+    expect(
+      isOrderFieldValid("address", {
+        ...valid,
+        orderType: "TAKEAWAY",
+        address: "",
+      }),
+    ).toBe(true);
+    expect(
+      isOrderFieldValid("address", {
+        ...valid,
+        orderType: "DELIVERY",
+        address: "x".repeat(201),
+      }),
+    ).toBe(false);
   });
 });

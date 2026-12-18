@@ -33,13 +33,18 @@ export type PartnerOrderItem = {
   unitPrice: string;
   totalPrice: string;
 };
+export type PartnerOrderType = "TAKEAWAY" | "DELIVERY";
 
+export type PartnerPaymentMethod = "CASH";
 export type PartnerOrder = {
   id: string;
   orderNumber: string;
   customerName: string;
   customerPhone: string;
   notes: string | null;
+  orderType: PartnerOrderType;
+  deliveryAddress: string | null;
+  paymentMethod: PartnerPaymentMethod;
   subtotal: string;
   total: string;
   status: PartnerOrderStatus;

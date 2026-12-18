@@ -43,6 +43,14 @@ const addDish = () =>
   store.dispatch(
     addItem({ restaurantId: RESTAURANT_ID, menuItemId: MENU_ITEM_ID }),
   );
+const chooseDelivery = async (user: ReturnType<typeof userEvent.setup>) => {
+  await user.click(
+    screen.getByRole("combobox", { name: t.form.orderTypeLabel }),
+  );
+  await user.click(
+    screen.getByRole("option", { name: t.form.orderType.DELIVERY }),
+  );
+};
 
 describe("CartView", () => {
   beforeEach(() => {
@@ -164,10 +172,14 @@ describe("CartView", () => {
         customerName: "Ana",
         customerPhone: "+238 991 00 00",
         notes: "",
+        orderType: "TAKEAWAY",
+        deliveryAddress: "",
+        paymentMethod: "CASH",
         items: [{ menuItemId: MENU_ITEM_ID, quantity: 1 }],
       }),
     );
     expect(push).toHaveBeenCalledWith("/orders/o1");
+
     expect(
       await screen.findByRole("heading", { level: 1, name: t.empty.title }),
     ).toBeInTheDocument();
@@ -178,6 +190,14 @@ describe("CartView", () => {
 
     vi.mocked(createOrder).mockRejectedValue(new ApiError(409, "closed"));
     addDish();
+    const chooseDelivery = async (user: ReturnType<typeof userEvent.setup>) => {
+      await user.click(
+        screen.getByRole("combobox", { name: t.form.orderTypeLabel }),
+      );
+      await user.click(
+        screen.getByRole("option", { name: t.form.orderType.DELIVERY }),
+      );
+    };
     renderCart();
 
     await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
@@ -202,5 +222,87 @@ describe("CartView", () => {
 
     expect(await screen.findByText(t.form.orderError)).toBeInTheDocument();
     expect(screen.getByText(DISH)).toBeInTheDocument();
+  });
+  it("should show the order type and payment fields, with the address hidden for takeaway", async () => {
+    addDish();
+    renderCart();
+
+    expect(
+      await screen.findByRole("combobox", { name: t.form.orderTypeLabel }),
+    ).toHaveTextContent(t.form.orderType.TAKEAWAY);
+    expect(
+      screen.getByRole("combobox", { name: t.form.paymentLabel }),
+    ).toHaveTextContent(t.form.payment.CASH);
+    expect(
+      screen.queryByLabelText(t.form.addressLabel),
+    ).not.toBeInTheDocument();
+  });
+
+  it("should show the address field only while delivery is selected", async () => {
+    const user = userEvent.setup();
+
+    addDish();
+    renderCart();
+
+    await screen.findByRole("combobox", { name: t.form.orderTypeLabel });
+    await chooseDelivery(user);
+
+    expect(screen.getByLabelText(t.form.addressLabel)).toBeInTheDocument();
+
+    await user.click(
+      screen.getByRole("combobox", { name: t.form.orderTypeLabel }),
+    );
+    await user.click(
+      screen.getByRole("option", { name: t.form.orderType.TAKEAWAY }),
+    );
+
+    expect(
+      screen.queryByLabelText(t.form.addressLabel),
+    ).not.toBeInTheDocument();
+  });
+
+  it("should require an address for delivery orders", async () => {
+    const user = userEvent.setup();
+
+    addDish();
+    renderCart();
+
+    await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
+    await user.type(screen.getByLabelText(t.form.phoneLabel), "+238 991 00 00");
+    await chooseDelivery(user);
+    await user.click(screen.getByRole("button", { name: t.form.submit }));
+
+    expect(screen.getByText(t.form.addressError)).toBeInTheDocument();
+    expect(createOrder).not.toHaveBeenCalled();
+  });
+
+  it("should send the delivery address and payment method with the order", async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(createOrder).mockResolvedValue({ id: "o1" } as Order);
+    addDish();
+    renderCart();
+
+    await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
+    await user.type(screen.getByLabelText(t.form.phoneLabel), "+238 991 00 00");
+    await chooseDelivery(user);
+    await user.type(
+      screen.getByLabelText(t.form.addressLabel),
+      "Rua de Lisboa 12",
+    );
+    await user.click(screen.getByRole("button", { name: t.form.submit }));
+
+    await waitFor(() =>
+      expect(createOrder).toHaveBeenCalledWith({
+        restaurantId: RESTAURANT_ID,
+        customerName: "Ana",
+        customerPhone: "+238 991 00 00",
+        notes: "",
+        orderType: "DELIVERY",
+        deliveryAddress: "Rua de Lisboa 12",
+        paymentMethod: "CASH",
+        items: [{ menuItemId: MENU_ITEM_ID, quantity: 1 }],
+      }),
+    );
   });
 });

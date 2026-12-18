@@ -189,7 +189,17 @@
       "empty": "Aún no hay pedidos.",
       "placed": "Recibido",
       "order": "Pedido",
-      "itemsTitle": "Platos del pedido"
+      "itemsTitle": "Platos del pedido",
+      "typeLabel": "Tipo de pedido",
+      "addressLabel": "Dirección de entrega",
+      "paymentLabel": "Método de pago",
+      "type": {
+        "TAKEAWAY": "Para recoger",
+        "DELIVERY": "Entrega a domicilio"
+      },
+      "payment": {
+        "CASH": "Efectivo al recoger / en la entrega"
+      }
     },
     "reservations": {
       "title": "Reservas",

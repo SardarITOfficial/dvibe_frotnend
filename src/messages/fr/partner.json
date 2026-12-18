@@ -189,7 +189,17 @@
       "empty": "Aucune commande pour le moment.",
       "placed": "Reçue",
       "order": "Commande",
-      "itemsTitle": "Articles de la commande"
+      "itemsTitle": "Articles de la commande",
+      "typeLabel": "Type de commande",
+      "addressLabel": "Adresse de livraison",
+      "paymentLabel": "Mode de paiement",
+      "type": {
+        "TAKEAWAY": "À emporter",
+        "DELIVERY": "Livraison"
+      },
+      "payment": {
+        "CASH": "Espèces au retrait / à la livraison"
+      }
     },
     "reservations": {
       "title": "Réservations",

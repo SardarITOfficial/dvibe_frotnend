@@ -117,6 +117,28 @@ export default function OrderTracking({ orderId }: OrderTrackingProps) {
               {formatPrice(order.total)}
             </span>
           </div>
+          <dl className="flex flex-col gap-2 border-t border-border px-5 py-4 text-sm">
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">{t("order.typeLabel")}</dt>
+              <dd className="font-medium text-charcoal">
+                {t(`form.orderType.${order.orderType}`)}
+              </dd>
+            </div>
+            {order.deliveryAddress && (
+              <div className="flex justify-between gap-4">
+                <dt className="text-muted">{t("order.addressLabel")}</dt>
+                <dd className="text-right font-medium text-charcoal">
+                  {order.deliveryAddress}
+                </dd>
+              </div>
+            )}
+            <div className="flex justify-between gap-4">
+              <dt className="text-muted">{t("order.paymentLabel")}</dt>
+              <dd className="font-medium text-charcoal">
+                {t(`form.payment.${order.paymentMethod}`)}
+              </dd>
+            </div>
+          </dl>
           {order.notes && (
             <p className="border-t border-border px-5 py-4 text-sm text-muted">
               <span className="font-medium text-charcoal">
@@ -147,7 +169,9 @@ export default function OrderTracking({ orderId }: OrderTrackingProps) {
           <OrderReviewForm orderId={order.id} />
         ) : (
           !isFinal && (
-            <p className="text-sm text-muted">{t("order.review.afterCompleted")}</p>
+            <p className="text-sm text-muted">
+              {t("order.review.afterCompleted")}
+            </p>
           )
         )}
 

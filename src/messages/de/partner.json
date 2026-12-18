@@ -189,7 +189,17 @@
       "empty": "Noch keine Bestellungen.",
       "placed": "Eingegangen",
       "order": "Bestellung",
-      "itemsTitle": "Bestellpositionen"
+      "itemsTitle": "Bestellpositionen",
+      "typeLabel": "Bestellart",
+      "addressLabel": "Lieferadresse",
+      "paymentLabel": "Zahlungsart",
+      "type": {
+        "TAKEAWAY": "Abholung",
+        "DELIVERY": "Lieferung"
+      },
+      "payment": {
+        "CASH": "Barzahlung bei Abholung / Lieferung"
+      }
     },
     "reservations": {
       "title": "Reservierungen",

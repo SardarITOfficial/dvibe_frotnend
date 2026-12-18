@@ -29,13 +29,29 @@
       "noteError": "Meldingen er for lang (maks 300 tegn).",
       "submit": "Bestill på WhatsApp",
       "direct": "Bestillingen din går direkte til {restaurant} på WhatsApp.",
-      "orderError": "Vi kunne ikke legge inn bestillingen din. Prøv igjen."
+      "orderError": "Vi kunne ikke legge inn bestillingen din. Prøv igjen.",
+      "orderTypeLabel": "Bestillingstype",
+      "orderType": {
+        "TAKEAWAY": "Henting",
+        "DELIVERY": "Levering"
+      },
+      "addressLabel": "Leveringsadresse",
+      "addressError": "Skriv inn leveringsadressen din (maks. 200 tegn).",
+      "paymentLabel": "Betalingsmåte",
+      "payment": {
+        "CASH": "Kontant ved henting / levering"
+      }
     },
     "message": {
       "header": "Hei! Ny take away-bestilling {orderNumber} fra {name} ({phone}):",
       "line": "{quantity} x {name} - {amount} CVE",
       "total": "Totalt: {amount} CVE",
       "note": "Melding: {note}"
+    },
+    "order": {
+      "typeLabel": "Bestillingstype",
+      "addressLabel": "Leveringsadresse",
+      "paymentLabel": "Betalingsmåte"
     }
   }
 }

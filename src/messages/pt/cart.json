@@ -29,9 +29,20 @@
       "noteError": "A nota é demasiado longa (máximo de 300 caracteres).",
       "submit": "Fazer pedido",
       "direct": "O seu pedido é enviado para {restaurant} através da DVIBE. Pode acompanhar o estado depois de o fazer.",
-      "closedError": "Este restaurante não está a aceitar pedidos neste momento."
+      "closedError": "Este restaurante não está a aceitar pedidos neste momento.",
+      "orderTypeLabel": "Tipo de pedido",
+      "orderType": {
+        "TAKEAWAY": "Levantamento no restaurante",
+        "DELIVERY": "Entrega"
+      },
+      "addressLabel": "Morada de entrega",
+      "addressError": "Indique a morada de entrega (máximo de 200 caracteres).",
+      "paymentLabel": "Forma de pagamento",
+      "payment": {
+        "CASH": "Dinheiro no levantamento / na entrega"
+      },
+      "orderError": "Não foi possível fazer o pedido. Tente novamente."
     },
-
     "order": {
       "eyebrow": "Pedido feito",
       "title": "Pedido {orderNumber}",
@@ -65,7 +76,10 @@
         "alreadyError": "Este pedido já foi avaliado.",
         "thanks": "Obrigado pela sua avaliação!",
         "pending": "A sua avaliação aparecerá depois de aprovada pelo restaurante."
-      }
+      },
+      "typeLabel": "Tipo de pedido",
+      "addressLabel": "Morada de entrega",
+      "paymentLabel": "Forma de pagamento"
     }
   }
 }

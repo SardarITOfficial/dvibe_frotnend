@@ -189,7 +189,17 @@
       "empty": "Ingen bestillinger ennå.",
       "placed": "Mottatt",
       "order": "Bestilling",
-      "itemsTitle": "Bestillingselementer"
+      "itemsTitle": "Bestillingselementer",
+      "typeLabel": "Bestillingstype",
+      "addressLabel": "Leveringsadresse",
+      "paymentLabel": "Betalingsmåte",
+      "type": {
+        "TAKEAWAY": "Henting",
+        "DELIVERY": "Levering"
+      },
+      "payment": {
+        "CASH": "Kontant ved henting / levering"
+      }
     },
     "reservations": {
       "title": "Reservasjoner",

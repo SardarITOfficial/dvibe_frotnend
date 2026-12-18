@@ -30,9 +30,27 @@ describe("buildPartnerEventPayload", () => {
       eventDate: "2026-12-20",
       startTime: "20:00",
       endTime: null,
+      image: null,
       capacity: null,
       status: "DRAFT",
     });
+  });
+
+  it("keeps the image URL and trims it", () => {
+    const payload = buildPartnerEventPayload(
+      buildForm({
+        title: "Live night",
+        description: "",
+        eventDate: "2026-12-20",
+        startTime: "20:00",
+        endTime: "",
+        image: " /uploads/photo.png ",
+        capacity: "",
+        status: "DRAFT",
+      }),
+    );
+
+    expect(payload.image).toBe("/uploads/photo.png");
   });
 
   it("converts capacity to a number and keeps the published status", () => {

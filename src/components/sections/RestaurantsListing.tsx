@@ -38,7 +38,9 @@ export default function RestaurantsListing({
   results,
   page,
 }: RestaurantsListingProps) {
-  const t = useTranslations("Restaurants");
+  
+    const getCuisineLabel = (cuisine: string) =>
+    t.has(`cuisines.${cuisine}`) ? t(`cuisines.${cuisine}`) : cuisine;
 
   const isFiltering = hasActiveFilters(filters);
   const featured = getFeaturedRestaurants(restaurants).slice(
@@ -99,7 +101,7 @@ export default function RestaurantsListing({
                         }`}
                       >
                         {cuisine
-                          ? t(`cuisines.${cuisine}`)
+                          ? getCuisineLabel(cuisine)
                           : t("listing.allCuisines")}
                       </Link>
                     </li>

@@ -3,10 +3,19 @@ import { FiArrowRight } from "react-icons/fi";
 
 import RestaurantCard from "@/components/sections/RestaurantCard";
 import { Button } from "@/components/ui/Button";
+import type { RestaurantItem } from "@/mocks/restaurants";
 import { RESTAURANTS_CONFIG } from "@/mocks/restaurants";
 
-export default function RestaurantsSection() {
+type RestaurantsSectionProps = {
+  restaurants: RestaurantItem[];
+};
+
+export default function RestaurantsSection({
+  restaurants,
+}: RestaurantsSectionProps) {
   const t = useTranslations("Restaurants");
+
+  if (restaurants.length === 0) return null;
 
   return (
     <section
@@ -38,7 +47,7 @@ export default function RestaurantsSection() {
         </div>
 
         <ul className="grid gap-4 sm:gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {RESTAURANTS_CONFIG.restaurants.map((restaurant) => (
+          {restaurants.map((restaurant) => (
             <li key={restaurant.id}>
               <RestaurantCard restaurant={restaurant} />
             </li>

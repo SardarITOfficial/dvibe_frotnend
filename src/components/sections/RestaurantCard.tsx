@@ -12,10 +12,23 @@ type RestaurantCardProps = {
 };
 
 export default function RestaurantCard({
-  restaurant: { id, name, location, hours, href, image, mapUrl },
+  restaurant: {
+    id,
+    name,
+    location,
+    hours,
+    href,
+    image,
+    mapUrl,
+    cuisines,
+    description,
+  },
 }: RestaurantCardProps) {
   const t = useTranslations("Restaurants");
   const tProfile = useTranslations("RestaurantProfile");
+
+  const subtitle =
+    description === undefined ? t(`items.${id}`) : cuisines.join(" · ");
 
   return (
     <article className="@container relative overflow-hidden rounded-xl bg-background shadow-md transition-shadow hover:shadow-lg has-focus-visible:ring-2 has-focus-visible:ring-accent">
@@ -35,15 +48,17 @@ export default function RestaurantCard({
             <h3 className="font-hero text-base font-semibold text-charcoal">
               {name}
             </h3>
-            <p className="text-sm text-subtle">{t(`items.${id}`)}</p>
+            <p className="text-sm text-subtle">{subtitle}</p>
           </div>
 
-          <div className="flex shrink-0 flex-col items-end gap-0.5 text-accent">
-            <span className="text-xs font-medium">{t("openingHours")}</span>
-            <span className="text-[10px]">
-              {t("days")} {hours}
-            </span>
-          </div>
+          {hours && (
+            <div className="flex shrink-0 flex-col items-end gap-0.5 text-accent">
+              <span className="text-xs font-medium">{t("openingHours")}</span>
+              <span className="text-[10px]">
+                {t("days")} {hours}
+              </span>
+            </div>
+          )}
         </div>
 
         <div className="flex flex-col gap-3 border-t border-border pt-3 sm:gap-4 sm:pt-4">

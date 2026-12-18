@@ -15,7 +15,8 @@ import WeekendInMindelo from "@/components/sections/WeekendInMindelo";
 import { TODAY_EVENTS_LIMIT, WEEKEND_EVENTS_LIMIT } from "@/constants/vibe";
 import { getConfirmedEvents } from "@/lib/api/events";
 import { getVibeToday } from "@/utils/vibe";
-
+import { RESTAURANT_HIGHLIGHTS_LIMIT } from "@/constants/restaurants";
+import { getRestaurants } from "@/lib/api/restaurants";
 type HomeProps = Readonly<{ params: Promise<{ locale: string }> }>;
 
 export const revalidate = 300;
@@ -33,20 +34,21 @@ export default async function Home({ params }: HomeProps) {
   setRequestLocale(locale);
 
   const today = getVibeToday();
-  const [todayEvents, weekendEvents] = await Promise.all([
+  const [todayEvents, weekendEvents, restaurants] = await Promise.all([
     getConfirmedEvents("mindelo", "today", today),
     getConfirmedEvents("mindelo", "weekend", today),
+    getRestaurants().catch(() => []),
   ]);
 
   return (
     <main className="min-h-screen">
       <HeroSection todayEvents={todayEvents.slice(0, TODAY_EVENTS_LIMIT)} />
       <CategoriesSection />
-      <WeekendInMindelo
-        events={weekendEvents.slice(0, WEEKEND_EVENTS_LIMIT)}
-      />
+      <WeekendInMindelo events={weekendEvents.slice(0, WEEKEND_EVENTS_LIMIT)} />
       <FlavoursSection />
-      <RestaurantsSection />
+      <RestaurantsSection
+        restaurants={restaurants.slice(0, RESTAURANT_HIGHLIGHTS_LIMIT)}
+      />
       <FerrySection />
       <VibeSection />
       <IslandSection />

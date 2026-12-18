@@ -1,15 +1,36 @@
-import { beforeEach, describe, expect, it } from "vitest";
-import { screen } from "@testing-library/react";
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Provider } from "react-redux";
 
 import CartView from "@/components/sections/CartView";
+import { createOrder } from "@/lib/api/orders";
+import { ApiError } from "@/lib/api/partnerClient";
+import { getRestaurant, getRestaurantMenu } from "@/lib/api/restaurants";
+import type { RestaurantItem } from "@/mocks/restaurants";
 import { store } from "@/state/redux/store";
 import { addItem, clearCart } from "@/state/redux/slices/cartSlice";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
+import type { Order } from "@/types";
+
+const push = vi.hoisted(() => vi.fn());
+
+vi.mock("@/lib/i18n/navigation", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@/lib/i18n/navigation")>()),
+  useRouter: () => ({ push }),
+}));
+
+vi.mock("@/lib/api/restaurants", () => ({
+  getRestaurant: vi.fn(),
+  getRestaurantMenu: vi.fn(),
+}));
+
+vi.mock("@/lib/api/orders", () => ({ createOrder: vi.fn() }));
 
 const t = messages.Cart;
 const DISH = "Cuscuz with Milk";
+const RESTAURANT_ID = "r1";
+const MENU_ITEM_ID = "i1";
 
 const renderCart = () =>
   renderWithIntl(
@@ -18,9 +39,37 @@ const renderCart = () =>
     </Provider>,
   );
 
+const addDish = () =>
+  store.dispatch(
+    addItem({ restaurantId: RESTAURANT_ID, menuItemId: MENU_ITEM_ID }),
+  );
+
 describe("CartView", () => {
   beforeEach(() => {
+    vi.resetAllMocks();
     store.dispatch(clearCart());
+    vi.mocked(getRestaurant).mockResolvedValue({
+      name: "Casa Tchicau",
+    } as RestaurantItem);
+    vi.mocked(getRestaurantMenu).mockResolvedValue({
+      restaurantId: RESTAURANT_ID,
+      whatsapp: "+238 000 00 03",
+      categories: [
+        {
+          id: "c1",
+          name: "Breakfast",
+          items: [
+            {
+              id: MENU_ITEM_ID,
+              name: DISH,
+              description: "",
+              price: 400,
+              isAvailable: true,
+            },
+          ],
+        },
+      ],
+    });
   });
 
   it("should render the empty state when the cart has no items", () => {
@@ -33,9 +82,7 @@ describe("CartView", () => {
   });
 
   it("should render the cart items and the pickup form", async () => {
-    store.dispatch(
-      addItem({ restaurantId: "casa-tchicau", menuItemId: "cuscuz" }),
-    );
+    addDish();
     renderCart();
 
     expect(
@@ -53,9 +100,7 @@ describe("CartView", () => {
   it("should show a message for each invalid field on submit", async () => {
     const user = userEvent.setup();
 
-    store.dispatch(
-      addItem({ restaurantId: "casa-tchicau", menuItemId: "cuscuz" }),
-    );
+    addDish();
     renderCart();
 
     await user.click(
@@ -68,14 +113,13 @@ describe("CartView", () => {
       "aria-invalid",
       "true",
     );
+    expect(createOrder).not.toHaveBeenCalled();
   });
 
   it("should clear a field error when the user types in that field", async () => {
     const user = userEvent.setup();
 
-    store.dispatch(
-      addItem({ restaurantId: "casa-tchicau", menuItemId: "cuscuz" }),
-    );
+    addDish();
     renderCart();
 
     await user.click(
@@ -89,9 +133,7 @@ describe("CartView", () => {
   it("should show the empty state after removing the last item", async () => {
     const user = userEvent.setup();
 
-    store.dispatch(
-      addItem({ restaurantId: "casa-tchicau", menuItemId: "cuscuz" }),
-    );
+    addDish();
     renderCart();
 
     await user.click(
@@ -103,5 +145,62 @@ describe("CartView", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: t.empty.title }),
     ).toBeInTheDocument();
+  });
+
+  it("should place the order through the backend and open the order page", async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(createOrder).mockResolvedValue({ id: "o1" } as Order);
+    addDish();
+    renderCart();
+
+    await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
+    await user.type(screen.getByLabelText(t.form.phoneLabel), "+238 991 00 00");
+    await user.click(screen.getByRole("button", { name: t.form.submit }));
+
+    await waitFor(() =>
+      expect(createOrder).toHaveBeenCalledWith({
+        restaurantId: RESTAURANT_ID,
+        customerName: "Ana",
+        customerPhone: "+238 991 00 00",
+        notes: "",
+        items: [{ menuItemId: MENU_ITEM_ID, quantity: 1 }],
+      }),
+    );
+    expect(push).toHaveBeenCalledWith("/orders/o1");
+    expect(
+      await screen.findByRole("heading", { level: 1, name: t.empty.title }),
+    ).toBeInTheDocument();
+  });
+
+  it("should tell the customer when the restaurant is not accepting orders", async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(createOrder).mockRejectedValue(new ApiError(409, "closed"));
+    addDish();
+    renderCart();
+
+    await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
+    await user.type(screen.getByLabelText(t.form.phoneLabel), "+238 991 00 00");
+    await user.click(screen.getByRole("button", { name: t.form.submit }));
+
+    expect(await screen.findByText(t.form.closedError)).toBeInTheDocument();
+    expect(push).not.toHaveBeenCalled();
+    expect(screen.getByRole("button", { name: t.form.submit })).toBeEnabled();
+  });
+
+  it("should keep the cart and show an error when the order fails", async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(createOrder).mockRejectedValue(new ApiError(500, "boom"));
+    addDish();
+    renderCart();
+
+    await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
+    await user.type(screen.getByLabelText(t.form.phoneLabel), "+238 991 00 00");
+    await user.click(screen.getByRole("button", { name: t.form.submit }));
+
+    expect(await screen.findByText(t.form.orderError)).toBeInTheDocument();
+    expect(screen.getByText(DISH)).toBeInTheDocument();
   });
 });

@@ -109,7 +109,7 @@ export default function RestaurantProfileHeader({
                         count: reviewCount,
                       })}
                     </span>
-                    <RestaurantOpenStatus hours={hours} />
+                    {hours && <RestaurantOpenStatus hours={hours} />}
                   </div>
                 </div>
               </div>
@@ -138,14 +138,16 @@ export default function RestaurantProfileHeader({
                   {location}
                 </span>
               </li>
-              <li className="flex items-center gap-3 rounded-xl bg-section-bg p-3">
-                <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
-                  <FiClock size={18} aria-hidden />
-                </span>
-                <span className="text-sm font-medium text-charcoal">
-                  {tRestaurants("days")} {hours}
-                </span>
-              </li>
+              {hours && (
+                <li className="flex items-center gap-3 rounded-xl bg-section-bg p-3">
+                  <span className="flex size-10 shrink-0 items-center justify-center rounded-full bg-accent-soft text-accent">
+                    <FiClock size={18} aria-hidden />
+                  </span>
+                  <span className="text-sm font-medium text-charcoal">
+                    {tRestaurants("days")} {hours}
+                  </span>
+                </li>
+              )}
             </ul>
 
             {about && (

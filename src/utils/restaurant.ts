@@ -42,7 +42,15 @@ function normalize(value: string): string {
     .toLowerCase()
     .trim();
 }
-
+function matchesArea(
+  { area: itemArea, location }: Pick<RestaurantItem, "area" | "location">,
+  area: string,
+): boolean {
+  return (
+    itemArea === area ||
+    normalize(location).includes(normalize(area.replace(/-/g, " ")))
+  );
+}
 function firstValue(value?: string | string[]): string {
   return (Array.isArray(value) ? value[0] : value) ?? "";
 }
@@ -102,7 +110,7 @@ export function filterRestaurants(
   const query = normalize(q);
 
   return restaurants.filter((restaurant) => {
-    if (area && restaurant.area !== area) return false;
+    if (area && !matchesArea(restaurant, area)) return false;
     if (cuisine && !restaurant.cuisines.includes(cuisine)) return false;
     if (!query) return true;
 

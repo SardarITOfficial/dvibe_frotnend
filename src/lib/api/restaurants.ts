@@ -1,7 +1,5 @@
 import { ApiError, request } from "@/lib/api/partnerClient";
 import { fetchApi } from "@/lib/api/publicClient";
-import { RESTAURANT_MENUS } from "@/mocks/restaurantMenus";
-import { RESTAURANTS_CONFIG } from "@/mocks/restaurants";
 import type { RestaurantItem } from "@/mocks/restaurants";
 import type {
   ApiMenuCategory,
@@ -27,8 +25,26 @@ async function getOrUndefined<T>(path: string): Promise<T | undefined> {
   }
 }
 
-export async function getRestaurants() {
-  return RESTAURANTS_CONFIG.restaurants;
+async function loadMenus(
+  restaurants: ApiRestaurant[],
+): Promise<RestaurantMenu[]> {
+  const menus = await Promise.all(
+    restaurants.map(async (restaurant) => {
+      const categories = await getOrUndefined<ApiMenuCategory[]>(
+        `/restaurants/${restaurant.id}/menu`,
+      );
+
+      return categories ? toRestaurantMenu(restaurant, categories) : undefined;
+    }),
+  );
+
+  return menus.filter((menu): menu is RestaurantMenu => menu !== undefined);
+}
+
+export async function getRestaurants(): Promise<RestaurantItem[]> {
+  const restaurants = await get<ApiRestaurant[]>("/restaurants");
+
+  return restaurants.map((restaurant) => toRestaurantItem(restaurant));
 }
 
 export async function getRestaurant(
@@ -46,10 +62,15 @@ export async function getRestaurant(
   return toRestaurantItem(restaurant, reviews?.summary);
 }
 
-export async function searchRestaurants(filters: RestaurantFilters) {
+export async function searchRestaurants(
+  filters: RestaurantFilters,
+): Promise<RestaurantItem[]> {
+  const restaurants = await get<ApiRestaurant[]>("/restaurants");
+  const menus = filters.q ? await loadMenus(restaurants) : [];
+
   return filterRestaurants(
-    RESTAURANTS_CONFIG.restaurants,
-    RESTAURANT_MENUS,
+    restaurants.map((restaurant) => toRestaurantItem(restaurant)),
+    menus,
     filters,
   );
 }

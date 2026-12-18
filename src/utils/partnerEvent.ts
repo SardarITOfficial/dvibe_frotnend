@@ -8,6 +8,7 @@ export function buildPartnerEventPayload(data: FormData): PartnerEventInput {
     "eventDate",
     "startTime",
     "endTime",
+    "image",
     "capacity",
     "status",
   ]);
@@ -19,6 +20,7 @@ export function buildPartnerEventPayload(data: FormData): PartnerEventInput {
     eventDate: fields.eventDate,
     startTime: fields.startTime,
     endTime: fields.endTime || null,
+    image: fields.image.trim() || null,
     capacity: capacity === "" ? null : Number(capacity),
     status: fields.status === "PUBLISHED" ? "PUBLISHED" : "DRAFT",
   };

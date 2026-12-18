@@ -9,20 +9,23 @@ import {
   FiType,
   FiUsers,
 } from "react-icons/fi";
-
+import AdminImageField from "@/components/sections/AdminImageField";
 import FormField from "@/components/common/FormField";
 import SelectField from "@/components/common/SelectField";
 import { Button } from "@/components/ui/Button";
 import { PARTNER_EVENT_STATUS_IDS } from "@/constants/partnerEvents";
 import { useFormErrors } from "@/hooks/useFormErrors";
-import { createPartnerEvent, updatePartnerEvent } from "@/lib/api/partnerEvents";
+import {
+  createPartnerEvent,
+  updatePartnerEvent,
+} from "@/lib/api/partnerEvents";
 import { ApiError } from "@/lib/api/partnerClient";
 import type { PartnerEvent } from "@/types";
 import { buildPartnerEventPayload } from "@/utils/partnerEvent";
 import { readFields } from "@/utils/partnerMenu";
 import { getInvalidFields } from "@/utils/validation";
 import { partnerEventSchema } from "@/validations/partnerEvent.schema";
-
+import { uploadPartnerMedia } from "@/lib/api/partnerRestaurant";
 type PartnerEventFormProps = {
   partnerEvent: PartnerEvent | null;
   onSaved: () => void;
@@ -43,7 +46,18 @@ export default function PartnerEventForm({
     clearError(field);
     clearError("form");
   };
+  const imageLabels = {
+    label: t("fields.image"),
+    upload: t("image.upload"),
+    uploading: t("image.uploading"),
+    tooLarge: t("image.tooLarge"),
+    uploadFailed: t("image.uploadFailed"),
+  };
 
+  async function uploadImage(file: File) {
+    const { url } = await uploadPartnerMedia(file);
+    return { url };
+  }
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
@@ -105,6 +119,15 @@ export default function PartnerEventForm({
             defaultValue={partnerEvent?.description ?? ""}
             multiline
             onChange={clearFieldError("description")}
+          />
+        </div>
+        <div className="md:col-span-2">
+          <AdminImageField
+            defaultValue={partnerEvent?.image}
+            error={errors.image}
+            onChange={clearFieldError("image")}
+            upload={uploadImage}
+            labels={imageLabels}
           />
         </div>
         <FormField

@@ -12,22 +12,42 @@ import { uploadAdminImage } from "@/lib/api/adminUploads";
 import { ApiError } from "@/lib/api/partnerClient";
 import { isImageReference } from "@/utils/admin";
 
+type ImageFieldLabels = {
+  label: string;
+  upload: string;
+  uploading: string;
+  tooLarge: string;
+  uploadFailed: string;
+};
+
 type AdminImageFieldProps = {
   defaultValue?: string | null;
   error?: string;
   onChange: () => void;
+  upload?: (file: File) => Promise<{ url: string }>;
+  labels?: ImageFieldLabels;
 };
 
 export default function AdminImageField({
   defaultValue,
   error,
   onChange,
+  upload = uploadAdminImage,
+  labels,
 }: AdminImageFieldProps) {
   const t = useTranslations("Admin");
   const fileInput = useRef<HTMLInputElement>(null);
   const [value, setValue] = useState(defaultValue ?? "");
   const [isUploading, setIsUploading] = useState(false);
   const [uploadError, setUploadError] = useState("");
+
+  const text: ImageFieldLabels = labels ?? {
+    label: t("fields.image"),
+    upload: t("image.upload"),
+    uploading: t("image.uploading"),
+    tooLarge: t("image.tooLarge"),
+    uploadFailed: t("image.uploadFailed"),
+  };
 
   const message = error ?? uploadError;
 
@@ -47,12 +67,12 @@ export default function AdminImageField({
     setUploadError("");
 
     try {
-      const { url } = await uploadAdminImage(file);
+      const { url } = await upload(file);
       updateValue(url);
     } catch (failure) {
       const isTooLarge = failure instanceof ApiError && failure.status === 413;
 
-      setUploadError(t(isTooLarge ? "image.tooLarge" : "image.uploadFailed"));
+      setUploadError(isTooLarge ? text.tooLarge : text.uploadFailed);
     } finally {
       setIsUploading(false);
     }
@@ -61,7 +81,7 @@ export default function AdminImageField({
   return (
     <div className="flex flex-col gap-1.5">
       <label htmlFor="field-image" className="text-sm font-medium text-charcoal">
-        {t("fields.image")}
+        {text.label}
       </label>
       <Input
         id="field-image"
@@ -86,14 +106,14 @@ export default function AdminImageField({
           onClick={() => fileInput.current?.click()}
         >
           <FiUpload size={14} aria-hidden />
-          {isUploading ? t("image.uploading") : t("image.upload")}
+          {isUploading ? text.uploading : text.upload}
         </Button>
         <input
           ref={fileInput}
           type="file"
           accept={IMAGE_ACCEPT}
           hidden
-          aria-label={t("image.upload")}
+          aria-label={text.upload}
           onChange={handleFile}
         />
         {isImageReference(value) && (

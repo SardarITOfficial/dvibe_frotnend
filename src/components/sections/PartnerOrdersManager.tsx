@@ -237,7 +237,7 @@ export default function PartnerOrdersManager() {
                         <PartnerStatusActions
                           statuses={ORDER_TRANSITIONS[order.status]}
                           disabled={busyId === order.id}
-                          onSelect={(next) => handleTransition(order, next)}
+                          onSelect={(next) => requestTransition(order, next)}
                         />
                       </div>
                     </td>
@@ -330,17 +330,11 @@ export default function PartnerOrdersManager() {
               </p>
             </div>
 
-            {message && (
-              <p role="alert" className="text-sm font-medium text-danger">
-                {message}
-              </p>
-            )}
-
             <div className="flex flex-wrap justify-end gap-2">
               <PartnerStatusActions
                 statuses={ORDER_TRANSITIONS[selected.status]}
                 disabled={busyId === selected.id}
-                onSelect={(next) => handleTransition(selected, next)}
+                onSelect={(next) => requestTransition(selected, next)}
               />
             </div>
           </div>

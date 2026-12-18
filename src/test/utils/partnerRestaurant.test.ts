@@ -14,7 +14,6 @@ function withDay(day: keyof WeekHours, open: string, close: string): WeekHours {
   return { ...emptyWeek, [day]: [{ open, close }] };
 }
 
-
 describe("partner opening hours", () => {
   it("parses stored ranges into open and close times", () => {
     const week = parseOpeningHours({ mon: "09:00-22:00" });
@@ -54,10 +53,12 @@ describe("buildRestaurantPayload", () => {
     email: "",
     latitude: "16.88",
     longitude: "",
+    priceLevel: "",
   };
+  const options = { takeawayEnabled: true, categories: ["pizza"] };
 
   it("trims required fields and nulls empty optional ones", () => {
-    const payload = buildRestaurantPayload(values, emptyWeek);
+    const payload = buildRestaurantPayload(values, emptyWeek, options);
 
     expect(payload.name).toBe("Spice Garden");
     expect(payload.description).toBeNull();
@@ -65,5 +66,13 @@ describe("buildRestaurantPayload", () => {
     expect(payload.latitude).toBe(16.88);
     expect(payload.longitude).toBeNull();
     expect(payload.openingHours).toBeNull();
+    expect(payload.priceLevel).toBeNull();
+  });
+
+  it("passes takeaway and categories through", () => {
+    const payload = buildRestaurantPayload(values, emptyWeek, options);
+
+    expect(payload.takeawayEnabled).toBe(true);
+    expect(payload.categories).toEqual(["pizza"]);
   });
 });

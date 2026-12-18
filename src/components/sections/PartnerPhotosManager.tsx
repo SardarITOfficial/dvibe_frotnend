@@ -210,11 +210,6 @@ export default function PartnerPhotosManager() {
         </div>
       </PartnerPanel>
       <PartnerPanel title={`${t("photos.title")} (${gallery.length})`}>
-        {message && (
-          <p role="alert" className="text-sm font-medium text-danger">
-            {message}
-          </p>
-        )}
 
         {gallery.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted">

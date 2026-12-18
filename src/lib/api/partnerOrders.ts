@@ -2,6 +2,8 @@ import type {
   PaginatedPartnerOrders,
   PartnerOrder,
   PartnerOrderStatus,
+  PartnerSalesSummary,
+  SalesPeriod,
 } from "@/types";
 import { getPartnerRestaurant } from "./partnerRestaurant";
 import { ApiError, request } from "./partnerClient";

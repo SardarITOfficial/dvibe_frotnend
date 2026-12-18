@@ -22,7 +22,10 @@ export type RestaurantItem = {
   mapUrl?: string;
 };
 
-export const RESTAURANTS_CONFIG = {
+export const RESTAURANTS_CONFIG: {
+  href: string;
+  restaurants: RestaurantItem[];
+} = {
   href: "/restaurants",
   restaurants: [
     {
@@ -121,5 +124,5 @@ export const RESTAURANTS_CONFIG = {
       isFeatured: true,
       isPopular: false,
     },
-  ] satisfies RestaurantItem[],
+    ],
 };

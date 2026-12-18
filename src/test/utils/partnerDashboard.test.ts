@@ -61,6 +61,10 @@ const emptyRestaurant: PartnerRestaurant = {
   openingHours: null,
   coverImage: null,
   status: "OPEN",
+  logo: null,
+  takeawayEnabled: true,
+  priceLevel: null,
+  categories: [],
 };
 
 const NOW = new Date("2026-12-17T12:00:00.000Z");
@@ -95,6 +99,7 @@ function buildEvent(
     eventDate: "2026-12-20",
     startTime: "20:00",
     endTime: null,
+    image: null,
     capacity: null,
     status: "PUBLISHED",
     ...overrides,
@@ -319,7 +324,11 @@ describe("getUpcomingEvents", () => {
           eventDate: "2026-12-20T00:00:00.000Z",
           startTime: "18:00",
         }),
-        buildEvent({ id: "today", eventDate: "2026-12-17", startTime: "20:00" }),
+        buildEvent({
+          id: "today",
+          eventDate: "2026-12-17",
+          startTime: "20:00",
+        }),
       ],
       "2026-12-17",
       3,

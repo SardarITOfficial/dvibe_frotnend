@@ -12,6 +12,7 @@ import {
   parseVibeFilter,
   parseVibeTimeFilter,
   mapApiEvent,
+  isPastVibeDate,
 } from "@/utils/vibe";
 
 const SATURDAY = "2026-11-21";
@@ -386,5 +387,13 @@ describe("mapApiEvent", () => {
 
   it("should fall back to the default city for an unknown city", () => {
     expect(mapApiEvent(makeApiEvent({ city: "unknown" })).city).toBe("mindelo");
+  });
+});
+
+describe("isPastVibeDate", () => {
+  it("flags earlier dates only", () => {
+    expect(isPastVibeDate("2026-12-18", "2026-12-19")).toBe(true);
+    expect(isPastVibeDate("2026-12-19", "2026-12-19")).toBe(false);
+    expect(isPastVibeDate("2026-12-20", "2026-12-19")).toBe(false);
   });
 });

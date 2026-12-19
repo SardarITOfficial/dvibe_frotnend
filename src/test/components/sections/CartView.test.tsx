@@ -2,7 +2,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import { screen, waitFor } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
 import { Provider } from "react-redux";
-
+import type { AnchorHTMLAttributes } from "react";
 import CartView from "@/components/sections/CartView";
 import { createOrder } from "@/lib/api/orders";
 import { ApiError } from "@/lib/api/partnerClient";
@@ -15,9 +15,14 @@ import type { Order } from "@/types";
 
 const push = vi.hoisted(() => vi.fn());
 
-vi.mock("@/lib/i18n/navigation", async (importOriginal) => ({
-  ...(await importOriginal<typeof import("@/lib/i18n/navigation")>()),
+vi.mock("@/lib/i18n/navigation", () => ({
   useRouter: () => ({ push }),
+  Link: ({
+    href,
+    ...props
+  }: AnchorHTMLAttributes<HTMLAnchorElement> & { href: string }) => (
+    <a href={href} {...props} />
+  ),
 }));
 
 vi.mock("@/lib/api/restaurants", () => ({
@@ -190,14 +195,6 @@ describe("CartView", () => {
 
     vi.mocked(createOrder).mockRejectedValue(new ApiError(409, "closed"));
     addDish();
-    const chooseDelivery = async (user: ReturnType<typeof userEvent.setup>) => {
-      await user.click(
-        screen.getByRole("combobox", { name: t.form.orderTypeLabel }),
-      );
-      await user.click(
-        screen.getByRole("option", { name: t.form.orderType.DELIVERY }),
-      );
-    };
     renderCart();
 
     await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
@@ -304,5 +301,22 @@ describe("CartView", () => {
         items: [{ menuItemId: MENU_ITEM_ID, quantity: 1 }],
       }),
     );
+  });
+  it("should send the user to login and keep the cart when the session has expired", async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(createOrder).mockRejectedValue(new ApiError(401, "Unauthorized"));
+    addDish();
+    renderCart();
+
+    await user.type(await screen.findByLabelText(t.form.nameLabel), "Ana");
+    await user.type(screen.getByLabelText(t.form.phoneLabel), "+238 991 00 00");
+    await user.click(screen.getByRole("button", { name: t.form.submit }));
+
+    await waitFor(() =>
+      expect(push).toHaveBeenCalledWith("/login?next=%2Fcart"),
+    );
+    expect(screen.queryByText(t.form.orderError)).not.toBeInTheDocument();
+    expect(screen.getByText(DISH)).toBeInTheDocument();
   });
 });

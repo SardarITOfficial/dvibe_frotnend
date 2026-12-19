@@ -22,4 +22,5 @@ export type ApiEvent = {
   highlights: { title: string; description: string }[];
   policy: { title: string; text: string }[];
   status: ApiEventStatus;
+  restaurantId?: string | null;
 };

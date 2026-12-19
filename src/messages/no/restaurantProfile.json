@@ -19,6 +19,7 @@
       "label": "Åpne {name} i Google Maps"
     },
     "menuTitle": "Meny",
+    "eventsTitle": "Kommende arrangementer",
     "emptyMenu": "Menyen er ikke tilgjengelig ennå.",
     "categoriesLabel": "Menykategorier",
     "price": "{amount} CVE",

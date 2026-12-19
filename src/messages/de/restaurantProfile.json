@@ -19,6 +19,7 @@
       "label": "{name} in Google Maps öffnen"
     },
     "menuTitle": "Speisekarte",
+    "eventsTitle": "Kommende Veranstaltungen",
     "emptyMenu": "Die Speisekarte ist noch nicht verfügbar.",
     "categoriesLabel": "Menükategorien",
     "price": "{amount} CVE",

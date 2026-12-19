@@ -19,6 +19,7 @@
       "label": "Abri {name} na Google Maps"
     },
     "menuTitle": "Menu",
+    "eventsTitle": "Próksimus eventus",
     "emptyMenu": "Menu inda ka sta disponível.",
     "categoriesLabel": "Kategorias di menu",
     "price": "{amount} CVE",

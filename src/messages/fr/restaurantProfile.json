@@ -19,6 +19,7 @@
       "label": "Ouvrir {name} dans Google Maps"
     },
     "menuTitle": "Menu",
+    "eventsTitle": "Événements à venir",
     "emptyMenu": "Le menu n'est pas encore disponible.",
     "categoriesLabel": "Catégories du menu",
     "price": "{amount} CVE",

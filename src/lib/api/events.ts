@@ -13,14 +13,32 @@ import { fetchApi } from "./publicClient";
 
 const EVENTS_LIMIT = 100;
 
-export async function getVibeEvents(): Promise<VibeEvent[]> {
+async function getPublishedApiEvents(): Promise<ApiEvent[]> {
   const events = await fetchApi<ApiEvent[]>(
     `/events?upcoming=true&limit=${EVENTS_LIMIT}`,
   );
 
-  return events
-    .filter(({ status }) => status === "PUBLISHED")
-    .map(mapApiEvent);
+  return events.filter(({ status }) => status === "PUBLISHED");
+}
+
+export async function getVibeEvents(): Promise<VibeEvent[]> {
+  const events = await getPublishedApiEvents();
+
+  return events.map(mapApiEvent);
+}
+
+export async function getRestaurantEvents(
+  restaurantId: string,
+): Promise<VibeEvent[]> {
+  try {
+    const events = await getPublishedApiEvents();
+
+    return events
+      .filter((event) => event.restaurantId === restaurantId)
+      .map(mapApiEvent);
+  } catch {
+    return [];
+  }
 }
 
 export async function getVibeEvent(

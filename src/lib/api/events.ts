@@ -13,10 +13,17 @@ import { fetchApi } from "./publicClient";
 
 const EVENTS_LIMIT = 100;
 
-async function getPublishedApiEvents(): Promise<ApiEvent[]> {
-  const events = await fetchApi<ApiEvent[]>(
-    `/events?upcoming=true&limit=${EVENTS_LIMIT}`,
-  );
+async function getPublishedApiEvents(
+  restaurantId?: string,
+): Promise<ApiEvent[]> {
+  const params = new URLSearchParams({
+    upcoming: "true",
+    limit: String(EVENTS_LIMIT),
+  });
+
+  if (restaurantId) params.set("restaurantId", restaurantId);
+
+  const events = await fetchApi<ApiEvent[]>(`/events?${params}`);
 
   return events.filter(({ status }) => status === "PUBLISHED");
 }
@@ -31,7 +38,7 @@ export async function getRestaurantEvents(
   restaurantId: string,
 ): Promise<VibeEvent[]> {
   try {
-    const events = await getPublishedApiEvents();
+    const events = await getPublishedApiEvents(restaurantId);
 
     return events
       .filter((event) => event.restaurantId === restaurantId)

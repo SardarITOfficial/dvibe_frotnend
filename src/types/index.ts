@@ -10,3 +10,4 @@ export * from "./admin";
 export * from "./partnerBookings";
 export * from "./partnerEvents";
 export * from "./partnerReviews";
+export * from "./reservation";

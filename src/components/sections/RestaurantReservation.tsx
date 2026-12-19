@@ -1,8 +1,7 @@
 "use client";
 
-import type { FormEvent, ReactNode } from "react";
-import { useFormatter, useTranslations } from "next-intl";
-import { FaWhatsapp } from "react-icons/fa";
+import { useState, type FormEvent, type ReactNode } from "react";
+import { useTranslations } from "next-intl";
 import {
   FiCalendar,
   FiClock,
@@ -15,13 +14,13 @@ import {
 import FormField from "@/components/common/FormField";
 import { Button } from "@/components/ui/Button";
 import { useFormErrors } from "@/hooks/useFormErrors";
+import { createReservation } from "@/lib/api/reservations";
+import { useRouter } from "@/lib/i18n/navigation";
 import { getInvalidFields } from "@/utils/validation";
-import { buildWhatsAppHref } from "@/utils/whatsapp";
 import { reservationSchema } from "@/validations";
 
 type RestaurantReservationProps = {
-  restaurantName: string;
-  whatsapp: string;
+  restaurantId: string;
 };
 
 type FieldConfig = {
@@ -71,17 +70,23 @@ const VALUE_FIELDS = [
 ].map(({ name }) => name);
 
 export default function RestaurantReservation({
-  restaurantName,
-  whatsapp,
+  restaurantId,
 }: RestaurantReservationProps) {
   const t = useTranslations("Reservation");
-  const format = useFormatter();
-  const { errors, setMultipleErrors, clearError } = useFormErrors();
+  const router = useRouter();
+  const { errors, setMultipleErrors, setFieldError, clearError } =
+    useFormErrors();
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const clearFieldError = (field: string) => () => clearError(field);
+  const clearFieldError = (field: string) => () => {
+    clearError(field);
+    clearError("form");
+  };
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
+
+    if (isSubmitting) return;
 
     const data = new FormData(event.currentTarget);
     const values = Object.fromEntries(
@@ -96,27 +101,24 @@ export default function RestaurantReservation({
       return;
     }
 
-    const message = [
-      t("message.greeting", { restaurant: restaurantName }),
-      t("message.customer", { name: values.name, phone: values.phone }),
-      t("message.schedule", {
-        date: format.dateTime(new Date(`${values.date}T00:00:00Z`), {
-          dateStyle: "long",
-          timeZone: "UTC",
-        }),
-        time: values.time,
-        guests: values.guests,
-      }),
-      values.note && t("message.note", { note: values.note }),
-    ]
-      .filter(Boolean)
-      .join("\n");
+    setIsSubmitting(true);
 
-    window.open(
-      buildWhatsAppHref(whatsapp, message),
-      "_blank",
-      "noopener,noreferrer",
-    );
+    try {
+      const reservation = await createReservation({
+        restaurantId,
+        customerName: values.name,
+        customerPhone: values.phone,
+        reservationDate: values.date,
+        reservationTime: values.time,
+        guestCount: Number(values.guests),
+        specialRequest: values.note || null,
+      });
+
+      router.push(`/reservations/${reservation.id}`);
+    } catch {
+      setFieldError("form", t("errors.form"));
+      setIsSubmitting(false);
+    }
   }
 
   const renderField = ({ name, type, icon, autoComplete }: FieldConfig) => (
@@ -158,9 +160,20 @@ export default function RestaurantReservation({
         />
       </div>
 
+      {errors.form && (
+        <p role="alert" className="text-sm font-medium text-danger">
+          {errors.form}
+        </p>
+      )}
+
       <div className="flex flex-col gap-3">
-        <Button type="submit" variant="accent" className="w-full">
-          <FaWhatsapp size={18} aria-hidden />
+        <Button
+          type="submit"
+          variant="accent"
+          disabled={isSubmitting}
+          className="w-full"
+        >
+          <FiCalendar size={18} aria-hidden />
           {t("submit")}
         </Button>
         <p className="text-center text-xs leading-relaxed text-muted">

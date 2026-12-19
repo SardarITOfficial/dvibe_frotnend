@@ -2,7 +2,7 @@
   "Reservation": {
     "eyebrow": "Table reservation",
     "title": "Reserve a table at {restaurant}",
-    "description": "Add your details and send your request directly to the restaurant on WhatsApp.",
+    "description": "Add your details and send your request to the restaurant. They will confirm it for you.",
     "back": "Back to {restaurant}",
     "reservationTitle": "Reservation details",
     "contactTitle": "Your details",
@@ -20,15 +20,29 @@
       "guests": "Enter a valid number of guests (1 to 20).",
       "name": "Enter your full name.",
       "phone": "Enter a valid phone number.",
-      "note": "Keep your request under 300 characters."
+      "note": "Keep your request under 300 characters.",
+      "form": "We could not send your reservation. Please try again."
     },
-    "submit": "Request on WhatsApp",
-    "direct": "Your request opens in WhatsApp. The restaurant confirms availability directly.",
-    "message": {
-      "greeting": "Hello! I would like to reserve a table at {restaurant}.",
-      "customer": "Name: {name} · Phone: {phone}",
-      "schedule": "Date: {date} · Time: {time} · Guests: {guests}",
-      "note": "Special request: {note}"
+    "submit": "Request reservation",
+    "direct": "The restaurant confirms your request. You can follow its status on the next page.",
+    "tracking": {
+      "eyebrow": "Your reservation",
+      "title": "Reservation request",
+      "subtitle": "Sent on {date}",
+      "loading": "Loading your reservation...",
+      "loadFailed": "We could not load this reservation.",
+      "status": {
+        "PENDING": "Waiting for confirmation",
+        "CONFIRMED": "Confirmed",
+        "REJECTED": "Declined",
+        "CANCELLED": "Cancelled",
+        "COMPLETED": "Completed"
+      },
+      "contact": {
+        "cta": "Contact the restaurant",
+        "message": "Hello! I have a question about my table reservation on {date} at {time}."
+      },
+      "keepLink": "Keep this page's link to check your reservation status later."
     }
   }
 }

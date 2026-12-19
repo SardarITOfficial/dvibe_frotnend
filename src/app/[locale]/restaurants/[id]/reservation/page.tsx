@@ -58,10 +58,7 @@ export default async function RestaurantReservationPage({
         </header>
 
         <div className="rounded-2xl border border-border bg-background p-5 shadow-md sm:p-6">
-          <RestaurantReservation
-            restaurantName={restaurant.name}
-            whatsapp={menu.whatsapp}
-          />
+          <RestaurantReservation restaurantId={menu.restaurantId} />
         </div>
       </div>
     </main>

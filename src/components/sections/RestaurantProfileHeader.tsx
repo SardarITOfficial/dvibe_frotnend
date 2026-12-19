@@ -89,7 +89,7 @@ export default function RestaurantProfileHeader({
                       {name}
                     </h1>
                     <p className="text-sm text-subtle sm:text-base">
-                      {tRestaurants(`items.${id}`)}
+                      {subtitle}
                     </p>
                   </div>
 

@@ -17,10 +17,7 @@ export default function RestaurantProfile({
 }: RestaurantProfileProps) {
   return (
     <>
-      <RestaurantProfileHeader
-        restaurant={restaurant}
-        whatsapp={menu.whatsapp}
-      />
+      <RestaurantProfileHeader restaurant={restaurant} />
       <RestaurantMenuSection menu={menu} />
       <RestaurantEvents restaurantId={menu.restaurantId} />
       <RestaurantReviews restaurantId={menu.restaurantId} />

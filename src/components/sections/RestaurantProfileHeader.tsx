@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { useFormatter, useTranslations } from "next-intl";
-import { FaWhatsapp } from "react-icons/fa";
+import { useFormatter, useLocale, useTranslations } from "next-intl";
 import {
   FiCalendar,
   FiClock,
@@ -13,12 +12,12 @@ import {
 import RestaurantLogo from "@/components/sections/RestaurantLogo";
 import RestaurantOpenStatus from "@/components/sections/RestaurantOpenStatus";
 import { Button } from "@/components/ui/Button";
+import { getLocalizedPath } from "@/lib/i18n/paths";
 import type { RestaurantItem, RestaurantService } from "@/mocks/restaurants";
-import { buildWhatsAppHref } from "@/utils/whatsapp";
 import { buildMapsHref } from "@/utils/restaurant";
+
 type RestaurantProfileHeaderProps = {
   restaurant: RestaurantItem;
-  whatsapp: string;
 };
 
 const SERVICE_ICONS = {
@@ -42,11 +41,11 @@ export default function RestaurantProfileHeader({
     cuisines,
     description,
   },
-  whatsapp,
 }: RestaurantProfileHeaderProps) {
   const t = useTranslations("RestaurantProfile");
   const tRestaurants = useTranslations("Restaurants");
   const format = useFormatter();
+  const locale = useLocale();
   const subtitle =
     description === undefined
       ? tRestaurants(`items.${id}`)
@@ -55,10 +54,7 @@ export default function RestaurantProfileHeader({
     description === undefined
       ? tRestaurants(`descriptions.${id}`)
       : description;
-  const reserveHref = buildWhatsAppHref(
-    whatsapp,
-    t("reserve.message", { restaurant: name }),
-  );
+  const reserveHref = getLocalizedPath(locale, `/restaurants/${id}/reservation`);
 
   return (
     <>
@@ -118,12 +114,10 @@ export default function RestaurantProfileHeader({
                 <Button
                   variant="accent"
                   href={reserveHref}
-                  target="_blank"
-                  rel="noopener noreferrer"
                   aria-label={t("reserve.label", { restaurant: name })}
                   className="w-full lg:w-auto"
                 >
-                  <FaWhatsapp size={18} aria-hidden />
+                  <FiCalendar size={18} aria-hidden />
                   {t("reserve.cta")}
                 </Button>
               )}

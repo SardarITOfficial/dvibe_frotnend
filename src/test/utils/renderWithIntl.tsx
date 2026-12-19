@@ -12,6 +12,7 @@ import auth from "@/messages/en/auth.json";
 import taxi from "@/messages/en/taxi.json";
 import beaches from "@/messages/en/beaches.json";
 import partner from "@/messages/en/partner.json";
+import reservation from "@/messages/en/reservation.json";
 const messages = {
   ...common,
   ...home,
@@ -23,7 +24,8 @@ const messages = {
   ...status,
   ...auth,
   ...taxi,
-  ...partner
+  ...partner,
+  ...reservation,
 };
 
 export function renderWithIntl(ui: ReactElement) {

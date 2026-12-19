@@ -66,4 +66,29 @@ describe("LoginForm", () => {
 
     expect(password).toHaveAttribute("type", "text");
   });
+  it("should go to the requested page after login", async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(login).mockResolvedValue(undefined);
+    renderWithIntl(<LoginForm next="/restaurants/r1/reservation" />);
+
+    await user.type(screen.getByLabelText(t.fields.email), "ana@example.com");
+    await user.type(screen.getByLabelText(t.fields.password), "Password123!");
+    await user.click(screen.getByRole("button", { name: t.login.submit }));
+
+    expect(push).toHaveBeenCalledWith("/restaurants/r1/reservation");
+  });
+
+  it("should ignore an external next path", async () => {
+    const user = userEvent.setup();
+
+    vi.mocked(login).mockResolvedValue(undefined);
+    renderWithIntl(<LoginForm next="https://evil.com" />);
+
+    await user.type(screen.getByLabelText(t.fields.email), "ana@example.com");
+    await user.type(screen.getByLabelText(t.fields.password), "Password123!");
+    await user.click(screen.getByRole("button", { name: t.login.submit }));
+
+    expect(push).toHaveBeenCalledWith("/");
+  });
 });

@@ -3,7 +3,7 @@
 import { useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
 import { FiLock, FiMail, FiPhone, FiUser } from "react-icons/fi";
-
+import { buildLoginHref } from "@/utils/redirect";
 import FormField from "@/components/common/FormField";
 import { Button } from "@/components/ui/Button";
 import { useFormErrors } from "@/hooks/useFormErrors";
@@ -12,7 +12,9 @@ import { useRouter } from "@/lib/i18n/navigation";
 import { getInvalidFields } from "@/utils/validation";
 import { signupSchema } from "@/validations";
 
-export default function SignupForm() {
+type SignupFormProps = { next?: string };
+
+export default function SignupForm({ next }: SignupFormProps) {
   const t = useTranslations("Auth");
   const router = useRouter();
   const { errors, setMultipleErrors, setFieldError, clearError } =
@@ -58,7 +60,7 @@ export default function SignupForm() {
         phone: values.phone,
         password: values.password,
       });
-      router.push("/login");
+      router.push(buildLoginHref(next));
     } catch (error) {
       const isTaken = error instanceof AuthError && error.code === "email-taken";
 

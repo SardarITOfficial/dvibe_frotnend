@@ -18,7 +18,8 @@ import { createReservation } from "@/lib/api/reservations";
 import { useRouter } from "@/lib/i18n/navigation";
 import { getInvalidFields } from "@/utils/validation";
 import { reservationSchema } from "@/validations";
-
+import { ApiError } from "@/lib/api/partnerClient";
+import { buildLoginHref } from "@/utils/redirect";
 type RestaurantReservationProps = {
   restaurantId: string;
 };
@@ -115,7 +116,14 @@ export default function RestaurantReservation({
       });
 
       router.push(`/reservations/${reservation.id}`);
-    } catch {
+    } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        router.push(
+          buildLoginHref(`/restaurants/${restaurantId}/reservation`),
+        );
+        return;
+      }
+
       setFieldError("form", t("errors.form"));
       setIsSubmitting(false);
     }

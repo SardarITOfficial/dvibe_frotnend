@@ -11,8 +11,10 @@ import { AuthError, login } from "@/lib/api/auth";
 import { useRouter } from "@/lib/i18n/navigation";
 import { getInvalidFields } from "@/utils/validation";
 import { loginSchema } from "@/validations";
+import { getSafeNextPath } from "@/utils/redirect";
+type LoginFormProps = { next?: string };
 
-export default function LoginForm() {
+export default function LoginForm({ next }: LoginFormProps) {
   const t = useTranslations("Auth");
   const router = useRouter();
   const { errors, setMultipleErrors, setFieldError, clearError } =
@@ -50,7 +52,7 @@ export default function LoginForm() {
 
     try {
       await login(values);
-      router.push("/");
+      router.push(getSafeNextPath(next));
     } catch (error) {
       const isInvalid =
         error instanceof AuthError && error.code === "invalid-credentials";

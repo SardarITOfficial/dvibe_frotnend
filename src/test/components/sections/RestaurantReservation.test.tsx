@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import { screen } from "@testing-library/react";
 import userEvent from "@testing-library/user-event";
-
+import { ApiError } from "@/lib/api/partnerClient";
 import RestaurantReservation from "@/components/sections/RestaurantReservation";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
 import { getTodayDateString } from "@/utils/taxi";
@@ -89,5 +89,18 @@ describe("RestaurantReservation", () => {
     expect(await screen.findByText(t.errors.form)).toBeInTheDocument();
     expect(push).not.toHaveBeenCalled();
     expect(screen.getByRole("button", { name: t.submit })).toBeEnabled();
+  });
+  it("should send the user to login when the session has expired", async () => {
+    const user = userEvent.setup();
+    createReservation.mockRejectedValue(new ApiError(401, "Unauthorized"));
+
+    renderWithIntl(<RestaurantReservation restaurantId="r1" />);
+    await fillForm(user);
+    await user.click(screen.getByRole("button", { name: t.submit }));
+
+    expect(push).toHaveBeenCalledWith(
+      "/login?next=%2Frestaurants%2Fr1%2Freservation",
+    );
+    expect(screen.queryByText(t.errors.form)).not.toBeInTheDocument();
   });
 });

@@ -5,7 +5,10 @@ import AuthCard from "@/components/sections/AuthCard";
 import LoginForm from "@/components/sections/LoginForm";
 import { buildMetadata } from "@/lib/i18n/metadata";
 
-type LoginPageProps = Readonly<{ params: Promise<{ locale: string }> }>;
+type LoginPageProps = Readonly<{
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{ next?: string }>;
+}>;
 
 export async function generateMetadata({
   params,
@@ -15,14 +18,18 @@ export async function generateMetadata({
   return buildMetadata({ locale, path: "/login" });
 }
 
-export default async function LoginPage({ params }: LoginPageProps) {
+export default async function LoginPage({
+  params,
+  searchParams,
+}: LoginPageProps) {
   const { locale } = await params;
+  const { next } = await searchParams;
   setRequestLocale(locale);
 
   return (
     <main>
       <AuthCard mode="login">
-        <LoginForm />
+        <LoginForm next={next} />
       </AuthCard>
     </main>
   );

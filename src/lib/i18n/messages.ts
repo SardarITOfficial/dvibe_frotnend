@@ -5,6 +5,7 @@ const MESSAGE_FILES = [
   "home",
   "restaurantProfile",
   "cart",
+  "reservation",
   "sunsetSpots",
   "beaches",
   "tours",

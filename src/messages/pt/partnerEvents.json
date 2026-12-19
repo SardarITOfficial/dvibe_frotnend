@@ -46,7 +46,9 @@
       "title": "Introduza o título do evento.",
       "eventDate": "Escolha a data do evento.",
       "startTime": "Escolha a hora de início.",
-      "capacity": "A capacidade deve ser um número inteiro igual ou superior a 1."
-    }
+      "capacity": "A capacidade deve ser um número inteiro igual ou superior a 1.",
+      "eventDatePast": "A data do evento não pode estar no passado."
+    },
+    "repost": "Republicar"
   }
 }

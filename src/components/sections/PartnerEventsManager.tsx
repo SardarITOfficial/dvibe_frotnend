@@ -19,9 +19,12 @@ import {
   updatePartnerEvent,
 } from "@/lib/api/partnerEvents";
 import type { PartnerEvent } from "@/types";
-import { VIBE_DATE_FORMAT, parseVibeDate } from "@/utils/vibe";
+import { VIBE_DATE_FORMAT, isPastVibeDate, parseVibeDate } from "@/utils/vibe";
 
-type EditorState = { partnerEvent: PartnerEvent | null } | null;
+type EditorState = {
+  partnerEvent: PartnerEvent | null;
+  isRepost?: boolean;
+} | null;
 
 const HEAD_CELL_CLASSES = "px-5 py-3 font-medium";
 
@@ -183,22 +186,36 @@ export default function PartnerEventsManager() {
                     </td>
                     <td className="w-full md:table-cell md:w-auto md:px-5 md:py-4">
                       <div className="flex flex-wrap gap-2 md:justify-end">
-                        <Button
-                          type="button"
-                          variant={
-                            partnerEvent.status === "PUBLISHED"
-                              ? "soft"
-                              : "accent"
-                          }
-                          size="sm"
-                          onClick={() => handleTogglePublish(partnerEvent)}
-                        >
-                          {t(
-                            partnerEvent.status === "PUBLISHED"
-                              ? "unpublish"
-                              : "publish",
-                          )}
-                        </Button>
+                        {partnerEvent.status !== "PUBLISHED" &&
+                        isPastVibeDate(partnerEvent.eventDate) ? (
+                          <Button
+                            type="button"
+                            variant="accent"
+                            size="sm"
+                            onClick={() =>
+                              setEditor({ partnerEvent, isRepost: true })
+                            }
+                          >
+                            {t("repost")}
+                          </Button>
+                        ) : (
+                          <Button
+                            type="button"
+                            variant={
+                              partnerEvent.status === "PUBLISHED"
+                                ? "soft"
+                                : "accent"
+                            }
+                            size="sm"
+                            onClick={() => handleTogglePublish(partnerEvent)}
+                          >
+                            {t(
+                              partnerEvent.status === "PUBLISHED"
+                                ? "unpublish"
+                                : "publish",
+                            )}
+                          </Button>
+                        )}
                         <Button
                           type="button"
                           variant="soft"
@@ -228,13 +245,18 @@ export default function PartnerEventsManager() {
       <Modal
         size="xl"
         isOpen={editor !== null}
-        title={editor?.partnerEvent ? t("editTitle") : t("addTitle")}
+        title={
+          editor?.partnerEvent && !editor.isRepost
+            ? t("editTitle")
+            : t("addTitle")
+        }
         closeLabel={t("close")}
         onClose={() => setEditor(null)}
       >
         {editor && (
           <PartnerEventForm
             partnerEvent={editor.partnerEvent}
+            isRepost={editor.isRepost ?? false}
             onSaved={handleSaved}
             onCancel={() => setEditor(null)}
           />

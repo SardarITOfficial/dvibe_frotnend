@@ -46,13 +46,15 @@
       "title": "Enter the event title.",
       "eventDate": "Choose the event date.",
       "startTime": "Choose the start time.",
-      "capacity": "Capacity must be a whole number of 1 or more."
+      "capacity": "Capacity must be a whole number of 1 or more.",
+      "eventDatePast": "The event date cannot be in the past."
     },
     "image": {
       "upload": "Upload image",
       "uploading": "Uploading...",
       "tooLarge": "Image is too large (max 5 MB).",
       "uploadFailed": "Could not upload the image. Try again."
-    }
+    },
+    "repost": "Repost"
   }
 }

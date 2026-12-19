@@ -1,19 +1,15 @@
 import {
   FiCalendar,
-  FiCamera,
   FiClipboard,
   FiFileText,
   FiGrid,
   FiHome,
   FiImage,
-  FiLayout,
   FiList,
   FiMusic,
   FiSettings,
   FiShoppingBag,
-  FiSliders,
   FiStar,
-  FiTag,
 } from "react-icons/fi";
 
 import type {
@@ -93,29 +89,11 @@ export const PARTNER_SIDEBAR_ITEMS: PartnerSidebarItem[] = [
     icon: FiClipboard,
     children: [menuItem, categoriesItem],
   },
-  {
-    key: "modifiers",
-    href: "/partner/restaurant/modifiers",
-    icon: FiSliders,
-    isComingSoon: true,
-  },
-  {
-    key: "moments",
-    href: "/partner/restaurant/moments",
-    icon: FiCamera,
-    isComingSoon: true,
-  },
   ordersItem,
   {
     key: "invoicing",
     href: "/partner/restaurant/invoicing",
     icon: FiFileText,
-  },
-  {
-    key: "tables",
-    href: "/partner/restaurant/tables",
-    icon: FiLayout,
-    isComingSoon: true,
   },
   reservationsItem,
   {
@@ -124,12 +102,6 @@ export const PARTNER_SIDEBAR_ITEMS: PartnerSidebarItem[] = [
     icon: FiStar,
   },
   eventsItem,
-  {
-    key: "promotions",
-    href: "/partner/restaurant/promotions",
-    icon: FiTag,
-    isComingSoon: true,
-  },
   {
     key: "settings",
     href: "/partner/restaurant/settings",

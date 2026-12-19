@@ -10,14 +10,32 @@ const PARTNER_AREA = new RegExp(`^/(${LOCALES})/partner(/|$)`);
 const PARTNER_LOGIN = new RegExp(`^/(${LOCALES})/partner/login/?$`);
 const ADMIN_AREA = new RegExp(`^/(${LOCALES})/admin(/|$)`);
 const ADMIN_LOGIN = new RegExp(`^/(${LOCALES})/admin/login/?$`);
-const RESERVATION_PAGE = new RegExp(
-  `^/(${LOCALES})(/restaurants/[^/]+/reservation)/?$`,
-);
 
 const GUARDED_AREAS = [
   { area: PARTNER_AREA, login: PARTNER_LOGIN, loginPath: "partner/login" },
   { area: ADMIN_AREA, login: ADMIN_LOGIN, loginPath: "admin/login" },
 ];
+
+const LOGIN_REQUIRED_PAGES = [
+  new RegExp(`^/(${LOCALES})(/restaurants/[^/]+/reservation)/?$`),
+  new RegExp(`^/(${LOCALES})(/cart)/?$`),
+];
+
+function getLoginRedirect(pathname: string, requestUrl: string) {
+  for (const page of LOGIN_REQUIRED_PAGES) {
+    const match = page.exec(pathname);
+
+    if (match) {
+      const [, locale, path] = match;
+      const loginUrl = new URL(`/${locale}/login`, requestUrl);
+      loginUrl.searchParams.set("next", path);
+
+      return loginUrl;
+    }
+  }
+
+  return null;
+}
 
 export function proxy(request: NextRequest) {
   const { pathname } = request.nextUrl;
@@ -33,14 +51,10 @@ export function proxy(request: NextRequest) {
     );
   }
 
-  const reservation = RESERVATION_PAGE.exec(pathname);
+  if (!hasToken) {
+    const loginUrl = getLoginRedirect(pathname, request.url);
 
-  if (reservation && !hasToken) {
-    const [, locale, path] = reservation;
-    const loginUrl = new URL(`/${locale}/login`, request.url);
-    loginUrl.searchParams.set("next", path);
-
-    return NextResponse.redirect(loginUrl);
+    if (loginUrl) return NextResponse.redirect(loginUrl);
   }
 
   return handleI18nRouting(request);

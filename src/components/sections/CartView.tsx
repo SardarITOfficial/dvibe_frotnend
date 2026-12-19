@@ -28,7 +28,7 @@ import { Link, useRouter } from "@/lib/i18n/navigation";
 import type { OrderType, PaymentMethod, RestaurantMenu } from "@/types";
 import { buildOrderNotes, getCartTotal, getPricedLines } from "@/utils/cart";
 import { isOrderFieldValid } from "@/validations/order.schema";
-
+import { buildLoginHref } from "@/utils/redirect";
 type LoadedCart = { menu: RestaurantMenu; restaurantName: string };
 
 type CartFieldProps = {
@@ -255,6 +255,11 @@ export default function CartView() {
       router.push(`/orders/${order.id}`);
       clear();
     } catch (error) {
+      if (error instanceof ApiError && error.status === 401) {
+        router.push(buildLoginHref("/cart"));
+        return;
+      }
+
       setFieldError(
         "form",
         t(

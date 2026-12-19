@@ -1,4 +1,5 @@
 import { getLocale, getTranslations } from "next-intl/server";
+import { FaQuoteLeft } from "react-icons/fa";
 
 import { getRestaurantReviews } from "@/lib/api/reviews";
 
@@ -40,34 +41,43 @@ export default async function RestaurantReviews({
           </p>
         </div>
 
-        <ul className="grid gap-3">
+        <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
           {data.reviews.map((review) => (
             <li
               key={review.id}
-              className="flex flex-col gap-1.5 rounded-2xl border border-border bg-background p-4 shadow-sm"
+              className="relative flex h-full flex-col items-center gap-4 rounded-xl border border-border bg-background p-5 pt-10 text-center shadow-sm"
             >
-              <div className="flex items-center justify-between gap-3">
-                <p className="truncate font-semibold text-charcoal">
-                  {review.customerName}
-                </p>
-                <time
-                  dateTime={review.createdAt}
-                  className="shrink-0 text-sm text-muted"
-                >
-                  {dateFormat.format(new Date(review.createdAt))}
-                </time>
-              </div>
-              <p
-                role="img"
-                aria-label={t("reviewsStarLabel", { count: review.rating })}
-                className="text-accent"
-              >
-                {"★".repeat(review.rating)}
-                {"☆".repeat(MAX_RATING - review.rating)}
-              </p>
+              <FaQuoteLeft
+                aria-hidden
+                size={20}
+                className="absolute left-4 top-4 text-accent/20"
+              />
               {review.comment && (
-                <p className="text-sm text-ink">{review.comment}</p>
+                <p className="flex-1 text-sm leading-relaxed text-muted">
+                  {review.comment}
+                </p>
               )}
+              <div className="mt-auto flex w-full flex-col items-center gap-2">
+                <p
+                  role="img"
+                  aria-label={t("reviewsStarLabel", { count: review.rating })}
+                  className="text-sun"
+                >
+                  {"★".repeat(review.rating)}
+                  {"☆".repeat(MAX_RATING - review.rating)}
+                </p>
+                <div className="flex w-full flex-col gap-0.5">
+                  <p className="w-full truncate text-xs font-bold uppercase tracking-wide text-charcoal">
+                    {review.customerName}
+                  </p>
+                  <time
+                    dateTime={review.createdAt}
+                    className="text-xs text-muted"
+                  >
+                    {dateFormat.format(new Date(review.createdAt))}
+                  </time>
+                </div>
+              </div>
             </li>
           ))}
         </ul>

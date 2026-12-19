@@ -15,6 +15,7 @@ import SelectField from "@/components/common/SelectField";
 import { Button } from "@/components/ui/Button";
 import { PARTNER_EVENT_STATUS_IDS } from "@/constants/partnerEvents";
 import { useFormErrors } from "@/hooks/useFormErrors";
+import { isPastVibeDate } from "@/utils/vibe";
 import {
   createPartnerEvent,
   updatePartnerEvent,
@@ -28,12 +29,14 @@ import { partnerEventSchema } from "@/validations/partnerEvent.schema";
 import { uploadPartnerMedia } from "@/lib/api/partnerRestaurant";
 type PartnerEventFormProps = {
   partnerEvent: PartnerEvent | null;
+  isRepost?: boolean;
   onSaved: () => void;
   onCancel: () => void;
 };
 
 export default function PartnerEventForm({
   partnerEvent,
+  isRepost = false,
   onSaved,
   onCancel,
 }: PartnerEventFormProps) {
@@ -77,14 +80,26 @@ export default function PartnerEventForm({
       );
       return;
     }
+    const eventDate = String(data.get("eventDate"));
+    const isDateChanged = isRepost || eventDate !== partnerEvent?.eventDate;
+    const isPublishing =
+      data.get("status") === "PUBLISHED" &&
+      partnerEvent?.status !== "PUBLISHED";
 
+    if ((isDateChanged || isPublishing) && isPastVibeDate(eventDate)) {
+      setFieldError("eventDate", t("errors.eventDatePast"));
+      return;
+    }
     setIsSubmitting(true);
 
     try {
       const payload = buildPartnerEventPayload(data);
 
-      if (partnerEvent) await updatePartnerEvent(partnerEvent.id, payload);
-      else await createPartnerEvent(payload);
+      if (partnerEvent && !isRepost) {
+        await updatePartnerEvent(partnerEvent.id, payload);
+      } else {
+        await createPartnerEvent(payload);
+      }
 
       onSaved();
     } catch (error) {
@@ -135,7 +150,7 @@ export default function PartnerEventForm({
           type="date"
           label={t("fields.eventDate")}
           icon={<FiCalendar size={16} strokeWidth={1.5} />}
-          defaultValue={partnerEvent?.eventDate}
+          defaultValue={isRepost ? "" : partnerEvent?.eventDate}
           error={errors.eventDate}
           onChange={clearFieldError("eventDate")}
         />
@@ -168,7 +183,7 @@ export default function PartnerEventForm({
         <SelectField
           name="status"
           label={t("fields.status")}
-          defaultValue={partnerEvent?.status ?? "DRAFT"}
+          defaultValue={isRepost ? "DRAFT" : (partnerEvent?.status ?? "DRAFT")}
           options={PARTNER_EVENT_STATUS_IDS.map((id) => ({
             value: id,
             label: t(`statuses.${id}`),

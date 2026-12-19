@@ -66,7 +66,12 @@ export function getVibeToday(now: Date = new Date()): string {
     timeZone: "Atlantic/Cape_Verde",
   }).format(now);
 }
-
+export function isPastVibeDate(
+  date: string,
+  today: string = getVibeToday(),
+): boolean {
+  return date < today;
+}
 export function parseVibeDate(date: string): Date {
   return new Date(`${date}T00:00:00Z`);
 }

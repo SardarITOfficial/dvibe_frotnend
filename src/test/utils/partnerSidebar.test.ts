@@ -12,20 +12,16 @@ const allItems: PartnerSidebarItem[] = PARTNER_SIDEBAR_ITEMS.flatMap((item) => [
 ]);
 
 describe("PARTNER_SIDEBAR_ITEMS", () => {
-  it("lists the 13 partner sections in the staging order", () => {
+  it("lists the 9 partner sections in the staging order", () => {
     expect(PARTNER_SIDEBAR_ITEMS.map((item) => item.key)).toEqual([
       "dashboard",
       "restaurant",
       "menuSection",
-      "modifiers",
-      "moments",
       "orders",
       "invoicing",
-      "tables",
       "reservations",
       "notes",
       "events",
-      "promotions",
       "settings",
     ]);
   });

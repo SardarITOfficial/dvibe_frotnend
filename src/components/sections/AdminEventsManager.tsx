@@ -3,7 +3,9 @@
 import { useState } from "react";
 import Image from "next/image";
 import { useLocale, useTranslations } from "next-intl";
-import { FiSearch } from "react-icons/fi";
+import { FiCalendar, FiPlus, FiSearch } from "react-icons/fi";
+
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 
 import AdminEventForm from "@/components/sections/AdminEventForm";
 import { Button } from "@/components/ui/Button";
@@ -85,21 +87,22 @@ export default function AdminEventsManager() {
   );
 
   return (
-    <div className="flex w-full flex-col gap-8">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-ink">{t("events.title")}</h1>
-          <p className="text-muted">{t("events.description")}</p>
-        </div>
-        <Button
-          type="button"
-          variant="accent"
-          size="md"
-          onClick={() => setEditor({ adminEvent: null })}
-        >
-          {t("events.add")}
-        </Button>
-      </div>
+    <div className="flex w-full flex-col gap-6">
+      <PartnerPageHeader
+        icon={FiCalendar}
+        title={t("events.title")}
+        description={t("events.description")}
+        action={
+          <Button
+            type="button"
+            variant="brand"
+            onClick={() => setEditor({ adminEvent: null })}
+          >
+            <FiPlus size={18} aria-hidden />
+            {t("events.add")}
+          </Button>
+        }
+      />
 
       {message && (
         <p role="alert" className="text-sm font-medium text-danger">
@@ -273,7 +276,9 @@ export default function AdminEventsManager() {
       <Modal
         size="xl"
         isOpen={editor !== null}
-        title={editor?.adminEvent ? t("events.editTitle") : t("events.addTitle")}
+        title={
+          editor?.adminEvent ? t("events.editTitle") : t("events.addTitle")
+        }
         closeLabel={t("close")}
         onClose={() => setEditor(null)}
       >

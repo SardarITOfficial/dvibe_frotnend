@@ -2,7 +2,9 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { useTranslations } from "next-intl";
-import { FiSearch } from "react-icons/fi";
+import { FiSearch, FiUsers } from "react-icons/fi";
+
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -61,11 +63,12 @@ export default function AdminUsersManager() {
   const totalPages = list ? Math.max(1, Math.ceil(list.total / PAGE_SIZE)) : 1;
 
   return (
-    <div className="flex w-full flex-col gap-8">
-      <div className="flex flex-col gap-1">
-        <h1 className="text-2xl font-bold text-ink">{t("users.title")}</h1>
-        <p className="text-muted">{t("users.description")}</p>
-      </div>
+    <div className="flex w-full flex-col gap-6">
+      <PartnerPageHeader
+        icon={FiUsers}
+        title={t("users.title")}
+        description={t("users.description")}
+      />
 
       <div className="flex flex-wrap items-center gap-3">
         <form
@@ -134,8 +137,12 @@ export default function AdminUsersManager() {
             <table className="block w-full text-left md:table md:border-collapse">
               <thead className="hidden bg-card text-xs uppercase tracking-wider text-subtle md:table-header-group">
                 <tr>
-                  <th className={HEAD_CELL_CLASSES}>{t("users.columns.user")}</th>
-                  <th className={HEAD_CELL_CLASSES}>{t("users.columns.role")}</th>
+                  <th className={HEAD_CELL_CLASSES}>
+                    {t("users.columns.user")}
+                  </th>
+                  <th className={HEAD_CELL_CLASSES}>
+                    {t("users.columns.role")}
+                  </th>
                   <th className={HEAD_CELL_CLASSES}>
                     {t("users.columns.orders")}
                   </th>
@@ -157,7 +164,9 @@ export default function AdminUsersManager() {
                       <p className="truncate font-semibold text-ink">
                         {user.name}
                       </p>
-                      <p className="truncate text-sm text-muted">{user.email}</p>
+                      <p className="truncate text-sm text-muted">
+                        {user.email}
+                      </p>
                     </td>
                     <td className="md:table-cell md:px-5 md:py-3">
                       <span

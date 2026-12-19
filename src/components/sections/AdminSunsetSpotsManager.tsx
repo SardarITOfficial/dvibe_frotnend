@@ -1,8 +1,12 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import { useTranslations } from "next-intl";
+import { FiPlus, FiSun } from "react-icons/fi";
 
+import PartnerPageHeader from "@/components/common/PartnerPageHeader";
+import PartnerPanel from "@/components/common/PartnerPanel";
 import AdminSunsetSpotForm from "@/components/sections/AdminSunsetSpotForm";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
@@ -13,6 +17,7 @@ import {
   getAdminSunsetSpots,
 } from "@/lib/api/adminSunsetSpots";
 import type { AdminSunsetSpot } from "@/types";
+import { isImageReference } from "@/utils/admin";
 
 type EditorState = { spot: AdminSunsetSpot | null } | null;
 
@@ -56,74 +61,97 @@ export default function AdminSunsetSpotsManager() {
   }
 
   return (
-    <div className="flex max-w-3xl flex-col gap-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <div className="flex flex-col gap-1">
-          <h1 className="text-2xl font-bold text-ink">
-            {t("sunsetSpots.title")}
-          </h1>
-          <p className="text-muted">{t("sunsetSpots.description")}</p>
-        </div>
-        <Button
-          type="button"
-          variant="accent"
-          size="md"
-          onClick={() => setEditor({ spot: null })}
-        >
-          {t("sunsetSpots.add")}
-        </Button>
-      </div>
+    <div className="flex w-full flex-col gap-6">
+      <PartnerPageHeader
+        icon={FiSun}
+        title={t("sunsetSpots.title")}
+        description={t("sunsetSpots.description")}
+        action={
+          <Button
+            type="button"
+            variant="brand"
+            onClick={() => setEditor({ spot: null })}
+          >
+            <FiPlus size={18} aria-hidden />
+            {t("sunsetSpots.add")}
+          </Button>
+        }
+      />
 
-      {message && (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {message}
-        </p>
-      )}
+      <PartnerPanel>
+        {message && (
+          <p role="alert" className="text-sm font-medium text-danger">
+            {message}
+          </p>
+        )}
 
-      {data.length === 0 ? (
-        <p className="text-muted">{t("sunsetSpots.empty")}</p>
-      ) : (
-        <ul className="flex flex-col gap-3">
-          {data.map((spot) => (
-            <li
-              key={spot.id}
-              className="flex flex-wrap items-center justify-between gap-3 rounded-2xl bg-background p-4 shadow-md"
-            >
-              <div className="flex min-w-0 flex-col gap-1">
-                <p className="truncate font-semibold text-ink">{spot.name}</p>
-                <p className="text-sm text-muted">
-                  {spot.location}
-                  {" · "}
-                  {spot.bestTime}
-                </p>
-                <p
-                  className={`text-xs font-semibold ${ADMIN_STATUS_CLASSES[spot.status]}`}
-                >
-                  {t(`statuses.${spot.status}`)}
-                </p>
-              </div>
-              <div className="flex gap-2">
-                <Button
-                  type="button"
-                  variant="soft"
-                  size="sm"
-                  onClick={() => setEditor({ spot })}
-                >
-                  {t("edit")}
-                </Button>
-                <Button
-                  type="button"
-                  variant="danger"
-                  size="sm"
-                  onClick={() => handleDelete(spot)}
-                >
-                  {t("delete")}
-                </Button>
-              </div>
-            </li>
-          ))}
-        </ul>
-      )}
+        {data.length === 0 ? (
+          <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted">
+            {t("sunsetSpots.empty")}
+          </p>
+        ) : (
+          <ul className="flex flex-col gap-3">
+            {data.map((spot) => (
+              <li
+                key={spot.id}
+                className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-border p-4"
+              >
+                <div className="flex min-w-0 items-center gap-3">
+                  {isImageReference(spot.image) ? (
+                    <div className="relative size-14 shrink-0 overflow-hidden rounded-xl">
+                      <Image
+                        src={spot.image}
+                        alt=""
+                        fill
+                        unoptimized
+                        className="object-cover"
+                      />
+                    </div>
+                  ) : (
+                    <div
+                      aria-hidden
+                      className="size-14 shrink-0 rounded-xl bg-accent-soft"
+                    />
+                  )}
+                  <div className="flex min-w-0 flex-col gap-1">
+                    <p className="truncate font-semibold text-ink">
+                      {spot.name}
+                    </p>
+                    <p className="text-sm text-muted">
+                      {spot.location}
+                      {" · "}
+                      {spot.bestTime}
+                    </p>
+                    <p
+                      className={`text-xs font-semibold ${ADMIN_STATUS_CLASSES[spot.status]}`}
+                    >
+                      {t(`statuses.${spot.status}`)}
+                    </p>
+                  </div>
+                </div>
+                <div className="flex gap-2">
+                  <Button
+                    type="button"
+                    variant="soft"
+                    size="sm"
+                    onClick={() => setEditor({ spot })}
+                  >
+                    {t("edit")}
+                  </Button>
+                  <Button
+                    type="button"
+                    variant="danger"
+                    size="sm"
+                    onClick={() => handleDelete(spot)}
+                  >
+                    {t("delete")}
+                  </Button>
+                </div>
+              </li>
+            ))}
+          </ul>
+        )}
+      </PartnerPanel>
 
       <Modal
         isOpen={editor !== null}

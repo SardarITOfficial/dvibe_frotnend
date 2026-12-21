@@ -71,7 +71,8 @@
       "password": "Enter your password.",
       "invalidCredentials": "Incorrect email or password.",
       "forbidden": "This account does not have partner access.",
-      "generic": "Something went wrong. Please try again."
+      "generic": "Something went wrong. Please try again.",
+      "notPartner": "This account is not a partner account."
     },
     "dashboard": {
       "title": "Dashboard",

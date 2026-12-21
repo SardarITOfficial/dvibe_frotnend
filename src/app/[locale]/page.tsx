@@ -35,8 +35,8 @@ export default async function Home({ params }: HomeProps) {
 
   const today = getVibeToday();
   const [todayEvents, weekendEvents, restaurants] = await Promise.all([
-    getConfirmedEvents("mindelo", "today", today),
-    getConfirmedEvents("mindelo", "weekend", today),
+    getConfirmedEvents("mindelo", "today", today).catch(() => []),
+    getConfirmedEvents("mindelo", "weekend", today).catch(() => []),
     getRestaurants().catch(() => []),
   ]);
 

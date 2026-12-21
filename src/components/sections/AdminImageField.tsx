@@ -21,6 +21,7 @@ type ImageFieldLabels = {
 };
 
 type AdminImageFieldProps = {
+  name?: string;
   defaultValue?: string | null;
   error?: string;
   onChange: () => void;
@@ -29,6 +30,7 @@ type AdminImageFieldProps = {
 };
 
 export default function AdminImageField({
+  name = "image",
   defaultValue,
   error,
   onChange,
@@ -80,12 +82,15 @@ export default function AdminImageField({
 
   return (
     <div className="flex flex-col gap-1.5">
-      <label htmlFor="field-image" className="text-sm font-medium text-charcoal">
+      <label
+        htmlFor={`field-${name}`}
+        className="text-sm font-medium text-charcoal"
+      >
         {text.label}
       </label>
       <Input
-        id="field-image"
-        name="image"
+        id={`field-${name}`}
+        name={name}
         variant="bare"
         icon={<FiImage size={16} strokeWidth={1.5} />}
         wrapperClassName={[

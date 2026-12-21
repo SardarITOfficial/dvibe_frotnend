@@ -49,7 +49,8 @@
       "password": "Geben Sie Ihr Passwort ein.",
       "invalidCredentials": "E-Mail oder Passwort ist falsch.",
       "forbidden": "Dieses Konto hat keinen Partnerzugang.",
-      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut."
+      "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+      "notPartner": "Dieses Konto ist kein Partnerkonto."
     },
     "dashboard": {
       "title": "Übersicht",

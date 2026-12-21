@@ -31,7 +31,7 @@ export const FERRY_CONFIG = {
     ] satisfies FerryRoute[],
   },
   after: {
-    href: "/explore",
+    href: "/taxi",
     items: ["restaurants", "transport-car-rental", "local-experiences"],
   },
 };

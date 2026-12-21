@@ -175,7 +175,9 @@
         "week": "Cette semaine",
         "upcoming": "À venir",
         "fromToday": "À partir d'aujourd'hui"
-      }
+      },
+      "emptyTitle": "Aucun événement pour le moment",
+      "viewAll": "Voir tous les événements"
     },
     "card": {
       "takeMeThere": "Emmenez-moi là-bas"
@@ -290,6 +292,21 @@
         "restaurants": "Restaurants",
         "transport-car-rental": "Transport et location de voitures",
         "local-experiences": "Expériences locales"
+      }
+    },
+    "page": {
+      "title": "Ferries de São Vicente",
+      "note": "Horaires prévus. Vérifiez auprès de l'opérateur.",
+      "taxiLink": "Voir les prix des taxis et transferts",
+      "departures": "Départs",
+      "arrivals": "Arrivées",
+      "daily": "Tous les jours",
+      "empty": "Aucune traversée indiquée.",
+      "lastUpdated": "Mis à jour le {date}",
+      "statuses": {
+        "ON_SCHEDULE": "À l'heure",
+        "DELAYED": "Retardé",
+        "CANCELLED": "Annulé"
       }
     }
   },

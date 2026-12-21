@@ -175,7 +175,9 @@
         "week": "Denne uken",
         "upcoming": "Kommende",
         "fromToday": "Fra i dag"
-      }
+      },
+      "emptyTitle": "Ingen arrangementer ennå",
+      "viewAll": "Se alle arrangementer"
     },
     "card": {
       "takeMeThere": "Ta meg dit"
@@ -290,6 +292,21 @@
         "restaurants": "Restauranter",
         "transport-car-rental": "Transport og bilutleie",
         "local-experiences": "Lokale opplevelser"
+      }
+    },
+    "page": {
+      "title": "Ferger São Vicente",
+      "note": "Rutetider. Sjekk med operatøren.",
+      "taxiLink": "Se priser for taxi og transport",
+      "departures": "Avganger",
+      "arrivals": "Ankomster",
+      "daily": "Daglig",
+      "empty": "Ingen avganger oppført.",
+      "lastUpdated": "Sist oppdatert {date}",
+      "statuses": {
+        "ON_SCHEDULE": "I rute",
+        "DELAYED": "Forsinket",
+        "CANCELLED": "Innstilt"
       }
     }
   },

@@ -9,7 +9,11 @@ const imageSchema = () =>
   yup
     .string()
     .trim()
-    .test("image-reference", "image", (value) => !value || isImageReference(value));
+    .test(
+      "image-reference",
+      "image",
+      (value) => !value || isImageReference(value),
+    );
 
 const rowsHave =
   (keys: readonly string[]) =>
@@ -48,11 +52,15 @@ export const adminEventSchema = yup.object({
     }),
   venueMapUrl: yup.string().nullable().url(),
   bookingWhatsapp: yup.string().nullable().matches(WHATSAPP_PATTERN),
-  tickets: yup.array().test("rows-complete", "tickets", rowsHave(["name", "price"])),
+  tickets: yup
+    .array()
+    .test("rows-complete", "tickets", rowsHave(["name", "price"])),
   highlights: yup
     .array()
     .test("rows-complete", "highlights", rowsHave(["title", "description"])),
-  policy: yup.array().test("rows-complete", "policy", rowsHave(["title", "text"])),
+  policy: yup
+    .array()
+    .test("rows-complete", "policy", rowsHave(["title", "text"])),
 });
 
 export const adminSunsetSpotSchema = yup.object({
@@ -62,4 +70,24 @@ export const adminSunsetSpotSchema = yup.object({
   image: imageSchema().required(),
   mapUrl: yup.string().trim().url().required(),
   sortOrder: yup.number().integer().min(0).required(),
+});
+
+export const adminBeachSchema = yup.object({
+  name: yup.string().trim().required(),
+  location: yup.string().trim().required(),
+  image: imageSchema().required(),
+  mapUrl: yup.string().trim().url().required(),
+  sortOrder: yup.number().integer().min(0).required(),
+});
+
+export const adminRestaurantSchema = yup.object({
+  name: yup.string().trim().required(),
+  address: yup.string().trim().required(),
+  phone: yup.string().trim().required(),
+  whatsappNumber: yup
+    .string()
+    .trim()
+    .matches(/^\+?[\d\s()-]{7,20}$/, { excludeEmptyString: true }),
+  logo: imageSchema(),
+  coverImage: imageSchema(),
 });

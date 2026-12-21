@@ -5,13 +5,14 @@ import { useTranslations } from "next-intl";
 import { FiSearch, FiUsers } from "react-icons/fi";
 
 import PartnerPageHeader from "@/components/common/PartnerPageHeader";
-
+import AdminUserDetails from "@/components/sections/AdminUserDetails";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
+import { Modal } from "@/components/ui/Modal";
 import { Select } from "@/components/ui/Select";
 import { ADMIN_ROLE_CLASSES, USER_ROLE_IDS } from "@/constants/admin";
 import { getAdminUsers } from "@/lib/api/adminUsers";
-import type { AdminUserList, AdminUserRole } from "@/types";
+import type { AdminUser, AdminUserList, AdminUserRole } from "@/types";
 
 const PAGE_SIZE = 20;
 const HEAD_CELL_CLASSES = "px-5 py-3 font-medium";
@@ -27,6 +28,7 @@ export default function AdminUsersManager() {
   const [page, setPage] = useState(1);
   const [attempt, setAttempt] = useState(0);
   const [result, setResult] = useState<Result | null>(null);
+  const [selected, setSelected] = useState<AdminUser | null>(null);
 
   const key = `${search}|${role}|${page}|${attempt}`;
 
@@ -152,6 +154,9 @@ export default function AdminUsersManager() {
                   <th className={HEAD_CELL_CLASSES}>
                     {t("users.columns.taxiRequests")}
                   </th>
+                  <th className={HEAD_CELL_CLASSES}>
+                    <span className="sr-only">{t("users.view")}</span>
+                  </th>
                 </tr>
               </thead>
               <tbody className="block md:table-row-group">
@@ -174,6 +179,11 @@ export default function AdminUsersManager() {
                       >
                         {t(`users.roles.${user.role}`)}
                       </span>
+                      {user.isBlocked && (
+                        <span className="ml-2 text-xs font-semibold text-danger">
+                          {t("users.blocked")}
+                        </span>
+                      )}
                     </td>
                     <td className="text-sm text-ink md:table-cell md:px-5 md:py-3">
                       <span className={COUNT_LABEL_CLASSES}>
@@ -192,6 +202,16 @@ export default function AdminUsersManager() {
                         {t("users.columns.taxiRequests")}
                       </span>
                       {user.taxiRequests}
+                    </td>
+                    <td className="ml-auto md:table-cell md:px-5 md:py-3 md:text-right">
+                      <Button
+                        type="button"
+                        variant="soft"
+                        size="sm"
+                        onClick={() => setSelected(user)}
+                      >
+                        {t("users.view")}
+                      </Button>
                     </td>
                   </tr>
                 ))}
@@ -228,6 +248,21 @@ export default function AdminUsersManager() {
           )}
         </section>
       )}
+
+      <Modal
+        isOpen={selected !== null}
+        title={selected?.name ?? ""}
+        closeLabel={t("close")}
+        onClose={() => setSelected(null)}
+      >
+        {selected && (
+          <AdminUserDetails
+            key={selected.id}
+            id={selected.id}
+            onUpdated={() => setAttempt((previous) => previous + 1)}
+          />
+        )}
+      </Modal>
     </div>
   );
 }

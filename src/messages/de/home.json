@@ -175,7 +175,9 @@
         "week": "Diese Woche",
         "upcoming": "Demnächst",
         "fromToday": "Ab heute"
-      }
+      },
+      "emptyTitle": "Noch keine Veranstaltungen",
+      "viewAll": "Alle Veranstaltungen ansehen"
     },
     "card": {
       "takeMeThere": "Bring mich hin"
@@ -290,6 +292,21 @@
         "restaurants": "Restaurants",
         "transport-car-rental": "Transport & Mietwagen",
         "local-experiences": "Lokale Erlebnisse"
+      }
+    },
+    "page": {
+      "title": "Fähren São Vicente",
+      "note": "Planmäßige Zeiten. Bitte beim Betreiber prüfen.",
+      "taxiLink": "Taxi- und Transferpreise ansehen",
+      "departures": "Abfahrten",
+      "arrivals": "Ankünfte",
+      "daily": "Täglich",
+      "empty": "Keine Fahrten aufgeführt.",
+      "lastUpdated": "Zuletzt aktualisiert: {date}",
+      "statuses": {
+        "ON_SCHEDULE": "Planmäßig",
+        "DELAYED": "Verspätet",
+        "CANCELLED": "Abgesagt"
       }
     }
   },

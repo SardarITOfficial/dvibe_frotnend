@@ -35,20 +35,68 @@
     "fields": {
       "title": "Título do evento",
       "description": "Descrição",
-      "eventDate": "Data",
+      "eventDate": "Data de início",
       "image": "Imagem do evento (opcional)",
       "startTime": "Hora de início",
       "endTime": "Hora de fim (opcional)",
       "capacity": "Capacidade (opcional)",
-      "status": "Estado"
+      "status": "Estado",
+      "location": "Localização",
+      "category": "Categoria",
+      "city": "Cidade",
+      "endDate": "Data de fim (opcional)",
+      "venueName": "Nome do espaço",
+      "venueAddress": "Morada do espaço",
+      "venueMapUrl": "Link do mapa",
+      "bookingWhatsapp": "Número de WhatsApp para reservas",
+      "ticketName": "Nome do bilhete",
+      "ticketPrice": "Preço",
+      "ticketDescription": "Descrição (opcional)",
+      "itemTitle": "Título",
+      "itemDescription": "Descrição",
+      "policyText": "Texto da regra"
     },
     "errors": {
       "title": "Introduza o título do evento.",
       "eventDate": "Escolha a data do evento.",
       "startTime": "Escolha a hora de início.",
       "capacity": "A capacidade deve ser um número inteiro igual ou superior a 1.",
-      "eventDatePast": "A data do evento não pode estar no passado."
+      "eventDatePast": "A data do evento não pode estar no passado.",
+      "location": "Introduza a localização.",
+      "endDate": "A data de fim não pode ser anterior à data de início.",
+      "endTime": "Introduza uma hora de fim válida.",
+      "image": "Introduza um URL de imagem válido.",
+      "venueMapUrl": "Introduza um link de mapa válido.",
+      "bookingWhatsapp": "Introduza um número de WhatsApp válido.",
+      "tickets": "Cada bilhete precisa de nome e preço.",
+      "highlights": "Cada destaque precisa de título e descrição.",
+      "policy": "Cada regra precisa de título e texto."
     },
-    "repost": "Republicar"
+    "repost": "Republicar",
+    "sections": {
+      "basics": "Informações básicas",
+      "dateTime": "Data e hora",
+      "image": "Imagem",
+      "venue": "Local e reservas",
+      "tickets": "Bilhetes",
+      "highlights": "Destaques",
+      "policy": "Regras",
+      "publishing": "Publicação"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Música ao vivo",
+      "EVENTS": "Eventos",
+      "NIGHTLIFE": "Vida noturna"
+    },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
+    "repeater": {
+      "addTicket": "Adicionar bilhete",
+      "addHighlight": "Adicionar destaque",
+      "addPolicy": "Adicionar regra",
+      "remove": "Remover"
+    }
   }
 }

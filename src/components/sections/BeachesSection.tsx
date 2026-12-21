@@ -1,9 +1,13 @@
 import { useTranslations } from "next-intl";
 
 import BeachCard from "@/components/sections/BeachCard";
-import { BEACHES } from "@/mocks/beaches";
+import type { Beach } from "@/mocks/beaches";
 
-export default function BeachesSection() {
+type BeachesSectionProps = {
+  beaches: Beach[];
+};
+
+export default function BeachesSection({ beaches }: BeachesSectionProps) {
   const t = useTranslations("Beaches");
 
   return (
@@ -20,7 +24,7 @@ export default function BeachesSection() {
         </h2>
 
         <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-          {BEACHES.map((beach) => (
+          {beaches.map((beach) => (
             <li key={beach.id}>
               <BeachCard beach={beach} />
             </li>

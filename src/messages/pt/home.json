@@ -175,7 +175,9 @@
         "week": "Esta semana",
         "upcoming": "Próximos",
         "fromToday": "A partir de hoje"
-      }
+      },
+      "emptyTitle": "Ainda não há eventos",
+      "viewAll": "Ver todos os eventos"
     },
     "details": {
       "back": "Voltar a todas as vibes",
@@ -287,6 +289,21 @@
         "restaurants": "Restaurantes",
         "transport-car-rental": "Transporte e Aluguer de Carros",
         "local-experiences": "Experiências Locais"
+      }
+    },
+    "page": {
+      "title": "Ferries de São Vicente",
+      "note": "Horários previstos. Confirme com o operador.",
+      "taxiLink": "Ver preços de táxi e transfer",
+      "departures": "Partidas",
+      "arrivals": "Chegadas",
+      "daily": "Diário",
+      "empty": "Sem viagens listadas.",
+      "lastUpdated": "Última atualização: {date}",
+      "statuses": {
+        "ON_SCHEDULE": "No horário",
+        "DELAYED": "Atrasado",
+        "CANCELLED": "Cancelado"
       }
     }
   },

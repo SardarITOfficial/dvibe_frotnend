@@ -175,7 +175,9 @@
         "week": "Esta semana",
         "upcoming": "Próximamente",
         "fromToday": "Desde hoy"
-      }
+      },
+      "emptyTitle": "Aún no hay eventos",
+      "viewAll": "Ver todos los eventos"
     },
     "card": {
       "takeMeThere": "Llévame allí"
@@ -290,6 +292,21 @@
         "restaurants": "Restaurantes",
         "transport-car-rental": "Transporte y alquiler de coches",
         "local-experiences": "Experiencias locales"
+      }
+    },
+    "page": {
+      "title": "Ferris de São Vicente",
+      "note": "Horarios previstos. Confirme con el operador.",
+      "taxiLink": "Ver precios de taxi y traslados",
+      "departures": "Salidas",
+      "arrivals": "Llegadas",
+      "daily": "Diario",
+      "empty": "No hay viajes publicados.",
+      "lastUpdated": "Última actualización: {date}",
+      "statuses": {
+        "ON_SCHEDULE": "A tiempo",
+        "DELAYED": "Retrasado",
+        "CANCELLED": "Cancelado"
       }
     }
   },

@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
 
 import { buildPartnerEventPayload } from "@/utils/partnerEvent";
-
+import type { EventRows } from "@/utils/admin";
+const rows: EventRows = { tickets: [], highlights: [], policy: [] };
 function buildForm(values: Record<string, string>) {
   const data = new FormData();
 
@@ -22,15 +23,27 @@ describe("buildPartnerEventPayload", () => {
         capacity: "",
         status: "DRAFT",
       }),
+      rows,
     );
 
     expect(payload).toEqual({
       title: "Live night",
       description: null,
+      location: "",
       eventDate: "2026-12-20",
+      endDate: null,
       startTime: "20:00",
       endTime: null,
       image: null,
+      category: "EVENTS",
+      city: "",
+      venueName: null,
+      venueAddress: null,
+      venueMapUrl: null,
+      bookingWhatsapp: null,
+      tickets: [],
+      highlights: [],
+      policy: [],
       capacity: null,
       status: "DRAFT",
     });
@@ -48,6 +61,7 @@ describe("buildPartnerEventPayload", () => {
         capacity: "",
         status: "DRAFT",
       }),
+      rows,
     );
 
     expect(payload.image).toBe("/uploads/photo.png");
@@ -64,6 +78,7 @@ describe("buildPartnerEventPayload", () => {
         capacity: "40",
         status: "PUBLISHED",
       }),
+      rows,
     );
 
     expect(payload.capacity).toBe(40);

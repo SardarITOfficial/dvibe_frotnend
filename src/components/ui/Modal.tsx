@@ -50,7 +50,10 @@ export function Modal({
     panelRef.current?.focus();
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") onCloseRef.current();
+      if (event.key !== "Escape") return;
+      if (panelRef.current?.querySelector('[role="dialog"]')) return;
+
+      onCloseRef.current();
     }
 
     document.addEventListener("keydown", handleKeyDown);

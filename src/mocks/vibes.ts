@@ -9,17 +9,17 @@ export const VIBES_CONFIG = {
   vibes: [
     {
       id: "live-music",
-      href: "/vibe/live-music",
+      href: "/vibe?category=live-music",
       image: "/image/vibe/live-music.jpg",
     },
     {
       id: "events",
-      href: "/vibe/events",
+      href: "/vibe?category=events",
       image: "/image/vibe/events.png",
     },
     {
       id: "nightlife",
-      href: "/vibe/nightlife",
+      href: "/vibe?category=nightlife",
       image: "/image/vibe/nightlife.jpg",
     },
   ] satisfies VibeItem[],

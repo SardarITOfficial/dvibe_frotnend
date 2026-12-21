@@ -40,7 +40,7 @@ export default async function VibePage({
   const events = await getVibeEvents();
 
   return (
-    <main className="min-h-screen">
+    <main className="flex min-h-screen flex-col">
       <VibeHero />
       <VibeEventsSection
         allEvents={events}

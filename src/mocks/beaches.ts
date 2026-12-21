@@ -5,6 +5,7 @@ export type Beach = {
   highlight: "calm-water" | "family" | "lively" | "windsurf";
   image: string;
   mapUrl: string;
+  description?: string;
 };
 
 export const BEACHES: Beach[] = [

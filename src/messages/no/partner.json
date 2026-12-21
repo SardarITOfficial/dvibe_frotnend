@@ -49,7 +49,8 @@
       "password": "Skriv inn passordet ditt.",
       "invalidCredentials": "Feil e-post eller passord.",
       "forbidden": "Denne kontoen har ikke partnertilgang.",
-      "generic": "Noe gikk galt. Prøv igjen."
+      "generic": "Noe gikk galt. Prøv igjen.",
+      "notPartner": "Denne kontoen er ikke en partnerkonto."
     },
     "dashboard": {
       "title": "Oversikt",

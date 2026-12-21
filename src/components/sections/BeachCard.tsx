@@ -10,9 +10,13 @@ type BeachCardProps = {
 };
 
 export default function BeachCard({
-  beach: { id, name, location, highlight, image, mapUrl },
+  beach: { id, name, description, location, highlight, image, mapUrl },
 }: BeachCardProps) {
   const t = useTranslations("Beaches");
+
+  const translationKey = `descriptions.${id}`;
+  const text =
+    description ?? (t.has(translationKey) ? t(translationKey) : null);
 
   return (
     <article className="group flex h-full flex-col overflow-hidden rounded-xl bg-background shadow-md">
@@ -31,9 +35,9 @@ export default function BeachCard({
           <h3 className="font-hero text-base font-semibold text-charcoal">
             {name}
           </h3>
-          <p className="text-sm leading-relaxed text-muted">
-            {t(`descriptions.${id}`)}
-          </p>
+          {text && (
+            <p className="text-sm leading-relaxed text-muted">{text}</p>
+          )}
         </div>
 
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 text-sm font-medium">

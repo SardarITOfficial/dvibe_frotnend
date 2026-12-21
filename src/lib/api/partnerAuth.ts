@@ -5,7 +5,7 @@ import { ApiError, request } from "./partnerClient";
 type LoginInput = { email: string; password: string };
 
 export function partnerLogin(input: LoginInput) {
-  return request<unknown>({
+  return request<{ role: string }>({
     url: "/auth/login",
     method: "POST",
     data: input,

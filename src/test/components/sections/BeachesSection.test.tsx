@@ -9,7 +9,7 @@ const t = messages.Beaches;
 
 describe("BeachesSection", () => {
   it("should render the section heading", () => {
-    renderWithIntl(<BeachesSection />);
+    renderWithIntl(<BeachesSection beaches={BEACHES} />);
 
     expect(
       screen.getByRole("heading", { level: 2, name: t.listTitle }),
@@ -17,7 +17,7 @@ describe("BeachesSection", () => {
   });
 
   it("should render a card for every beach", () => {
-    renderWithIntl(<BeachesSection />);
+    renderWithIntl(<BeachesSection beaches={BEACHES} />);
 
     BEACHES.forEach(({ name }) => {
       expect(
@@ -27,7 +27,7 @@ describe("BeachesSection", () => {
   });
 
   it("should show the highlight of each beach", () => {
-    renderWithIntl(<BeachesSection />);
+    renderWithIntl(<BeachesSection beaches={BEACHES} />);
 
     expect(screen.getAllByText(t.highlights["calm-water"])).toHaveLength(
       BEACHES.filter(({ highlight }) => highlight === "calm-water").length,
@@ -36,7 +36,7 @@ describe("BeachesSection", () => {
   });
 
   it("should open each beach in Google Maps in a new tab", () => {
-    renderWithIntl(<BeachesSection />);
+    renderWithIntl(<BeachesSection beaches={BEACHES} />);
 
     const links = screen.getAllByRole("link", {
       name: new RegExp(`^${t.card.takeMeThere}`),

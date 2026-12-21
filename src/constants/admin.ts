@@ -1,4 +1,4 @@
-import { FiCalendar, FiGrid, FiSun, FiUsers } from "react-icons/fi";
+import { FiCalendar, FiGrid, FiSun, FiUsers, FiUmbrella, FiShoppingBag } from "react-icons/fi";
 
 import type {
   AdminSunsetSpotStatus,
@@ -6,7 +6,7 @@ import type {
   PartnerNavItem,
 } from "@/types";
 import type { ApiEventCategory, ApiEventStatus } from "@/types/event";
-
+import { LuShip } from "react-icons/lu";
 export const ADMIN_DASHBOARD_ITEM: PartnerNavItem = {
   key: "dashboard",
   href: "/admin/dashboard",
@@ -17,6 +17,9 @@ export const ADMIN_NAV_ITEMS: PartnerNavItem[] = [
   { key: "events", href: "/admin/events", icon: FiCalendar },
   { key: "sunsetSpots", href: "/admin/sunset-spots", icon: FiSun },
   { key: "users", href: "/admin/users", icon: FiUsers },
+  { key: "beaches", href: "/admin/beaches", icon: FiUmbrella },
+  { key: "ferry", href: "/admin/ferry-schedules", icon: LuShip },
+  { key: "restaurants", href: "/admin/restaurants", icon: FiShoppingBag },
 ];
 
 export const EVENT_CATEGORY_IDS: readonly ApiEventCategory[] = [
@@ -55,6 +58,5 @@ export const ADMIN_ROLE_CLASSES: Record<AdminUserRole, string> = {
   RESTAURANT_OWNER: "bg-success/10 text-success",
   ADMIN: "bg-accent-soft text-accent",
 };
-
 
 export const IMAGE_ACCEPT = "image/jpeg,image/png,image/webp";

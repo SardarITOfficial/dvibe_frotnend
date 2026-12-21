@@ -175,7 +175,9 @@
         "week": "Es simana",
         "upcoming": "Pa ben",
         "fromToday": "Di oji pa frenti"
-      }
+      },
+      "emptyTitle": "Inda ka ten eventu",
+      "viewAll": "Odja tudu eventu"
     },
     "card": {
       "takeMeThere": "Leba-m la"
@@ -290,6 +292,21 @@
         "restaurants": "Restorantis",
         "transport-car-rental": "Transporti i alugel di karu",
         "local-experiences": "Spiriénsias di terra"
+      }
+    },
+    "page": {
+      "title": "Ferry di São Vicente",
+      "note": "Orárius previstu. Konfirma ku operador.",
+      "taxiLink": "Odja présu di táksi y transfer",
+      "departures": "Partidas",
+      "arrivals": "Xegadas",
+      "daily": "Tudu dia",
+      "empty": "Ka ten viajen.",
+      "lastUpdated": "Atualizadu: {date}",
+      "statuses": {
+        "ON_SCHEDULE": "Na ora",
+        "DELAYED": "Atrazadu",
+        "CANCELLED": "Kanseladu"
       }
     }
   },

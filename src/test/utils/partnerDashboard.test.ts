@@ -103,9 +103,20 @@ function buildEvent(
     startTime: "20:00",
     endTime: null,
     image: null,
+    category: "EVENTS",
+    city: "mindelo",
+    venueName: null,
+    venueAddress: null,
+    venueMapUrl: null,
+    bookingWhatsapp: null,
+    tickets: [],
+    highlights: [],
+    policy: [],
     capacity: null,
     status: "PUBLISHED",
     ...overrides,
+    location: overrides.location ?? "Mindelo",
+    endDate: overrides.endDate ?? null,
   };
 }
 

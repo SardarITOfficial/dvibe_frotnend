@@ -10,7 +10,7 @@ import { Textarea } from "@/components/ui/Textarea";
 type FormFieldProps = {
   name: string;
   label: string;
-  icon: ReactNode;
+  icon?: ReactNode;
   error?: string;
   type?: string;
   autoComplete?: string;
@@ -49,9 +49,11 @@ export default function FormField({
           error ? "border-danger" : "border-border",
         ].join(" ")}
       >
-        <span aria-hidden className="shrink-0 text-subtle">
-          {icon}
-        </span>
+        {icon && (
+          <span aria-hidden className="shrink-0 text-subtle">
+            {icon}
+          </span>
+        )}
         {multiline ? (
           <Textarea
             id={id}

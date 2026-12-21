@@ -70,7 +70,8 @@
       "password": "Introduza a sua palavra-passe.",
       "invalidCredentials": "Email ou palavra-passe incorretos.",
       "forbidden": "Esta conta não tem acesso de parceiro.",
-      "generic": "Algo correu mal. Tente novamente."
+      "generic": "Algo correu mal. Tente novamente.",
+      "notPartner": "Esta conta não é uma conta de parceiro."
     },
     "dashboard": {
       "title": "Painel",

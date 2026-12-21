@@ -175,7 +175,9 @@
         "week": "This week",
         "upcoming": "Upcoming",
         "fromToday": "From today"
-      }
+      },
+      "emptyTitle": "No events yet",
+      "viewAll": "View all events"
     },
     "card": {
       "takeMeThere": "Take me there"
@@ -290,6 +292,21 @@
         "restaurants": "Restaurants",
         "transport-car-rental": "Transport & Car Rental",
         "local-experiences": "Local Experiences"
+      }
+    },
+    "page": {
+      "title": "Ferries São Vicente",
+      "note": "Scheduled times. Check with the operator.",
+      "taxiLink": "See taxi and transfer prices",
+      "departures": "Departures",
+      "arrivals": "Arrivals",
+      "daily": "Daily",
+      "empty": "No sailings listed.",
+      "lastUpdated": "Last updated {date}",
+      "statuses": {
+        "ON_SCHEDULE": "On schedule",
+        "DELAYED": "Delayed",
+        "CANCELLED": "Cancelled"
       }
     }
   },

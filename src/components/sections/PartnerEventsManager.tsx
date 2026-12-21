@@ -20,7 +20,7 @@ import {
 } from "@/lib/api/partnerEvents";
 import type { PartnerEvent } from "@/types";
 import { VIBE_DATE_FORMAT, isPastVibeDate, parseVibeDate } from "@/utils/vibe";
-
+import { getPartnerRestaurant } from "@/lib/api/partnerRestaurant";
 type EditorState = {
   partnerEvent: PartnerEvent | null;
   isRepost?: boolean;
@@ -33,6 +33,8 @@ export default function PartnerEventsManager() {
   const locale = useLocale();
   const { data, isLoading, hasError, reload } =
     useAsyncResource(getPartnerEvents);
+  const { data: restaurant, isLoading: isRestaurantLoading } =
+    useAsyncResource(getPartnerRestaurant);
   const [editor, setEditor] = useState<EditorState>(null);
   const [message, setMessage] = useState("");
 
@@ -75,7 +77,9 @@ export default function PartnerEventsManager() {
     reload();
   }
 
-  if (isLoading) return <p className="text-muted">{t("loading")}</p>;
+  if (isLoading || isRestaurantLoading) {
+    return <p className="text-muted">{t("loading")}</p>;
+  }
 
   if (hasError) {
     return (
@@ -259,6 +263,7 @@ export default function PartnerEventsManager() {
             isRepost={editor.isRepost ?? false}
             onSaved={handleSaved}
             onCancel={() => setEditor(null)}
+            restaurant={restaurant}
           />
         )}
       </Modal>

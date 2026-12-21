@@ -49,7 +49,8 @@
       "password": "Skrebe bu senha.",
       "invalidCredentials": "Email o senha ka sta sértu.",
       "forbidden": "Kel konta li ka ten asesu di parseru.",
-      "generic": "Algu dau erru. Tenta di novu."
+      "generic": "Algu dau erru. Tenta di novu.",
+      "notPartner": "Es konta li ka é un konta di parseru."
     },
     "dashboard": {
       "title": "Painel",

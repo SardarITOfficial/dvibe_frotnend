@@ -4,6 +4,7 @@ import { partnerEventSchema } from "@/validations/partnerEvent.schema";
 
 const valid = {
   title: "Live night",
+  location: "Mindelo",
   eventDate: "2026-12-20",
   startTime: "20:00",
   capacity: "",

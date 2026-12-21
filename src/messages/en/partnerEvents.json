@@ -36,18 +36,41 @@
       "title": "Event title",
       "description": "Description",
       "image": "Event image (optional)",
-      "eventDate": "Date",
+      "eventDate": "Start date",
       "startTime": "Start time",
       "endTime": "End time (optional)",
       "capacity": "Capacity (optional)",
-      "status": "Status"
+      "status": "Status",
+      "location": "Location",
+      "category": "Category",
+      "city": "City",
+      "endDate": "End date (optional)",
+      "venueName": "Venue name",
+      "venueAddress": "Venue address",
+      "venueMapUrl": "Venue map link",
+      "bookingWhatsapp": "Booking WhatsApp number",
+      "ticketName": "Ticket name",
+      "ticketPrice": "Price",
+      "ticketDescription": "Description (optional)",
+      "itemTitle": "Title",
+      "itemDescription": "Description",
+      "policyText": "Policy text"
     },
     "errors": {
       "title": "Enter the event title.",
       "eventDate": "Choose the event date.",
       "startTime": "Choose the start time.",
       "capacity": "Capacity must be a whole number of 1 or more.",
-      "eventDatePast": "The event date cannot be in the past."
+      "eventDatePast": "The event date cannot be in the past.",
+      "location": "Enter the location.",
+      "endDate": "End date cannot be before the start date.",
+      "endTime": "Enter a valid end time.",
+      "image": "Enter a valid image URL.",
+      "venueMapUrl": "Enter a valid map link.",
+      "bookingWhatsapp": "Enter a valid WhatsApp number.",
+      "tickets": "Each ticket needs a name and price.",
+      "highlights": "Each highlight needs a title and description.",
+      "policy": "Each policy term needs a title and text."
     },
     "image": {
       "upload": "Upload image",
@@ -55,6 +78,31 @@
       "tooLarge": "Image is too large (max 5 MB).",
       "uploadFailed": "Could not upload the image. Try again."
     },
-    "repost": "Repost"
+    "repost": "Repost",
+    "sections": {
+      "basics": "Basic information",
+      "dateTime": "Date and time",
+      "image": "Image",
+      "venue": "Venue and booking",
+      "tickets": "Tickets",
+      "highlights": "Highlights",
+      "policy": "Policy",
+      "publishing": "Publishing"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Live music",
+      "EVENTS": "Events",
+      "NIGHTLIFE": "Nightlife"
+    },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
+    "repeater": {
+      "addTicket": "Add ticket",
+      "addHighlight": "Add highlight",
+      "addPolicy": "Add policy term",
+      "remove": "Remove"
+    }
   }
 }

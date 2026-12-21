@@ -49,7 +49,8 @@
       "password": "Saisissez votre mot de passe.",
       "invalidCredentials": "E-mail ou mot de passe incorrect.",
       "forbidden": "Ce compte n'a pas d'accès partenaire.",
-      "generic": "Une erreur s'est produite. Veuillez réessayer."
+      "generic": "Une erreur s'est produite. Veuillez réessayer.",
+      "notPartner": "Ce compte n'est pas un compte partenaire."
     },
     "dashboard": {
       "title": "Tableau de bord",

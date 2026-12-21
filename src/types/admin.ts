@@ -29,14 +29,21 @@ export type AdminStats = {
 
 export type AdminUserRole = "user" | "solver" | "RESTAURANT_OWNER" | "ADMIN";
 
+export type AdminAssignableRole = "user" | "RESTAURANT_OWNER";
+
 export type AdminUser = {
   id: string;
   name: string;
   email: string;
   role: AdminUserRole;
+  isBlocked: boolean;
   orders: number;
   reservations: number;
   taxiRequests: number;
+};
+
+export type AdminUserDetail = AdminUser & {
+  restaurant: { id: string; name: string } | null;
 };
 
 export type AdminUserList = { users: AdminUser[]; total: number };

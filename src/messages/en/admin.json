@@ -4,7 +4,10 @@
       "dashboard": "Dashboard",
       "events": "Events",
       "sunsetSpots": "Sunset spots",
-      "users": "Users"
+      "users": "Users",
+      "beaches": "Beaches",
+      "ferry": "Ferry schedules",
+      "restaurants": "Restaurants"
     },
     "shell": {
       "title": "DVIBE Admin",
@@ -41,7 +44,10 @@
       "todayEvents": {
         "title": "Today's events",
         "empty": "No events today."
-      }
+      },
+      "beaches": "Create and edit the beaches shown on the Beaches page.",
+      "ferry": "Manage the ferry departures and arrivals.",
+      "restaurants": "View restaurants and manage their status."
     },
     "events": {
       "title": "Events",
@@ -74,6 +80,23 @@
       "confirmDelete": "Delete this sunset spot? This cannot be undone."
     },
     "users": {
+      "view": "View",
+      "active": "Active",
+      "blocked": "Blocked",
+      "restaurant": "Restaurant",
+      "makeCustomer": "Make customer",
+      "makePartner": "Make partner",
+      "block": "Block",
+      "unblock": "Unblock",
+      "updated": "User updated.",
+      "ownsRestaurant": "This partner owns a restaurant, so the role cannot be changed.",
+      "confirm": {
+        "title": "Please confirm",
+        "submit": "Confirm",
+        "role": "Change this user's role to {role}?",
+        "block": "Block this user? They will lose access to their account.",
+        "unblock": "Unblock this user?"
+      },
       "title": "Users",
       "description": "All registered accounts on DVIBE.",
       "searchPlaceholder": "Search by name or email",
@@ -127,7 +150,8 @@
       "itemDescription": "Description",
       "policyText": "Text",
       "sortOrder": "Sort order",
-      "status": "Status"
+      "status": "Status",
+      "highlight": "Highlight"
     },
     "sections": {
       "basics": "Basic information",
@@ -150,7 +174,10 @@
       "EVENTS": "Events",
       "NIGHTLIFE": "Nightlife"
     },
-    "cities": { "mindelo": "Mindelo", "praia": "Praia" },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
     "statuses": {
       "PUBLISHED": "Published",
       "DRAFT": "Draft",
@@ -184,7 +211,12 @@
       "tickets": "Every ticket needs a name and a price.",
       "highlights": "Every highlight needs a title and a description.",
       "policy": "Every policy term needs a title and a text.",
-      "sortOrder": "Enter a whole number, 0 or higher."
+      "sortOrder": "Enter a whole number, 0 or higher.",
+      "address": "Enter an address.",
+      "phone": "Enter a phone number.",
+      "whatsappNumber": "Enter a valid WhatsApp number.",
+      "logo": "Enter a valid image URL or upload an image.",
+      "coverImage": "Enter a valid image URL or upload an image."
     },
     "loading": "Loading...",
     "loadFailed": "The data could not be loaded.",
@@ -193,6 +225,87 @@
     "delete": "Delete",
     "save": "Save",
     "cancel": "Cancel",
-    "close": "Close"
+    "close": "Close",
+    "highlights": {
+      "calm-water": "Calm water",
+      "family": "Family friendly",
+      "lively": "Lively",
+      "windsurf": "Windsurfing"
+    },
+    "beaches": {
+      "title": "Beaches",
+      "description": "Manage the beaches shown on the Beaches page.",
+      "add": "Add beach",
+      "addTitle": "Add beach",
+      "editTitle": "Edit beach",
+      "empty": "No beaches yet.",
+      "confirmDelete": "Delete this beach? This cannot be undone."
+    },
+    "ferry": {
+      "title": "Ferry schedules",
+      "description": "Manage departures and arrivals.",
+      "add": "Add sailing",
+      "editTitle": "Edit sailing",
+      "empty": "No sailings yet.",
+      "confirmDelete": "Delete this sailing?",
+      "required": "Fill in all fields and choose at least one day.",
+      "direction": "Direction",
+      "from": "From",
+      "to": "To",
+      "time": "Time",
+      "operator": "Operator",
+      "days": "Days",
+      "sailingStatus": "Sailing status",
+      "directions": {
+        "DEPARTURE": "Departure",
+        "ARRIVAL": "Arrival"
+      },
+      "statuses": {
+        "ON_SCHEDULE": "On schedule",
+        "DELAYED": "Delayed",
+        "CANCELLED": "Cancelled"
+      }
+    },
+    "restaurants": {
+      "title": "Restaurants",
+      "description": "All restaurants listed on DVIBE.",
+      "searchPlaceholder": "Search by name or address",
+      "search": "Search",
+      "allStatuses": "All statuses",
+      "view": "View",
+      "empty": "No restaurants found.",
+      "total": "{count, plural, one {# restaurant} other {# restaurants}}",
+      "statuses": {
+        "OPEN": "Open",
+        "CLOSED": "Closed",
+        "INACTIVE": "Inactive"
+      },
+      "details": {
+        "owner": "Owner",
+        "address": "Address",
+        "phone": "Phone",
+        "whatsapp": "WhatsApp",
+        "email": "Email",
+        "about": "Description",
+        "hours": "Opening hours"
+      },
+      "tabs": {
+        "details": "Details",
+        "photos": "Photos",
+        "menu": "Menu"
+      },
+      "noPhotos": "No photos uploaded yet.",
+      "noMenu": "No menu items yet.",
+      "unavailable": "Unavailable",
+      "saved": "Restaurant updated.",
+      "fields": {
+        "name": "Name",
+        "address": "Address",
+        "phone": "Phone",
+        "whatsappNumber": "WhatsApp number",
+        "logo": "Logo",
+        "coverImage": "Cover image"
+      }
+    }
   }
 }

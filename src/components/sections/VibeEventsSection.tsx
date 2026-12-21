@@ -9,10 +9,13 @@ import type { CityId } from "@/types/location";
 import { filterByCity } from "@/utils/location";
 import {
   filterVibeEvents,
+  parseVibeFilter,
+  parseVibeTimeFilter,
   type VibeFilter,
   type VibeTimeFilter,
 } from "@/utils/vibe";
-
+import { FiCalendar } from "react-icons/fi";
+import { Button } from "@/components/ui/Button";
 type VibeEventsSectionProps = {
   allEvents: VibeEvent[];
   category: VibeFilter;
@@ -34,11 +37,13 @@ export default function VibeEventsSection({
     time,
     today,
   });
-
+  const isFiltered =
+    category !== parseVibeFilter(undefined) ||
+    time !== parseVibeTimeFilter(undefined);
   return (
     <section
       aria-labelledby="vibe-events-heading"
-      className="bg-section-bg py-12 font-hero lg:py-15"
+      className="flex-1 bg-section-bg py-12 font-hero lg:py-15"
     >
       <div className="container mx-auto flex flex-col gap-8 px-4 lg:gap-12">
         <div className="flex flex-col gap-6">
@@ -68,7 +73,23 @@ export default function VibeEventsSection({
             ))}
           </ul>
         ) : (
-          <p className="text-base text-muted">{t("page.empty")}</p>
+          <div className="flex flex-col items-center gap-4 rounded-2xl border border-border bg-background px-6 py-12 text-center shadow-md sm:py-16">
+            <span className="flex size-16 items-center justify-center rounded-full bg-accent-soft text-accent">
+              <FiCalendar size={28} aria-hidden />
+            </span>
+            <p className="text-xl font-bold text-charcoal sm:text-2xl">
+              {t("page.emptyTitle")}
+            </p>
+            <p className="max-w-md text-base text-muted">{t("page.empty")}</p>
+            {isFiltered && (
+              <Button
+                variant="accent"
+                href={city === DEFAULT_CITY ? "/vibe" : `/vibe?city=${city}`}
+              >
+                {t("page.viewAll")}
+              </Button>
+            )}
+          </div>
         )}
       </div>
     </section>

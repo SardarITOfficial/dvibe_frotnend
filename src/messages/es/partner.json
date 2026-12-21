@@ -49,7 +49,8 @@
       "password": "Introduce tu contraseña.",
       "invalidCredentials": "Correo o contraseña incorrectos.",
       "forbidden": "Esta cuenta no tiene acceso de socio.",
-      "generic": "Algo salió mal. Inténtalo de nuevo."
+      "generic": "Algo salió mal. Inténtalo de nuevo.",
+      "notPartner": "Esta cuenta no es una cuenta de socio."
     },
     "dashboard": {
       "title": "Panel",

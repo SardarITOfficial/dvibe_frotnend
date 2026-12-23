@@ -1,3 +1,5 @@
+import type { PartnerTranslations } from "./partnerMenu";
+
 export type MenuItem = {
   id: string;
   name: string;
@@ -51,10 +53,12 @@ export type ApiRestaurant = {
 export type ApiMenuCategory = {
   id: string;
   name: string;
+  translations?: PartnerTranslations | null;
   items: {
     id: string;
     name: string;
     description: string | null;
+    translations?: PartnerTranslations | null;
     price: string;
     image: string | null;
   }[];

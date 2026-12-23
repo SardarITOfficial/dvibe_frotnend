@@ -60,21 +60,26 @@ export function toRestaurantItem(
 export function toRestaurantMenu(
   restaurant: Pick<ApiRestaurant, "id" | "whatsappNumber">,
   categories: ApiMenuCategory[],
+  locale?: string,
 ): RestaurantMenu {
   return {
     restaurantId: restaurant.id,
     whatsapp: restaurant.whatsappNumber ?? "",
     categories: categories.map((category) => ({
       id: category.id,
-      name: category.name,
-      items: category.items.map((item) => ({
-        id: item.id,
-        name: item.name,
-        description: item.description ?? "",
-        price: Number(item.price),
-        isAvailable: true,
-        ...(item.image ? { image: item.image } : {}),
-      })),
+      name: category.translations?.[locale ?? ""]?.name || category.name,
+      items: category.items.map((item) => {
+        const translation = item.translations?.[locale ?? ""];
+
+        return {
+          id: item.id,
+          name: translation?.name || item.name,
+          description: translation?.description || (item.description ?? ""),
+          price: Number(item.price),
+          isAvailable: true,
+          ...(item.image ? { image: item.image } : {}),
+        };
+      }),
     })),
   };
 }

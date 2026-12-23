@@ -77,6 +77,7 @@ export async function searchRestaurants(
 
 export async function getRestaurantMenu(
   restaurantId: string,
+  locale?: string,
 ): Promise<RestaurantMenu | undefined> {
   const [restaurant, categories] = await Promise.all([
     getOrUndefined<ApiRestaurant>(`/restaurants/${restaurantId}`),
@@ -85,5 +86,5 @@ export async function getRestaurantMenu(
 
   if (!restaurant || !categories) return undefined;
 
-  return toRestaurantMenu(restaurant, categories);
+  return toRestaurantMenu(restaurant, categories, locale);
 }

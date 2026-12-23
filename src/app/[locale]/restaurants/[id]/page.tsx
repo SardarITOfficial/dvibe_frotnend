@@ -26,7 +26,7 @@ export default async function RestaurantProfilePage({
 
   const [restaurant, menu] = await Promise.all([
     getRestaurant(id),
-    getRestaurantMenu(id),
+    getRestaurantMenu(id, locale),
   ]);
 
   if (!restaurant || !menu) {

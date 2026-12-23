@@ -10,6 +10,7 @@ import PartnerCategoryForm from "@/components/sections/PartnerCategoryForm";
 import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
+import { toast } from "@/components/ui/Toaster";
 import { useAsyncResource } from "@/hooks/useAsyncResource";
 import { Link } from "@/lib/i18n/navigation";
 import { ApiError } from "@/lib/api/partnerClient";
@@ -45,9 +46,9 @@ export default function PartnerCategoriesManager() {
 
   function handleSaved() {
     setEditor(null);
+    toast.success(t("categories.saved"));
     reload();
   }
-
   if (isLoading) return <p className="text-muted">{t("loading")}</p>;
 
   if (hasError) {

@@ -58,6 +58,9 @@ export default function PartnerCategoryForm({
           invalid.map((field) => [field, t(`errors.${field}`)]),
         ),
       );
+      event.currentTarget
+        .querySelector<HTMLInputElement>(`[name="${invalid[0]}"]`)
+        ?.focus();
       return;
     }
 

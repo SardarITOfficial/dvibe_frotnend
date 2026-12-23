@@ -23,7 +23,8 @@
       "items": "{count, plural, one {# rett} other {# retter}}",
       "active": "Aktiv",
       "inactive": "Inaktiv",
-      "hidden": "Skjult for kunder"
+      "hidden": "Skjult for kunder",
+      "saved": "Kategorien er lagret"
     },
     "menu": {
       "title": "Menyelementer",

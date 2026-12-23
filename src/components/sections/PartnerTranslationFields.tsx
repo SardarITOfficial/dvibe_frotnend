@@ -20,43 +20,46 @@ export default function PartnerTranslationFields({
   const t = useTranslations("PartnerMenu");
 
   return (
-    <fieldset className="flex flex-col gap-4">
-      <legend className="text-sm font-medium text-charcoal">
+    <details className="rounded-xl border border-border">
+      <summary className="cursor-pointer p-4 text-sm font-medium text-charcoal">
         {t("fields.translations")}
-      </legend>
-      <p className="text-xs text-muted">{t("fields.translationsHint")}</p>
+      </summary>
 
-      <div className="grid gap-4 lg:grid-cols-2">
-        {TRANSLATION_LOCALES.map((locale) => (
-          <div
-            key={locale}
-            className="flex flex-col gap-3 rounded-xl border border-border p-4"
-          >
-            <p className="text-sm font-semibold text-ink">
-              {t(`languages.${locale}`)}
-            </p>
-            <FormField
-              name={`name-${locale}`}
-              label={t("fields.name")}
-              icon={<FiGlobe size={16} strokeWidth={1.5} />}
-              defaultValue={getTranslationValue(translations, locale, "name")}
-              onChange={onChange}
-            />
-            <FormField
-              name={`description-${locale}`}
-              label={t("fields.description")}
-              icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
-              defaultValue={getTranslationValue(
-                translations,
-                locale,
-                "description",
-              )}
-              multiline
-              onChange={onChange}
-            />
-          </div>
-        ))}
+      <div className="flex flex-col gap-4 px-4 pb-4">
+        <p className="text-xs text-muted">{t("fields.translationsHint")}</p>
+
+        <div className="grid gap-4 lg:grid-cols-2">
+          {TRANSLATION_LOCALES.map((locale) => (
+            <div
+              key={locale}
+              className="flex flex-col gap-3 rounded-xl border border-border p-4"
+            >
+              <p className="text-sm font-semibold text-ink">
+                {t(`languages.${locale}`)}
+              </p>
+              <FormField
+                name={`name-${locale}`}
+                label={t("fields.name")}
+                icon={<FiGlobe size={16} strokeWidth={1.5} />}
+                defaultValue={getTranslationValue(translations, locale, "name")}
+                onChange={onChange}
+              />
+              <FormField
+                name={`description-${locale}`}
+                label={t("fields.description")}
+                icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
+                defaultValue={getTranslationValue(
+                  translations,
+                  locale,
+                  "description",
+                )}
+                multiline
+                onChange={onChange}
+              />
+            </div>
+          ))}
+        </div>
       </div>
-    </fieldset>
+    </details>
   );
 }

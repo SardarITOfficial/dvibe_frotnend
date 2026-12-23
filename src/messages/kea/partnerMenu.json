@@ -23,7 +23,8 @@
       "items": "{count, plural, one {# pratu} other {# pratu}}",
       "active": "Ativu",
       "inactive": "Inativu",
-      "hidden": "Skondidu di kliente"
+      "hidden": "Skondidu di kliente",
+      "saved": "Kategoria guardadu"
     },
     "menu": {
       "title": "Itens di menu",

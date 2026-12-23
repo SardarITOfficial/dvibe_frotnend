@@ -23,7 +23,8 @@
       "items": "{count, plural, one {# dish} other {# dishes}}",
       "active": "Active",
       "inactive": "Inactive",
-      "hidden": "Hidden from customers"
+      "hidden": "Hidden from customers",
+      "saved": "Category saved"
     },
     "menu": {
       "title": "Menu items",

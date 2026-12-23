@@ -23,7 +23,8 @@
       "items": "{count, plural, one {# plato} other {# platos}}",
       "active": "Activa",
       "inactive": "Inactiva",
-      "hidden": "Oculta para los clientes"
+      "hidden": "Oculta para los clientes",
+      "saved": "Categoría guardada"
     },
     "menu": {
       "title": "Platos del menú",

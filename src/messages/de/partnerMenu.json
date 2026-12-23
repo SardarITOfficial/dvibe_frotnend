@@ -23,7 +23,8 @@
       "items": "{count, plural, one {# Gericht} other {# Gerichte}}",
       "active": "Aktiv",
       "inactive": "Inaktiv",
-      "hidden": "Für Gäste ausgeblendet"
+      "hidden": "Für Gäste ausgeblendet",
+      "saved": "Kategorie gespeichert"
     },
     "menu": {
       "title": "Speisekarte",

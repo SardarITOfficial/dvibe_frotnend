@@ -1,7 +1,7 @@
 import type { ReactNode } from "react";
 
 type PartnerPanelProps = {
-  title?: string;
+  title?: ReactNode;
   action?: ReactNode;
   children: ReactNode;
 };

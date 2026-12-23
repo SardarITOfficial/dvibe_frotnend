@@ -2,7 +2,13 @@
 
 import { useState } from "react";
 import { useTranslations } from "next-intl";
-import { FiCalendar, FiRefreshCw } from "react-icons/fi";
+import {
+  FiCalendar,
+  FiClock,
+  FiPhone,
+  FiRefreshCw,
+  FiUsers,
+} from "react-icons/fi";
 
 import PartnerFilterChips from "@/components/common/PartnerFilterChips";
 import PartnerPageHeader from "@/components/common/PartnerPageHeader";
@@ -29,8 +35,6 @@ import { Link } from "@/lib/i18n/navigation";
 import type { PartnerReservation, PartnerReservationStatus } from "@/types";
 
 type StatusFilter = PartnerReservationStatus | "";
-
-const HEAD_CELL_CLASSES = "px-5 py-3 font-medium";
 
 export default function PartnerReservationsManager() {
   const t = useTranslations("Partner");
@@ -148,47 +152,46 @@ export default function PartnerReservationsManager() {
 
       <PartnerPanel
         title={`${t("reservations.title")} (${data.pagination.total})`}
-        action={
-          <div className="flex min-w-0 flex-col gap-3 lg:flex-row lg:items-center">
-            <PartnerFilterChips
-              options={filterOptions}
-              value={status}
-              onChange={handleFilter}
-            />
-            <div className="flex flex-col gap-1">
-              <label
-                htmlFor="reservation-date"
-                className="text-sm font-medium text-charcoal"
-              >
-                {t("reservations.dateFilter")}
-              </label>
-              <div className="flex flex-wrap items-center gap-2">
-                <Input
-                  id="reservation-date"
-                  type="date"
-                  value={date}
-                  aria-describedby="reservation-date-hint"
-                  className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent"
-                  onChange={(event) => handleDate(event.target.value)}
-                />
-                {date && (
-                  <Button
-                    type="button"
-                    variant="soft"
-                    size="sm"
-                    onClick={() => handleDate("")}
-                  >
-                    {t("reservations.clearDate")}
-                  </Button>
-                )}
-              </div>
-              <p id="reservation-date-hint" className="text-xs text-muted">
-                {t("reservations.dateHint")}
-              </p>
-            </div>
-          </div>
-        }
       >
+        <div className="flex flex-col gap-4 border-b border-border pb-5 xl:flex-row xl:items-start xl:justify-between">
+          <PartnerFilterChips
+            options={filterOptions}
+            value={status}
+            onChange={handleFilter}
+          />
+          <div className="flex w-full flex-col gap-1 sm:w-auto">
+            <label
+              htmlFor="reservation-date"
+              className="text-sm font-medium text-charcoal"
+            >
+              {t("reservations.dateFilter")}
+            </label>
+            <div className="flex items-center gap-2">
+              <Input
+                id="reservation-date"
+                type="date"
+                value={date}
+                aria-describedby="reservation-date-hint"
+                className="h-10 w-full min-w-0 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent sm:w-52"
+                onChange={(event) => handleDate(event.target.value)}
+              />
+              {date && (
+                <Button
+                  type="button"
+                  variant="soft"
+                  size="sm"
+                  onClick={() => handleDate("")}
+                >
+                  {t("reservations.clearDate")}
+                </Button>
+              )}
+            </div>
+            <p id="reservation-date-hint" className="text-xs text-muted">
+              {t("reservations.dateHint")}
+            </p>
+          </div>
+        </div>
+
         {message && (
           <p role="alert" className="text-sm font-medium text-danger">
             {message}
@@ -200,74 +203,64 @@ export default function PartnerReservationsManager() {
             {t("reservations.empty")}
           </p>
         ) : (
-          <div className="overflow-hidden rounded-xl">
-            <table className="block w-full text-left md:table md:border-collapse">
-              <thead className="hidden bg-card text-xs uppercase tracking-wider text-subtle md:table-header-group">
-                <tr>
-                  <th className={HEAD_CELL_CLASSES}>{t("list.customer")}</th>
-                  <th className={HEAD_CELL_CLASSES}>
-                    {t("reservations.when")}
-                  </th>
-                  <th className={HEAD_CELL_CLASSES}>
-                    {t("reservations.guests")}
-                  </th>
-                  <th className={HEAD_CELL_CLASSES}>{t("list.status")}</th>
-                  <th className={`${HEAD_CELL_CLASSES} text-right`}>
-                    {t("list.actions")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="block md:table-row-group">
-                {data.reservations.map((reservation) => (
-                  <tr
-                    key={reservation.id}
-                    className="flex flex-wrap items-center gap-3 border-t border-border p-4 first:border-t-0 md:table-row md:p-0 md:hover:bg-card"
+          <ul className="grid gap-4 md:grid-cols-2 2xl:grid-cols-3">
+            {data.reservations.map((reservation) => (
+              <li
+                key={reservation.id}
+                className="flex min-w-0 flex-col gap-4 rounded-2xl border border-border p-4"
+              >
+                <div className="flex flex-wrap items-start justify-between gap-2">
+                  <div className="min-w-0">
+                    <p className="break-words text-lg font-bold text-ink">
+                      {reservation.customerName}
+                    </p>
+                    <a
+                      href={`tel:${reservation.customerPhone}`}
+                      className="inline-flex items-center gap-2 text-sm text-muted hover:text-accent"
+                    >
+                      <FiPhone size={14} aria-hidden />
+                      {reservation.customerPhone}
+                    </a>
+                  </div>
+                  <StatusBadge
+                    label={t(`status.${reservation.status}`)}
+                    tone={STATUS_TONES[reservation.status]}
+                  />
+                </div>
+
+                <div className="flex flex-wrap gap-x-5 gap-y-2 rounded-xl bg-card p-3 text-sm font-semibold text-ink">
+                  <span className="flex items-center gap-2">
+                    <FiCalendar size={16} aria-hidden className="text-accent" />
+                    {reservation.reservationDate}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <FiClock size={16} aria-hidden className="text-accent" />
+                    {reservation.reservationTime}
+                  </span>
+                  <span className="flex items-center gap-2">
+                    <FiUsers size={16} aria-hidden className="text-accent" />
+                    {t("reservations.guests")}: {reservation.guestCount}
+                  </span>
+                </div>
+
+                <div className="mt-auto flex flex-wrap justify-end gap-2 border-t border-border pt-3">
+                  <Button
+                    type="button"
+                    variant="soft"
+                    size="sm"
+                    onClick={() => setSelected(reservation)}
                   >
-                    <td className="min-w-0 flex-1 md:table-cell md:px-5 md:py-4">
-                      <p className="truncate font-semibold text-ink">
-                        {reservation.customerName}
-                      </p>
-                      <p className="text-sm text-muted">
-                        {reservation.customerPhone}
-                      </p>
-                    </td>
-                    <td className="font-medium text-ink md:table-cell md:px-5 md:py-4">
-                      {reservation.reservationDate} ·{" "}
-                      {reservation.reservationTime}
-                    </td>
-                    <td className="text-sm text-ink md:table-cell md:px-5 md:py-4">
-                      {reservation.guestCount}
-                    </td>
-                    <td className="md:table-cell md:px-5 md:py-4">
-                      <StatusBadge
-                        label={t(`status.${reservation.status}`)}
-                        tone={STATUS_TONES[reservation.status]}
-                      />
-                    </td>
-                    <td className="w-full md:table-cell md:w-auto md:px-5 md:py-4">
-                      <div className="flex flex-wrap gap-2 md:justify-end">
-                        <Button
-                          type="button"
-                          variant="soft"
-                          size="sm"
-                          onClick={() => setSelected(reservation)}
-                        >
-                          {t("list.view")}
-                        </Button>
-                        <PartnerStatusActions
-                          statuses={RESERVATION_TRANSITIONS[reservation.status]}
-                          disabled={busyId === reservation.id}
-                          onSelect={(next) =>
-                            handleTransition(reservation, next)
-                          }
-                        />
-                      </div>
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
+                    {t("list.view")}
+                  </Button>
+                  <PartnerStatusActions
+                    statuses={RESERVATION_TRANSITIONS[reservation.status]}
+                    disabled={busyId === reservation.id}
+                    onSelect={(next) => handleTransition(reservation, next)}
+                  />
+                </div>
+              </li>
+            ))}
+          </ul>
         )}
 
         <PartnerPager

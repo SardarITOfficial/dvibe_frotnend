@@ -54,7 +54,8 @@
       "ticketDescription": "Diskrison (opsional)",
       "itemTitle": "Títulu",
       "itemDescription": "Diskrison",
-      "policyText": "Testu di regra"
+      "policyText": "Testu di regra",
+      "ticketPriceEur": "Presu na EUR (opsional)"
     },
     "errors": {
       "title": "Skrebe títulu di iventu.",

@@ -54,7 +54,8 @@
       "ticketDescription": "Description (facultatif)",
       "itemTitle": "Titre",
       "itemDescription": "Description",
-      "policyText": "Texte de la règle"
+      "policyText": "Texte de la règle",
+      "ticketPriceEur": "Prix en EUR (facultatif)"
     },
     "errors": {
       "title": "Saisissez le titre de l’événement.",

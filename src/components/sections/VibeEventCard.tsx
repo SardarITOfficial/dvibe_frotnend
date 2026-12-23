@@ -4,15 +4,19 @@ import { FiArrowRight, FiCalendar, FiMapPin } from "react-icons/fi";
 
 import { Link } from "@/lib/i18n/navigation";
 import type { VibeEvent } from "@/mocks/vibeEvents";
-import { VIBE_SHORT_DATE_FORMAT, parseVibeDate } from "@/utils/vibe";
+import {
+  VIBE_SHORT_DATE_FORMAT,
+  formatVibeSchedule,
+  getVibeLocation,
+  parseVibeDate,
+} from "@/utils/vibe";
 
 type VibeEventCardProps = {
   event: VibeEvent;
 };
 
-export default function VibeEventCard({
-  event: { id, category, title, date, location, time, image },
-}: VibeEventCardProps) {
+export default function VibeEventCard({ event }: VibeEventCardProps) {
+  const { id, category, title, image } = event;
   const t = useTranslations("Vibe");
   const format = useFormatter();
 
@@ -39,12 +43,13 @@ export default function VibeEventCard({
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2 border-t border-border pt-4 text-sm font-medium">
           <p className="flex items-center gap-2 text-charcoal">
             <FiMapPin size={14} aria-hidden className="shrink-0 text-sun" />
-            {location}
+            {getVibeLocation(event)}
           </p>
           <p className="flex items-center gap-2 text-accent">
             <FiCalendar size={14} aria-hidden className="shrink-0" />
-            {format.dateTime(parseVibeDate(date), VIBE_SHORT_DATE_FORMAT)} ·{" "}
-            {time}
+            {formatVibeSchedule(event, (value) =>
+              format.dateTime(parseVibeDate(value), VIBE_SHORT_DATE_FORMAT),
+            )}
           </p>
         </div>
 

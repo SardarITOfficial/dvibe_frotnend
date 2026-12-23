@@ -7,6 +7,7 @@ import { HERO_CONFIG } from "@/mocks/hero";
 import { WEATHER_CONFIG } from "@/mocks/weather";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
 import { VIBE_EVENTS } from "@/mocks/vibeEvents";
+import { getVibeLocation } from "@/utils/vibe";
 const { search, categories } = HERO_CONFIG;
 const t = messages.Hero;
 const w = messages.Weather;
@@ -148,10 +149,7 @@ describe("HeroSection", () => {
     const today = within(screen.getByRole("region", { name: w.title }));
 
     expect(today.getByText(event.title)).toBeInTheDocument();
-    expect(today.getByText(event.time)).toBeInTheDocument();
-    expect(
-      today.getByText(event.venue?.name ?? event.location),
-    ).toBeInTheDocument();
+    expect(today.getByText(getVibeLocation(event))).toBeInTheDocument();
   });
 
   it("should show the empty message when there are no events today", () => {

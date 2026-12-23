@@ -12,7 +12,7 @@ import {
   FiType,
   FiUsers,
 } from "react-icons/fi";
-
+import PartnerTranslationFields from "@/components/sections/PartnerTranslationFields";
 import FormField from "@/components/common/FormField";
 import FormSection from "@/components/common/FormSection";
 import SelectField from "@/components/common/SelectField";
@@ -169,6 +169,12 @@ export default function PartnerEventForm({
           multiline
           onChange={clearFieldError("description")}
         />
+        <PartnerTranslationFields
+          primaryField="title"
+          primaryLabel={t("fields.title")}
+          translations={partnerEvent?.translations ?? null}
+          onChange={clearFieldError("form")}
+        />
         <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
           <FormField
             name="location"
@@ -295,6 +301,7 @@ export default function PartnerEventForm({
         fields={[
           { key: "name", label: t("fields.ticketName") },
           { key: "price", label: t("fields.ticketPrice") },
+          { key: "priceEur", label: t("fields.ticketPriceEur") },
           { key: "description", label: t("fields.ticketDescription") },
         ]}
         rows={rows.tickets}

@@ -54,7 +54,13 @@ export const adminEventSchema = yup.object({
   bookingWhatsapp: yup.string().nullable().matches(WHATSAPP_PATTERN),
   tickets: yup
     .array()
-    .test("rows-complete", "tickets", rowsHave(["name", "price"])),
+    .test("rows-complete", "tickets", rowsHave(["name", "price"]))
+    .test("valid-eur", "tickets", (rows) =>
+      (rows ?? []).every((row) => {
+        const value: unknown = Reflect.get(Object(row), "priceEur");
+        return value === undefined || Number.isFinite(value);
+      }),
+    ),
   highlights: yup
     .array()
     .test("rows-complete", "highlights", rowsHave(["title", "description"])),

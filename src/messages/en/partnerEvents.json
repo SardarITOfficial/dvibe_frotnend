@@ -54,7 +54,8 @@
       "ticketDescription": "Description (optional)",
       "itemTitle": "Title",
       "itemDescription": "Description",
-      "policyText": "Policy text"
+      "policyText": "Policy text",
+      "ticketPriceEur": "Price in EUR (optional)"
     },
     "errors": {
       "title": "Enter the event title.",

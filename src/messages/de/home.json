@@ -212,7 +212,16 @@
         "description": "Kontaktiere den Veranstalter direkt per WhatsApp, um zu reservieren.",
         "ticketsLabel": "Tickettypen",
         "cta": "Per WhatsApp buchen",
-        "message": "Hallo! Ich möchte gerne {title} am {date} um {time} buchen."
+        "message": "Hallo! Ich möchte gerne {title} am {date} um {time} buchen.",
+        "currency": {
+          "CVE": "Preis in CVE",
+          "EUR": "Preis in EUR"
+        },
+        "eurNote": "≈ bedeutet umgerechnet mit 1 EUR = 110,265 CVE.",
+        "ticketTypes": {
+          "adult": "Erwachsene",
+          "child": "Kind"
+        }
       }
     },
     "items": {

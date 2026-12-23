@@ -34,6 +34,7 @@ export default async function Home({ params }: HomeProps) {
   setRequestLocale(locale);
 
   const today = getVibeToday();
+  
   const [todayEvents, weekendEvents, restaurants] = await Promise.all([
     getConfirmedEvents("mindelo", "today", today).catch(() => []),
     getConfirmedEvents("mindelo", "weekend", today).catch(() => []),

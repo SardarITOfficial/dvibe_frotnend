@@ -174,17 +174,22 @@ const FALLBACK_IMAGE_BY_CATEGORY: Record<VibeCategoryId, string> = {
   nightlife: "/image/vibe/nightlife.jpg",
 };
 
-export function mapApiEvent(event: ApiEvent): VibeEvent {
+export function mapApiEvent(event: ApiEvent, locale?: string): VibeEvent {
+  const translation = locale ? event.translations?.[locale] : undefined;
   const category = CATEGORY_BY_API_CATEGORY[event.category];
   const { venueName, venueAddress, venueMapUrl, bookingWhatsapp, endDate } =
     event;
-
+  const { latitude, longitude } = event;
+  const mapUrl =
+    latitude != null && longitude != null
+      ? `https://www.google.com/maps/search/?api=1&query=${latitude},${longitude}`
+      : venueMapUrl;
   return {
     id: event.id,
     category,
     city: CITY_IDS.find((city) => city === event.city) ?? DEFAULT_CITY,
-    title: event.title,
-    description: event.description ?? "",
+    title: translation?.title || event.title,
+    description: translation?.description || event.description || "",
     date: event.eventDate,
     location: event.location,
     time: event.startTime,
@@ -195,14 +200,8 @@ export function mapApiEvent(event: ApiEvent): VibeEvent {
     highlights: event.highlights,
     policy: event.policy,
     ...(endDate ? { endDate } : {}),
-    ...(venueName && venueAddress && venueMapUrl
-      ? {
-          venue: {
-            name: venueName,
-            address: venueAddress,
-            mapUrl: venueMapUrl,
-          },
-        }
+    ...(venueName && venueAddress && mapUrl
+      ? { venue: { name: venueName, address: venueAddress, mapUrl } }
       : {}),
     ...(bookingWhatsapp ? { booking: { whatsapp: bookingWhatsapp } } : {}),
   };
@@ -270,12 +269,62 @@ export function formatVibeSchedule(
     : `${start} – ${endTime}`;
 }
 
-export function getVibeLocation({ venueName, location }: VibeEvent): string {
-  const venue = venueName?.trim();
+export function getVibeLocation({
+  venueName,
+  venue: venueInfo,
+  location,
+}: VibeEvent): string {
+  const venue = (venueName || venueInfo?.name)?.trim();
   const area = location.trim();
   const isRepeated = area
     .split(",")
     .some((part) => part.trim().toLowerCase() === venue?.toLowerCase());
 
   return venue && !isRepeated ? `${venue}, ${area}` : area;
+}
+
+const TICKET_LABEL_ALIASES = {
+  adult: [
+    "adult",
+    "adults",
+    "adulto",
+    "adultos",
+    "adulte",
+    "adultes",
+    "erwachsene",
+    "erwachsener",
+    "voksen",
+    "voksne",
+    "adultu",
+  ],
+  child: [
+    "child",
+    "children",
+    "kid",
+    "kids",
+    "crianca",
+    "criancas",
+    "enfant",
+    "enfants",
+    "kind",
+    "kinder",
+    "nino",
+    "ninos",
+    "barn",
+    "mininu",
+  ],
+} as const;
+
+export type TicketLabelKey = keyof typeof TICKET_LABEL_ALIASES;
+
+export function getTicketLabelKey(name: string): TicketLabelKey | undefined {
+  const normalized = name
+    .normalize("NFD")
+    .replace(/\p{Diacritic}/gu, "")
+    .trim()
+    .toLowerCase();
+
+  return (Object.keys(TICKET_LABEL_ALIASES) as TicketLabelKey[]).find((key) =>
+    (TICKET_LABEL_ALIASES[key] as readonly string[]).includes(normalized),
+  );
 }

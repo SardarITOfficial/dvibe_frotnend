@@ -212,7 +212,16 @@
         "description": "Kontakt arrangøren direkte på WhatsApp for å reservere.",
         "ticketsLabel": "Billettyper",
         "cta": "Book på WhatsApp",
-        "message": "Hei! Jeg vil gjerne booke {title} den {date} kl. {time}."
+        "message": "Hei! Jeg vil gjerne booke {title} den {date} kl. {time}.",
+        "currency": {
+          "CVE": "Pris i CVE",
+          "EUR": "Pris i EUR"
+        },
+        "eurNote": "≈ betyr omregnet med 1 EUR = 110,265 CVE.",
+        "ticketTypes": {
+          "adult": "Voksen",
+          "child": "Barn"
+        }
       }
     },
     "items": {

@@ -10,7 +10,7 @@ import VibeShareButton from "@/components/sections/VibeShareButton";
 import VibeVenue from "@/components/sections/VibeVenue";
 import { Link } from "@/lib/i18n/navigation";
 import type { VibeEvent } from "@/mocks/vibeEvents";
-import { VIBE_DATE_FORMAT, parseVibeDate } from "@/utils/vibe";
+import { VIBE_DATE_FORMAT, parseVibeDate , getVibeEndDate , getVibeLocation } from "@/utils/vibe";
 
 type VibeDetailsProps = {
   event: VibeEvent;
@@ -22,23 +22,23 @@ export default function VibeDetails({ event }: VibeDetailsProps) {
     title,
     description,
     date,
-    endDate,
-    location,
     time,
     image,
     venue,
     highlights,
     policy,
     booking,
+    endTime,
   } = event;
   const t = useTranslations("Vibe");
   const format = useFormatter();
 
   const formatDate = (value: string) =>
     format.dateTime(parseVibeDate(value), VIBE_DATE_FORMAT);
-  const dateLabel = endDate
-    ? `${formatDate(date)} – ${formatDate(endDate)}`
-    : formatDate(date);
+const endDate = getVibeEndDate(event);
+const dateLabel = endDate
+  ? `${formatDate(date)} – ${formatDate(endDate)}`
+  : formatDate(date);
 
   return (
     <>
@@ -86,12 +86,16 @@ export default function VibeDetails({ event }: VibeDetailsProps) {
           <div className="flex flex-col gap-10 lg:col-span-2">
             <VibeCountdown date={date} time={time} />
 
-            <div className="flex flex-col gap-3">
-              <h2 className="font-hero text-2xl font-bold text-accent">
-                {t("details.about")}
-              </h2>
-              <p className="text-base leading-7 text-charcoal">{description}</p>
-            </div>
+            {description?.trim() && (
+              <div className="flex flex-col gap-3">
+                <h2 className="font-hero text-2xl font-bold text-accent">
+                  {t("details.about")}
+                </h2>
+                <p className="text-base leading-7 text-charcoal">
+                  {description}
+                </p>
+              </div>
+            )}
 
             {highlights && highlights.length > 0 && (
               <VibeHighlights highlights={highlights} />
@@ -113,7 +117,7 @@ export default function VibeDetails({ event }: VibeDetailsProps) {
                     {t("details.location")}
                   </dt>
                   <dd className="text-base font-semibold text-charcoal">
-                    {location}
+                 {getVibeLocation(event)}
                   </dd>
                 </div>
               </div>
@@ -143,7 +147,7 @@ export default function VibeDetails({ event }: VibeDetailsProps) {
                     {t("details.time")}
                   </dt>
                   <dd className="text-base font-semibold text-charcoal">
-                    {time}
+                    {endTime ? `${time} – ${endTime}` : time}
                   </dd>
                 </div>
               </div>

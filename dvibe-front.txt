@@ -1,0 +1,490 @@
+=== src/app/[locale]/page.tsx
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+
+import CategoriesSection from "@/components/sections/CategoriesSection";
+import HeroSection from "@/components/sections/HeroSection";
+import { buildMetadata } from "@/lib/i18n/metadata";
+import FlavoursSection from "@/components/sections/FlavoursSection";
+import RestaurantsSection from "@/components/sections/RestaurantsSection";
+import VibeSection from "@/components/sections/VibeSection";
+import IslandSection from "@/components/sections/IslandSection";
+import TransportSection from "@/components/sections/TransportSection";
+import FerrySection from "@/components/sections/FerrySection";
+import CtaSection from "@/components/sections/CtaSection";
+import WeekendInMindelo from "@/components/sections/WeekendInMindelo";
+import { TODAY_EVENTS_LIMIT, WEEKEND_EVENTS_LIMIT } from "@/constants/vibe";
+import { getConfirmedEvents } from "@/lib/api/events";
+import { getVibeToday } from "@/utils/vibe";
+import { RESTAURANT_HIGHLIGHTS_LIMIT } from "@/constants/restaurants";
+import { getRestaurants } from "@/lib/api/restaurants";
+type HomeProps = Readonly<{ params: Promise<{ locale: string }> }>;
+
+export const revalidate = 300;
+
+export async function generateMetadata({
+  params,
+}: HomeProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildMetadata({ locale, path: "/" });
+}
+
+export default async function Home({ params }: HomeProps) {
+  const { locale } = await params;
+  setRequestLocale(locale);
+
+  const today = getVibeToday();
+  
+  const [todayEvents, weekendEvents, restaurants] = await Promise.all([
+    getConfirmedEvents("mindelo", "today", today).catch(() => []),
+    getConfirmedEvents("mindelo", "weekend", today).catch(() => []),
+    getRestaurants().catch(() => []),
+  ]);
+
+  return (
+    <main className="min-h-screen">
+      <HeroSection todayEvents={todayEvents.slice(0, TODAY_EVENTS_LIMIT)} />
+      <CategoriesSection />
+      <WeekendInMindelo events={weekendEvents.slice(0, WEEKEND_EVENTS_LIMIT)} />
+      <FlavoursSection />
+      <RestaurantsSection
+        restaurants={restaurants.slice(0, RESTAURANT_HIGHLIGHTS_LIMIT)}
+      />
+      <FerrySection />
+      <VibeSection />
+      <IslandSection />
+      <TransportSection />
+
+      <CtaSection />
+    </main>
+  );
+}
+=== src/app/[locale]/vibe/page.tsx
+import type { Metadata } from "next";
+import { setRequestLocale } from "next-intl/server";
+
+import VibeEventsSection from "@/components/sections/VibeEventsSection";
+import VibeHero from "@/components/sections/VibeHero";
+import { getVibeEvents } from "@/lib/api/events";
+import { buildMetadata } from "@/lib/i18n/metadata";
+import { parseCity } from "@/utils/location";
+import {
+  getVibeToday,
+  parseVibeFilter,
+  parseVibeTimeFilter,
+} from "@/utils/vibe";
+
+type VibePageProps = Readonly<{
+  params: Promise<{ locale: string }>;
+  searchParams: Promise<{
+    category?: string | string[];
+    when?: string | string[];
+    city?: string | string[];
+  }>;
+}>;
+
+export async function generateMetadata({
+  params,
+}: VibePageProps): Promise<Metadata> {
+  const { locale } = await params;
+
+  return buildMetadata({ locale, path: "/vibe" });
+}
+
+export default async function VibePage({
+  params,
+  searchParams,
+}: VibePageProps) {
+  const { locale } = await params;
+  const { category, when, city } = await searchParams;
+  setRequestLocale(locale);
+
+  const events = await getVibeEvents();
+
+  return (
+    <main className="flex min-h-screen flex-col">
+      <VibeHero />
+      <VibeEventsSection
+        allEvents={events}
+        category={parseVibeFilter(category)}
+        time={parseVibeTimeFilter(when)}
+        today={getVibeToday()}
+        city={parseCity(city)}
+      />
+    </main>
+  );
+}
+=== src/app/[locale]/vibe/[id]/page.tsx
+import type { Metadata } from "next";
+import { notFound } from "next/navigation";
+import { setRequestLocale } from "next-intl/server";
+
+import VibeDetails from "@/components/sections/VibeDetails";
+import { getVibeEvent } from "@/lib/api/events";
+import { buildMetadata } from "@/lib/i18n/metadata";
+
+type VibeDetailsPageProps = Readonly<{
+  params: Promise<{ locale: string; id: string }>;
+}>;
+
+export async function generateMetadata({
+  params,
+}: VibeDetailsPageProps): Promise<Metadata> {
+  const { locale, id } = await params;
+
+  return buildMetadata({ locale, path: `/vibe/${id}` });
+}
+
+export default async function VibeDetailsPage({
+  params,
+}: VibeDetailsPageProps) {
+  const { locale, id } = await params;
+  setRequestLocale(locale);
+
+  const event = await getVibeEvent(id);
+
+  if (!event) {
+    notFound();
+  }
+
+  return (
+    <main className="min-h-screen">
+      <VibeDetails event={event} />
+    </main>
+  );
+}=== src/components/sections/RestaurantEvents.tsx
+import { getTranslations } from "next-intl/server";
+
+import ConfirmedEventList from "@/components/sections/ConfirmedEventList";
+import { getRestaurantEvents } from "@/lib/api/events";
+
+type RestaurantEventsProps = { restaurantId: string };
+
+export default async function RestaurantEvents({
+  restaurantId,
+}: RestaurantEventsProps) {
+  const [t, events] = await Promise.all([
+    getTranslations("RestaurantProfile"),
+    getRestaurantEvents(restaurantId),
+  ]);
+
+  if (events.length === 0) return null;
+
+  return (
+    <section
+      aria-labelledby="restaurant-events-heading"
+      className="py-12 font-hero"
+    >
+      <div className="container mx-auto flex flex-col gap-6 px-4">
+        <h2
+          id="restaurant-events-heading"
+          className="text-3xl font-bold leading-[1.125] text-accent sm:text-4xl"
+        >
+          {t("eventsTitle")}
+        </h2>
+        <ConfirmedEventList
+          events={events}
+          emptyLabel=""
+          labelledBy="restaurant-events-heading"
+          showDate
+        />
+      </div>
+    </section>
+  );
+}=== src/components/sections/VibeBooking.tsx
+import { useFormatter, useTranslations } from "next-intl";
+import { FaWhatsapp } from "react-icons/fa";
+import { convertCveToEur, parseCvePrice } from "@/utils/currency";
+import { Button } from "@/components/ui/Button";
+import type {
+  VibeBooking as VibeBookingData,
+  VibeEvent,
+} from "@/mocks/vibeEvents";
+import {
+  VIBE_DATE_FORMAT,
+  formatVibeSchedule,
+  getTicketLabelKey,
+  getVibeLocation,
+  parseVibeDate,
+} from "@/utils/vibe";
+import { buildWhatsAppHref } from "@/utils/whatsapp";
+
+type VibeBookingProps = {
+  event: VibeEvent;
+  booking: VibeBookingData;
+};
+
+export default function VibeBooking({
+  event,
+  booking: { whatsapp },
+}: VibeBookingProps) {
+  const t = useTranslations("Vibe.details.booking");
+  const format = useFormatter();
+  const { title, date, time, tickets } = event;
+  const location = getVibeLocation(event);
+  const schedule = formatVibeSchedule(event, (value) =>
+    format.dateTime(parseVibeDate(value), VIBE_DATE_FORMAT),
+  );
+
+  const message = `${t("message", {
+    title,
+    date: format.dateTime(parseVibeDate(date), VIBE_DATE_FORMAT),
+    time,
+  })}\n${schedule}\n${location}`;
+  const formatEur = (price: string, priceEur?: number) => {
+    const formatPrice = (value: number) =>
+      format.number(value, { style: "currency", currency: "EUR" });
+
+    if (priceEur != null) return formatPrice(priceEur);
+
+    const cve = parseCvePrice(price);
+
+    return cve === null ? "—" : `≈ ${formatPrice(convertCveToEur(cve))}`;
+  };
+
+  const getTicketName = (name: string) => {
+    const key = getTicketLabelKey(name);
+
+    return key ? t(`ticketTypes.${key}`) : name;
+  };
+  return (
+    <section
+      aria-labelledby="vibe-booking-heading"
+      className="flex flex-col gap-4 rounded-xl bg-background p-5 shadow-md"
+    >
+      <div className="flex flex-col gap-1">
+        <h2
+          id="vibe-booking-heading"
+          className="font-hero text-xl font-bold text-accent"
+        >
+          {t("title")}
+        </h2>
+        <p className="text-sm font-semibold text-charcoal">{schedule}</p>
+        <p className="text-sm text-muted">{location}</p>
+      </div>
+
+      {tickets && tickets.length > 0 && (
+        <div className="flex flex-col gap-4 border-t border-border pt-4">
+          <h3 className="text-xs font-medium text-muted">
+            {t("ticketsLabel")}
+          </h3>
+          {(["CVE", "EUR"] as const).map((currency) => (
+            <div key={currency} className="flex flex-col gap-3">
+              <h4 className="text-sm font-bold text-accent">
+                {t(`currency.${currency}`)}
+              </h4>
+              <ul className="flex flex-col gap-3">
+                {tickets.map(({ name, price, priceEur, description }) => (
+                  <li
+                    key={name}
+                    className="flex items-start justify-between gap-4"
+                  >
+                    <div className="flex flex-col">
+                      <span className="text-sm font-semibold text-charcoal">
+                        {getTicketName(name)}
+                      </span>
+                      {description && (
+                        <span className="text-xs text-muted">
+                          {description}
+                        </span>
+                      )}
+                    </div>
+                    <span className="shrink-0 text-sm font-semibold text-accent">
+                      {currency === "CVE" ? price : formatEur(price, priceEur)}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+          <p className="text-xs text-muted">{t("eurNote")}</p>
+        </div>
+      )}
+
+      <Button
+        variant="accent"
+        href={buildWhatsAppHref(whatsapp, message)}
+        target="_blank"
+        rel="noopener noreferrer"
+      >
+        <FaWhatsapp size={18} aria-hidden />
+        {t("cta")}
+      </Button>
+    </section>
+  );
+}
+=== src/utils/admin.ts
+import {
+  EVENT_CATEGORY_IDS,
+  EVENT_STATUS_IDS,
+  SUNSET_STATUS_IDS,
+} from "@/constants/admin";
+import type {
+  AdminEvent,
+  AdminEventInput,
+  AdminSunsetSpotInput,
+} from "@/types";
+import { TRANSLATION_LOCALES } from "@/constants/partnerMenu";
+export type TicketRow = {
+  name: string;
+  price: string;
+  priceEur: string;
+  description: string;
+};
+export type HighlightRow = { title: string; description: string };
+export type PolicyRow = { title: string; text: string };
+
+export type EventRows = {
+  tickets: TicketRow[];
+  highlights: HighlightRow[];
+  policy: PolicyRow[];
+};
+
+export const EMPTY_TICKET: TicketRow = {
+  name: "",
+  price: "",
+  priceEur: "",
+  description: "",
+};
+export const EMPTY_HIGHLIGHT: HighlightRow = { title: "", description: "" };
+export const EMPTY_POLICY: PolicyRow = { title: "", text: "" };
+
+export const EMPTY_EVENT_LISTS: Pick<
+  AdminEvent,
+  "tickets" | "highlights" | "policy"
+> = { tickets: [], highlights: [], policy: [] };
+
+const readText = (data: FormData, name: string) =>
+  String(data.get(name) ?? "").trim();
+
+const readOptional = (data: FormData, name: string) =>
+  readText(data, name) || null;
+
+export function isImageReference(value: string): boolean {
+  return value.startsWith("/") || /^https?:\/\//i.test(value);
+}
+
+export function toEventRows({
+  tickets,
+  highlights,
+  policy,
+}: Pick<AdminEvent, "tickets" | "highlights" | "policy">): EventRows {
+  return {
+    tickets: tickets.map(({ name, price, priceEur, description }) => ({
+      name,
+      price,
+      priceEur: priceEur == null ? "" : String(priceEur),
+      description: description ?? "",
+    })),
+    highlights,
+    policy,
+  };
+}
+function parseEurInput(value: string): number {
+  return /^\d+([.,]\d{1,2})?$/.test(value)
+    ? Number(value.replace(",", "."))
+    : Number.NaN;
+}
+function buildTickets(rows: TicketRow[]): AdminEventInput["tickets"] {
+  return rows
+    .filter(({ name, price }) => name.trim() || price.trim())
+    .map(({ name, price, priceEur, description }) => {
+      const eur = priceEur.trim();
+
+      return {
+        name: name.trim(),
+        price: price.trim(),
+        ...(eur ? { priceEur: parseEurInput(eur) } : {}),
+        ...(description.trim() ? { description: description.trim() } : {}),
+      };
+    });
+}
+
+function buildHighlights(rows: HighlightRow[]): AdminEventInput["highlights"] {
+  return rows
+    .filter(({ title, description }) => title.trim() || description.trim())
+    .map(({ title, description }) => ({
+      title: title.trim(),
+      description: description.trim(),
+    }));
+}
+
+function buildPolicy(rows: PolicyRow[]): AdminEventInput["policy"] {
+  return rows
+    .filter(({ title, text }) => title.trim() || text.trim())
+    .map(({ title, text }) => ({ title: title.trim(), text: text.trim() }));
+}
+function readEventTranslations(
+  data: FormData,
+): Pick<AdminEventInput, "translations"> {
+  if (!TRANSLATION_LOCALES.some((locale) => data.has(`title-${locale}`))) {
+    return {};
+  }
+
+  return {
+    translations: Object.fromEntries(
+      TRANSLATION_LOCALES.flatMap((locale) => {
+        const title = readText(data, `title-${locale}`);
+        const description = readText(data, `description-${locale}`);
+
+        if (!title && !description) return [];
+
+        return [
+          [
+            locale,
+            {
+              ...(title && { title }),
+              ...(description && { description }),
+            },
+          ],
+        ];
+      }),
+    ),
+  };
+}
+export function buildEventPayload(
+  data: FormData,
+  rows: EventRows,
+): AdminEventInput {
+  const category = readText(data, "category");
+  const status = readText(data, "status");
+
+  return {
+    title: readText(data, "title"),
+    description: readOptional(data, "description"),
+    ...readEventTranslations(data),
+    location: readText(data, "location"),
+    eventDate: readText(data, "eventDate"),
+    endDate: readOptional(data, "endDate"),
+    startTime: readText(data, "startTime"),
+    endTime: readOptional(data, "endTime"),
+    image: readOptional(data, "image"),
+    category: EVENT_CATEGORY_IDS.find((id) => id === category) ?? "EVENTS",
+    city: readText(data, "city"),
+    venueName: readOptional(data, "venueName"),
+    venueAddress: readOptional(data, "venueAddress"),
+    venueMapUrl: readOptional(data, "venueMapUrl"),
+    bookingWhatsapp: readOptional(data, "bookingWhatsapp"),
+    tickets: buildTickets(rows.tickets),
+    highlights: buildHighlights(rows.highlights),
+    policy: buildPolicy(rows.policy),
+    status: EVENT_STATUS_IDS.find((id) => id === status) ?? "PUBLISHED",
+  };
+}
+
+export function buildSunsetSpotPayload(data: FormData): AdminSunsetSpotInput {
+  const status = readText(data, "status");
+  const sortOrder = readText(data, "sortOrder");
+
+  return {
+    name: readText(data, "name"),
+    description: readOptional(data, "description"),
+    location: readText(data, "location"),
+    bestTime: readText(data, "bestTime"),
+    image: readText(data, "image"),
+    mapUrl: readText(data, "mapUrl"),
+    status: SUNSET_STATUS_IDS.find((id) => id === status) ?? "PUBLISHED",
+    sortOrder: sortOrder === "" ? 0 : Number(sortOrder),
+  };
+}

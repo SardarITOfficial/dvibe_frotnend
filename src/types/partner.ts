@@ -26,6 +26,7 @@ export type PartnerSidebarItem = PartnerNavItem & {
 
 export type PartnerIdentity = {
   name: string;
+  email: string;
   role: string;
   restaurantName: string | null;
 };

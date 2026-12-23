@@ -54,7 +54,8 @@
       "ticketDescription": "Beskrivelse (valgfritt)",
       "itemTitle": "Tittel",
       "itemDescription": "Beskrivelse",
-      "policyText": "Tekst til regelen"
+      "policyText": "Tekst til regelen",
+      "ticketPriceEur": "Pris i EUR (valgfritt)"
     },
     "errors": {
       "title": "Skriv inn tittelen på arrangementet.",

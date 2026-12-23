@@ -212,7 +212,16 @@
         "description": "Contactez directement l'organisateur sur WhatsApp pour réserver.",
         "ticketsLabel": "Types de billets",
         "cta": "Réserver sur WhatsApp",
-        "message": "Bonjour ! Je souhaiterais réserver pour {title} le {date} à {time}."
+        "message": "Bonjour ! Je souhaiterais réserver pour {title} le {date} à {time}.",
+        "currency": {
+          "CVE": "Prix en CVE",
+          "EUR": "Prix en EUR"
+        },
+        "eurNote": "≈ indique une conversion au taux de 1 EUR = 110,265 CVE.",
+        "ticketTypes": {
+          "adult": "Adulte",
+          "child": "Enfant"
+        }
       }
     },
     "items": {

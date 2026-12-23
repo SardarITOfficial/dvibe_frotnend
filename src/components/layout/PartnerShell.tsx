@@ -15,6 +15,7 @@ import {
   getPartnerIdentity,
   getPartnerSession,
   partnerLogout,
+  PROFILE_UPDATED_EVENT,
 } from "@/lib/api/partnerAuth";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import type {
@@ -50,9 +51,15 @@ export default function PartnerShell({ children }: PartnerShellProps) {
   useEffect(() => {
     if (status !== "ready") return;
 
-    getPartnerIdentity()
-      .then(setIdentity)
-      .catch(() => undefined);
+    const load = () => {
+      getPartnerIdentity()
+        .then(setIdentity)
+        .catch(() => undefined);
+    };
+
+    load();
+    window.addEventListener(PROFILE_UPDATED_EVENT, load);
+    return () => window.removeEventListener(PROFILE_UPDATED_EVENT, load);
   }, [status]);
   useEffect(() => {
     let isActive = true;
@@ -286,6 +293,15 @@ export default function PartnerShell({ children }: PartnerShellProps) {
                       )}
                     </div>
                     <div className="p-2">
+                      <Link
+                        href="/partner/account"
+                        role="menuitem"
+                        onClick={() => setIsUserMenuOpen(false)}
+                        className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-ink hover:bg-accent-soft"
+                      >
+                        <FiUser size={16} aria-hidden />
+                        {t("userProfile.title")}
+                      </Link>
                       <Button
                         type="button"
                         role="menuitem"

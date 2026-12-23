@@ -8,8 +8,13 @@ import type {
   AdminEventInput,
   AdminSunsetSpotInput,
 } from "@/types";
-
-export type TicketRow = { name: string; price: string; description: string };
+import { TRANSLATION_LOCALES } from "@/constants/partnerMenu";
+export type TicketRow = {
+  name: string;
+  price: string;
+  priceEur: string;
+  description: string;
+};
 export type HighlightRow = { title: string; description: string };
 export type PolicyRow = { title: string; text: string };
 
@@ -19,7 +24,12 @@ export type EventRows = {
   policy: PolicyRow[];
 };
 
-export const EMPTY_TICKET: TicketRow = { name: "", price: "", description: "" };
+export const EMPTY_TICKET: TicketRow = {
+  name: "",
+  price: "",
+  priceEur: "",
+  description: "",
+};
 export const EMPTY_HIGHLIGHT: HighlightRow = { title: "", description: "" };
 export const EMPTY_POLICY: PolicyRow = { title: "", text: "" };
 
@@ -44,24 +54,34 @@ export function toEventRows({
   policy,
 }: Pick<AdminEvent, "tickets" | "highlights" | "policy">): EventRows {
   return {
-    tickets: tickets.map(({ name, price, description }) => ({
+    tickets: tickets.map(({ name, price, priceEur, description }) => ({
       name,
       price,
+      priceEur: priceEur == null ? "" : String(priceEur),
       description: description ?? "",
     })),
     highlights,
     policy,
   };
 }
-
+function parseEurInput(value: string): number {
+  return /^\d+([.,]\d{1,2})?$/.test(value)
+    ? Number(value.replace(",", "."))
+    : Number.NaN;
+}
 function buildTickets(rows: TicketRow[]): AdminEventInput["tickets"] {
   return rows
     .filter(({ name, price }) => name.trim() || price.trim())
-    .map(({ name, price, description }) => ({
-      name: name.trim(),
-      price: price.trim(),
-      ...(description.trim() ? { description: description.trim() } : {}),
-    }));
+    .map(({ name, price, priceEur, description }) => {
+      const eur = priceEur.trim();
+
+      return {
+        name: name.trim(),
+        price: price.trim(),
+        ...(eur ? { priceEur: parseEurInput(eur) } : {}),
+        ...(description.trim() ? { description: description.trim() } : {}),
+      };
+    });
 }
 
 function buildHighlights(rows: HighlightRow[]): AdminEventInput["highlights"] {
@@ -78,7 +98,34 @@ function buildPolicy(rows: PolicyRow[]): AdminEventInput["policy"] {
     .filter(({ title, text }) => title.trim() || text.trim())
     .map(({ title, text }) => ({ title: title.trim(), text: text.trim() }));
 }
+function readEventTranslations(
+  data: FormData,
+): Pick<AdminEventInput, "translations"> {
+  if (!TRANSLATION_LOCALES.some((locale) => data.has(`title-${locale}`))) {
+    return {};
+  }
 
+  return {
+    translations: Object.fromEntries(
+      TRANSLATION_LOCALES.flatMap((locale) => {
+        const title = readText(data, `title-${locale}`);
+        const description = readText(data, `description-${locale}`);
+
+        if (!title && !description) return [];
+
+        return [
+          [
+            locale,
+            {
+              ...(title && { title }),
+              ...(description && { description }),
+            },
+          ],
+        ];
+      }),
+    ),
+  };
+}
 export function buildEventPayload(
   data: FormData,
   rows: EventRows,
@@ -89,6 +136,7 @@ export function buildEventPayload(
   return {
     title: readText(data, "title"),
     description: readOptional(data, "description"),
+    ...readEventTranslations(data),
     location: readText(data, "location"),
     eventDate: readText(data, "eventDate"),
     endDate: readOptional(data, "endDate"),

@@ -28,21 +28,22 @@ async function getPublishedApiEvents(
   return events.filter(({ status }) => status === "PUBLISHED");
 }
 
-export async function getVibeEvents(): Promise<VibeEvent[]> {
+export async function getVibeEvents(locale?: string): Promise<VibeEvent[]> {
   const events = await getPublishedApiEvents();
 
-  return events.map(mapApiEvent);
+  return events.map((event) => mapApiEvent(event, locale));
 }
 
 export async function getRestaurantEvents(
   restaurantId: string,
+  locale?: string,
 ): Promise<VibeEvent[]> {
   try {
     const events = await getPublishedApiEvents(restaurantId);
 
     return events
       .filter((event) => event.restaurantId === restaurantId)
-      .map(mapApiEvent);
+      .map((event) => mapApiEvent(event, locale));
   } catch {
     return [];
   }
@@ -50,11 +51,14 @@ export async function getRestaurantEvents(
 
 export async function getVibeEvent(
   id: string,
+  locale?: string,
 ): Promise<VibeEvent | undefined> {
   try {
     const event = await fetchApi<ApiEvent>(`/events/${encodeURIComponent(id)}`);
 
-    return event.status === "PUBLISHED" ? mapApiEvent(event) : undefined;
+    return event.status === "PUBLISHED"
+      ? mapApiEvent(event, locale)
+      : undefined;
   } catch (error) {
     if (error instanceof ApiError && error.status === 404) {
       return undefined;
@@ -68,8 +72,9 @@ export async function getConfirmedEvents(
   city: CityId,
   time: VibeTimeFilter,
   today: string,
+  locale?: string,
 ) {
-  const events = await getVibeEvents();
+  const events = await getVibeEvents(locale);
 
   return filterVibeEvents(filterByCity(events, city), {
     category: "all",

@@ -212,7 +212,16 @@
         "description": "Kontakta organizador diretu na WhatsApp pa rizerva.",
         "ticketsLabel": "Tipu di bilheti",
         "cta": "Rizerva na WhatsApp",
-        "message": "Olá! N kre rizerva pa {title} na {date} as {time}."
+        "message": "Olá! N kre rizerva pa {title} na {date} as {time}.",
+        "currency": {
+          "CVE": "Présu na CVE",
+          "EUR": "Présu na EUR"
+        },
+        "eurNote": "≈ krê fla konvertidu ku 1 EUR = 110,265 CVE.",
+        "ticketTypes": {
+          "adult": "Adultu",
+          "child": "Kriansa"
+        }
       }
     },
     "items": {

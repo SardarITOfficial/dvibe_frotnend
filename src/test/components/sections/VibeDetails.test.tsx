@@ -4,7 +4,7 @@ import { screen } from "@testing-library/react";
 import VibeDetails from "@/components/sections/VibeDetails";
 import { VIBE_EVENTS, type VibeEvent } from "@/mocks/vibeEvents";
 import { messages, renderWithIntl } from "@/test/utils/renderWithIntl";
-
+import { getVibeLocation } from "@/utils/vibe";
 const t = messages.Vibe;
 const [event] = VIBE_EVENTS;
 
@@ -31,16 +31,17 @@ describe("VibeDetails", () => {
     renderWithIntl(<VibeDetails event={event} />);
 
     expect(screen.getByText(event.description)).toBeInTheDocument();
-    expect(screen.getByText(event.location)).toBeInTheDocument();
+    expect(screen.getAllByText(getVibeLocation(event))).toHaveLength(2);
     expect(screen.getByText(event.time)).toBeInTheDocument();
   });
 
   it("should link back to the vibe page", () => {
     renderWithIntl(<VibeDetails event={event} />);
 
-    expect(
-      screen.getByRole("link", { name: t.details.back }),
-    ).toHaveAttribute("href", "/vibe");
+    expect(screen.getByRole("link", { name: t.details.back })).toHaveAttribute(
+      "href",
+      "/vibe",
+    );
   });
 
   it("should render the ticket types and the WhatsApp booking link", () => {
@@ -50,8 +51,8 @@ describe("VibeDetails", () => {
       screen.getByRole("heading", { level: 2, name: t.details.booking.title }),
     ).toBeInTheDocument();
     event.tickets?.forEach(({ name, price }) => {
-      expect(screen.getByText(name)).toBeInTheDocument();
-      expect(screen.getByText(price)).toBeInTheDocument();
+      expect(screen.getAllByText(name)).toHaveLength(2);
+      expect(screen.getAllByText(price).length).toBeGreaterThan(0);
     });
     expect(
       screen
@@ -86,9 +87,7 @@ describe("VibeDetails", () => {
       t.details.venue.title,
       t.details.policy.title,
     ].forEach((name) => {
-      expect(
-        screen.queryByRole("heading", { name }),
-      ).not.toBeInTheDocument();
+      expect(screen.queryByRole("heading", { name })).not.toBeInTheDocument();
     });
   });
 

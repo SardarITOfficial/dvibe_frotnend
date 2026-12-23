@@ -153,7 +153,7 @@ export default function PartnerUserProfile() {
     : data.role;
 
   return (
-    <div className="flex w-full max-w-5xl flex-col gap-6">
+    <div className="flex w-full flex-col gap-6">
       <PartnerPageHeader
         icon={FiUser}
         title={t("userProfile.title")}
@@ -168,7 +168,7 @@ export default function PartnerUserProfile() {
           {getInitials(name)}
         </span>
         <div className="flex min-w-0 flex-col items-center gap-2 sm:items-start">
-          <h2 className="max-w-full break-words text-2xl font-bold">{name}</h2>
+          <h2 className="max-w-full wrap-break-word text-2xl font-bold">{name}</h2>
           <p className="flex max-w-full items-center gap-2 text-sm text-background/80">
             <FiMail size={16} aria-hidden className="shrink-0" />
             <span className="min-w-0 break-all">{data.email}</span>

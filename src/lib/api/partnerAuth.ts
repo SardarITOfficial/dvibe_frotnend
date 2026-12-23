@@ -4,6 +4,8 @@ import { ApiError, request } from "./partnerClient";
 
 type LoginInput = { email: string; password: string };
 
+export const PROFILE_UPDATED_EVENT = "partner-profile-updated";
+
 export function partnerLogin(input: LoginInput) {
   return request<{ role: string }>({
     url: "/auth/login",
@@ -29,10 +31,12 @@ export async function getPartnerSession(): Promise<PartnerSession> {
   }
 }
 
-
 export async function getPartnerIdentity(): Promise<PartnerIdentity> {
   const [user, restaurant] = await Promise.all([
-    request<{ name: string; role: string }>({ url: "/auth/me", method: "GET" }),
+    request<{ name: string; email: string; role: string }>({
+      url: "/auth/me",
+      method: "GET",
+    }),
     request<{ name: string }>({
       url: "/partner/restaurant",
       method: "GET",
@@ -41,7 +45,20 @@ export async function getPartnerIdentity(): Promise<PartnerIdentity> {
 
   return {
     name: user.name,
+    email: user.email,
     role: user.role,
     restaurantName: restaurant?.name ?? null,
   };
+}
+
+export function updateProfile(name: string) {
+  return request<unknown>({ url: "/auth/me", method: "PUT", data: { name } });
+}
+
+export function changePassword(currentPassword: string, newPassword: string) {
+  return request<unknown>({
+    url: "/auth/me/password",
+    method: "PATCH",
+    data: { currentPassword, newPassword },
+  });
 }

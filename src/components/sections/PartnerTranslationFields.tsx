@@ -5,17 +5,22 @@ import { FiAlignLeft, FiGlobe } from "react-icons/fi";
 
 import FormField from "@/components/common/FormField";
 import { TRANSLATION_LOCALES } from "@/constants/partnerMenu";
-import type { PartnerTranslations } from "@/types";
-import { getTranslationValue } from "@/utils/partnerMenu";
 
 type PartnerTranslationFieldsProps = {
-  translations: PartnerTranslations | null;
+  translations: Record<
+    string,
+    { name?: string; title?: string; description?: string }
+  > | null;
   onChange: () => void;
+  primaryField?: "name" | "title";
+  primaryLabel?: string;
 };
 
 export default function PartnerTranslationFields({
   translations,
   onChange,
+  primaryField = "name",
+  primaryLabel,
 }: PartnerTranslationFieldsProps) {
   const t = useTranslations("PartnerMenu");
 
@@ -38,21 +43,17 @@ export default function PartnerTranslationFields({
                 {t(`languages.${locale}`)}
               </p>
               <FormField
-                name={`name-${locale}`}
-                label={t("fields.name")}
+                name={`${primaryField}-${locale}`}
+                label={primaryLabel ?? t("fields.name")}
                 icon={<FiGlobe size={16} strokeWidth={1.5} />}
-                defaultValue={getTranslationValue(translations, locale, "name")}
+                defaultValue={translations?.[locale]?.[primaryField] ?? ""}
                 onChange={onChange}
               />
               <FormField
                 name={`description-${locale}`}
                 label={t("fields.description")}
                 icon={<FiAlignLeft size={16} strokeWidth={1.5} />}
-                defaultValue={getTranslationValue(
-                  translations,
-                  locale,
-                  "description",
-                )}
+                defaultValue={translations?.[locale]?.description ?? ""}
                 multiline
                 onChange={onChange}
               />

@@ -222,7 +222,7 @@ export default function PartnerReservationsManager() {
                   </span>
                 </div>
 
-                <div className="mt-auto flex flex-wrap justify-end gap-2 border-t border-border pt-3">
+                <div className="mt-auto grid grid-cols-2 gap-2 border-t border-border pt-3 *:justify-center [&>*:last-child:nth-child(odd)]:col-span-2">
                   <Button
                     type="button"
                     variant="soft"

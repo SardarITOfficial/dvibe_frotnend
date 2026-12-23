@@ -12,6 +12,7 @@ export type VibeTicketType = {
   name: string;
   price: string;
   description?: string;
+  priceEur?: number;
 };
 
 export type VibeHighlight = {
@@ -44,6 +45,8 @@ export type VibeEvent = {
   highlights?: VibeHighlight[];
   policy?: VibePolicyTerm[];
   booking?: VibeBooking;
+  endTime?: string;
+  venueName?: string;
 };
 
 export const VIBE_EVENTS: VibeEvent[] = [

@@ -151,7 +151,8 @@
       "policyText": "Text",
       "sortOrder": "Sort order",
       "status": "Status",
-      "highlight": "Highlight"
+      "highlight": "Highlight",
+      "ticketPriceEur": "Price in EUR (optional)"
     },
     "sections": {
       "basics": "Basic information",

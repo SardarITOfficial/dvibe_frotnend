@@ -33,7 +33,7 @@ export default function PartnerPhotosManager() {
   const photos = useAsyncResource(listPartnerPhotos);
   const [isBusy, setIsBusy] = useState(false);
   const [pendingRemove, setPendingRemove] = useState<PartnerPhoto | null>(null);
-
+  const [isRemovingLogo, setIsRemovingLogo] = useState(false);
   function pickImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -101,7 +101,13 @@ export default function PartnerPhotosManager() {
       }
     }, t("photos.logoSaved"));
   }
+  async function handleLogoRemove() {
+    await runAction(async () => {
+      restaurant.setData(await updatePartnerRestaurant({ logo: null }));
+    }, t("photos.logoRemoved"));
 
+    setIsRemovingLogo(false);
+  }
   async function handleSetCover(url: string) {
     await runAction(async () => {
       restaurant.setData(await updatePartnerRestaurant({ coverImage: url }));
@@ -182,6 +188,17 @@ export default function PartnerPhotosManager() {
           </label>
         }
       />
+      {restaurant.data.logo && (
+        <Button
+          type="button"
+          variant="danger"
+          size="sm"
+          disabled={isBusy}
+          onClick={() => setIsRemovingLogo(true)}
+        >
+          {t("photos.removeLogo")}
+        </Button>
+      )}
       <PartnerPanel title={t("photos.logo")}>
         <div className="flex items-center gap-4">
           {restaurant.data.logo && (
@@ -210,7 +227,6 @@ export default function PartnerPhotosManager() {
         </div>
       </PartnerPanel>
       <PartnerPanel title={`${t("photos.title")} (${gallery.length})`}>
-
         {gallery.length === 0 ? (
           <p className="rounded-xl border border-dashed border-border p-8 text-center text-muted">
             {t("photos.empty")}
@@ -278,6 +294,16 @@ export default function PartnerPhotosManager() {
         isBusy={isBusy}
         onConfirm={() => pendingRemove && handleRemove(pendingRemove)}
         onClose={() => setPendingRemove(null)}
+      />
+      <ConfirmModal
+        isOpen={isRemovingLogo}
+        title={t("photos.removeLogo")}
+        message={t("photos.confirmRemoveLogo")}
+        confirmLabel={t("photos.removeLogo")}
+        cancelLabel={t("cancel")}
+        isBusy={isBusy}
+        onConfirm={handleLogoRemove}
+        onClose={() => setIsRemovingLogo(false)}
       />
     </div>
   );

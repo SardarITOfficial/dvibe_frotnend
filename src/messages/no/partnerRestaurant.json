@@ -64,7 +64,10 @@
       "invalidType": "Bare JPEG-, PNG- eller WebP-bilder er tillatt.",
       "tooLarge": "Bildet kan være maks 5 MB.",
       "needProfile": "Opprett restaurantprofilen før du legger til bilder.",
-      "goToProfile": "Gå til profil"
+      "goToProfile": "Gå til profil",
+      "removeLogo": "Fjern logo",
+      "confirmRemoveLogo": "Fjerne restaurantens logo?",
+      "logoRemoved": "Logoen er fjernet"
     }
   }
 }

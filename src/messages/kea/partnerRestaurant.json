@@ -64,7 +64,10 @@
       "invalidType": "So imagen JPEG, PNG o WebP é permitidu.",
       "tooLarge": "Imagen ten ki ten 5 MB o menus.",
       "needProfile": "Kria perfil di restorante antis di djunta fotu.",
-      "goToProfile": "Bai pa perfil"
+      "goToProfile": "Bai pa perfil",
+      "removeLogo": "Tira logo",
+      "confirmRemoveLogo": "Tira logo di restauranti?",
+      "logoRemoved": "Logo tiradu"
     }
   }
 }

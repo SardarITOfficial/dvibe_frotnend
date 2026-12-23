@@ -64,7 +64,10 @@
       "invalidType": "Seules les images JPEG, PNG ou WebP sont autorisées.",
       "tooLarge": "L'image ne doit pas dépasser 5 Mo.",
       "needProfile": "Créez le profil du restaurant avant d'ajouter des photos.",
-      "goToProfile": "Aller au profil"
+      "goToProfile": "Aller au profil",
+      "removeLogo": "Supprimer le logo",
+      "confirmRemoveLogo": "Supprimer le logo du restaurant ?",
+      "logoRemoved": "Logo supprimé"
     }
   }
 }

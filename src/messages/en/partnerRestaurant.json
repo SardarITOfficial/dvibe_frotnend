@@ -110,7 +110,10 @@
       "logoSaved": "Logo updated.",
       "coverSaved": "Cover photo updated.",
       "removed": "Photo removed.",
-      "confirmRemove": "Remove this photo? This cannot be undone."
+      "confirmRemove": "Remove this photo? This cannot be undone.",
+      "removeLogo": "Remove logo",
+      "confirmRemoveLogo": "Remove the restaurant logo?",
+      "logoRemoved": "Logo removed"
     }
   }
 }

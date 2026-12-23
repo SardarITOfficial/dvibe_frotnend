@@ -126,10 +126,10 @@ describe("getVibeDateRange", () => {
     });
   });
 
-  it("should return seven days for this week and an open end for upcoming", () => {
+  it("should return Monday to Sunday for this week and an open end for upcoming", () => {
     expect(getVibeDateRange("week", SATURDAY)).toEqual({
-      from: "2026-11-21",
-      to: "2026-11-27",
+      from: "2026-11-16",
+      to: "2026-11-22",
     });
     expect(getVibeDateRange("upcoming", SATURDAY)).toEqual({
       from: "2026-11-21",
@@ -207,19 +207,14 @@ describe("filterVibeEvents", () => {
           today: SATURDAY,
         }),
       ),
-    ).toEqual([
-      "morna-night",
-      "acoustic-sessions",
-      "street-market",
-      "rooftop-party",
-    ]);
+    ).toEqual(["morna-night", "acoustic-sessions"]);
   });
 
   it("should combine category and time", () => {
     const result = filterVibeEvents(EVENTS, {
       category: "nightlife",
       time: "week",
-      today: SATURDAY,
+      today: "2026-11-25",
     });
 
     expect(getIds(result)).toEqual(["rooftop-party"]);

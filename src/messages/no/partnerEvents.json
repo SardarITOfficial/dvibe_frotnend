@@ -1,0 +1,108 @@
+{
+  "PartnerEvents": {
+    "title": "Arrangementer",
+    "description": "Opprett arrangementer og publiser dem på profilen din og Vibe-siden.",
+    "loading": "Laster inn...",
+    "loadFailed": "Kunne ikke laste arrangementene dine.",
+    "retry": "Prøv igjen",
+    "generic": "Noe gikk galt. Prøv igjen.",
+    "needProfile": "Opprett restaurantprofilen før du legger til arrangementer.",
+    "goToProfile": "Gå til profilen",
+    "close": "Lukk",
+    "cancel": "Avbryt",
+    "save": "Lagre",
+    "add": "Legg til arrangement",
+    "addTitle": "Legg til arrangement",
+    "editTitle": "Rediger arrangement",
+    "edit": "Rediger",
+    "delete": "Slett",
+    "publish": "Publiser",
+    "unpublish": "Avpubliser",
+    "confirmDelete": "Slette dette arrangementet?",
+    "empty": "Ingen arrangementer ennå.",
+    "noLimit": "Ingen grense",
+    "columns": {
+      "title": "Arrangement",
+      "when": "Dato og klokkeslett",
+      "capacity": "Kapasitet",
+      "status": "Status",
+      "actions": "Handlinger"
+    },
+    "statuses": {
+      "DRAFT": "Utkast",
+      "PUBLISHED": "Publisert"
+    },
+    "fields": {
+      "title": "Tittel på arrangementet",
+      "description": "Beskrivelse",
+      "image": "Bilde av arrangementet (valgfritt)",
+      "eventDate": "Startdato",
+      "startTime": "Starttidspunkt",
+      "endTime": "Sluttidspunkt (valgfritt)",
+      "capacity": "Kapasitet (valgfritt)",
+      "status": "Status",
+      "location": "Sted",
+      "category": "Kategori",
+      "city": "By",
+      "endDate": "Sluttdato (valgfritt)",
+      "venueName": "Navn på stedet",
+      "venueAddress": "Adressen til stedet",
+      "venueMapUrl": "Kartlenke til stedet",
+      "bookingWhatsapp": "WhatsApp-nummer for bestilling",
+      "ticketName": "Billettnavn",
+      "ticketPrice": "Pris",
+      "ticketDescription": "Beskrivelse (valgfritt)",
+      "itemTitle": "Tittel",
+      "itemDescription": "Beskrivelse",
+      "policyText": "Tekst til regelen"
+    },
+    "errors": {
+      "title": "Skriv inn tittelen på arrangementet.",
+      "eventDate": "Velg datoen for arrangementet.",
+      "startTime": "Velg starttidspunkt.",
+      "capacity": "Kapasiteten må være et helt tall på minst 1.",
+      "eventDatePast": "Datoen kan ikke være tilbake i tid.",
+      "location": "Skriv inn stedet.",
+      "endDate": "Sluttdatoen kan ikke være før startdatoen.",
+      "endTime": "Skriv inn et gyldig sluttidspunkt.",
+      "image": "Skriv inn en gyldig bildeadresse.",
+      "venueMapUrl": "Skriv inn en gyldig kartlenke.",
+      "bookingWhatsapp": "Skriv inn et gyldig WhatsApp-nummer.",
+      "tickets": "Hver billett må ha navn og pris.",
+      "highlights": "Hvert høydepunkt må ha tittel og beskrivelse.",
+      "policy": "Hvert vilkår må ha tittel og tekst."
+    },
+    "image": {
+      "upload": "Last opp bilde",
+      "uploading": "Laster opp...",
+      "tooLarge": "Bildet er for stort (maks 5 MB).",
+      "uploadFailed": "Kunne ikke laste opp bildet. Prøv igjen."
+    },
+    "repost": "Publiser på nytt",
+    "sections": {
+      "basics": "Grunnleggende informasjon",
+      "dateTime": "Dato og klokkeslett",
+      "image": "Bilde",
+      "venue": "Sted og bestilling",
+      "tickets": "Billetter",
+      "highlights": "Høydepunkter",
+      "policy": "Vilkår",
+      "publishing": "Publisering"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Livemusikk",
+      "EVENTS": "Arrangementer",
+      "NIGHTLIFE": "Uteliv"
+    },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
+    "repeater": {
+      "addTicket": "Legg til billett",
+      "addHighlight": "Legg til høydepunkt",
+      "addPolicy": "Legg til vilkår",
+      "remove": "Fjern"
+    }
+  }
+}

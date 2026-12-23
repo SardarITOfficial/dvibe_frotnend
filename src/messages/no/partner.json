@@ -19,7 +19,8 @@
       "tables": "Bord",
       "notes": "Anmeldelser",
       "promotions": "Kampanjer",
-      "settings": "Innstillinger"
+      "settings": "Innstillinger",
+      "events": "Arrangementer"
     },
     "shell": {
       "title": "Partnerportal",
@@ -38,7 +39,10 @@
     "login": {
       "title": "Partnerinnlogging",
       "description": "Logg inn for å administrere virksomheten din på DVIBE.",
-      "submit": "Logg inn"
+      "submit": "Logg inn",
+      "badge": "Restaurantpartner",
+      "panelTitle": "Driv restauranten din med DVIBE",
+      "panelDescription": "Administrer meny, hentebestillinger og reservasjoner i ett dashbord."
     },
     "fields": {
       "email": "E-postadresse",
@@ -70,7 +74,8 @@
       "restaurantStatus": {
         "label": "Restaurant",
         "OPEN": "Åpen",
-        "CLOSED": "Stengt"
+        "CLOSED": "Stengt",
+        "INACTIVE": "Inaktiv"
       },
       "charts": {
         "itemsPerCategory": "Elementer per kategori",
@@ -182,7 +187,12 @@
       "actions": "Handlinger",
       "items": "Elementer",
       "generic": "Noe gikk galt. Prøv igjen.",
-      "invalidTransition": "Denne statusendringen er ikke tillatt."
+      "invalidTransition": "Denne statusendringen er ikke tillatt.",
+      "confirmTitle": "Bekreft statusendring",
+      "confirmStatus": "Endre bestilling {order} til {status}?",
+      "confirm": "Bekreft",
+      "cancel": "Avbryt",
+      "statusUpdated": "Bestillingsstatusen er oppdatert."
     },
     "orders": {
       "title": "Bestillinger",
@@ -211,6 +221,41 @@
       "guests": "Gjester",
       "request": "Spesiell forespørsel",
       "clearDate": "Fjern dato"
+    },
+    "invoicing": {
+      "title": "Fakturering",
+      "description": "Salg fra fullførte bestillinger.",
+      "periods": {
+        "today": "I dag",
+        "week": "Denne uken",
+        "month": "Denne måneden",
+        "year": "I år"
+      },
+      "revenue": "Inntekter",
+      "orders": "Fullførte bestillinger",
+      "average": "Gjennomsnittlig bestilling",
+      "largest": "Største bestilling",
+      "latest": "Siste salg",
+      "completed": "Fullført",
+      "amount": "Beløp",
+      "empty": "Ingen fakturaer ennå."
+    },
+    "reviews": {
+      "title": "Anmeldelser",
+      "description": "Se hva kundene sier, og velg hvilke anmeldelser som vises på siden din.",
+      "empty": "Ingen anmeldelser funnet.",
+      "rating": "Vurdering",
+      "comment": "Kommentar",
+      "noComment": "Ingen kommentar",
+      "status": {
+        "PENDING": "Venter",
+        "APPROVED": "Godkjent",
+        "HIDDEN": "Skjult"
+      },
+      "actions": {
+        "APPROVED": "Godkjenn",
+        "HIDDEN": "Skjul"
+      }
     }
   }
 }

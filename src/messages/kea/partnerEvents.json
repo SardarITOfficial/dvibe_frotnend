@@ -1,0 +1,108 @@
+{
+  "PartnerEvents": {
+    "title": "Iventus",
+    "description": "Kria iventus i publika-s na bu perfil i na pájina Vibe.",
+    "loading": "Ta karega...",
+    "loadFailed": "Ka foi pusível karega bus iventus.",
+    "retry": "Tenta di novu",
+    "generic": "Algun kuza ka kore dretu. Tenta di novu.",
+    "needProfile": "Kria perfil di bu restauranti antis di djunta iventus.",
+    "goToProfile": "Bai pa perfil",
+    "close": "Fitxa",
+    "cancel": "Kansela",
+    "save": "Guarda",
+    "add": "Djunta iventu",
+    "addTitle": "Djunta iventu",
+    "editTitle": "Edita iventu",
+    "edit": "Edita",
+    "delete": "Paga",
+    "publish": "Publika",
+    "unpublish": "Tira di publikason",
+    "confirmDelete": "Paga es iventu?",
+    "empty": "Inda ka ten iventu.",
+    "noLimit": "Sen limiti",
+    "columns": {
+      "title": "Iventu",
+      "when": "Data i ora",
+      "capacity": "Kapasidadi",
+      "status": "Stadu",
+      "actions": "Asons"
+    },
+    "statuses": {
+      "DRAFT": "Raskunhu",
+      "PUBLISHED": "Publikadu"
+    },
+    "fields": {
+      "title": "Títulu di iventu",
+      "description": "Diskrison",
+      "image": "Imajen di iventu (opsional)",
+      "eventDate": "Data di komesu",
+      "startTime": "Ora di komesu",
+      "endTime": "Ora di fin (opsional)",
+      "capacity": "Kapasidadi (opsional)",
+      "status": "Stadu",
+      "location": "Lokal",
+      "category": "Kategoria",
+      "city": "Sidadi",
+      "endDate": "Data di fin (opsional)",
+      "venueName": "Nomi di lokal",
+      "venueAddress": "Endereso di lokal",
+      "venueMapUrl": "Link di mapa di lokal",
+      "bookingWhatsapp": "Númeru di WhatsApp pa rizervas",
+      "ticketName": "Nomi di bilheti",
+      "ticketPrice": "Presu",
+      "ticketDescription": "Diskrison (opsional)",
+      "itemTitle": "Títulu",
+      "itemDescription": "Diskrison",
+      "policyText": "Testu di regra"
+    },
+    "errors": {
+      "title": "Skrebe títulu di iventu.",
+      "eventDate": "Skodje data di iventu.",
+      "startTime": "Skodje ora di komesu.",
+      "capacity": "Kapasidadi ten ki ser un númeru interu di 1 pa riba.",
+      "eventDatePast": "Data di iventu ka pode ser na pasadu.",
+      "location": "Skrebe lokal.",
+      "endDate": "Data di fin ka pode ser antis di data di komesu.",
+      "endTime": "Skrebe un ora di fin válidu.",
+      "image": "Skrebe un URL di imajen válidu.",
+      "venueMapUrl": "Skrebe un link di mapa válidu.",
+      "bookingWhatsapp": "Skrebe un númeru di WhatsApp válidu.",
+      "tickets": "Kada bilheti meste ten nomi i presu.",
+      "highlights": "Kada distaki meste ten títulu i diskrison.",
+      "policy": "Kada kondison meste ten títulu i testu."
+    },
+    "image": {
+      "upload": "Karega imajen",
+      "uploading": "Ta karega...",
+      "tooLarge": "Imajen é txeu grandi (máx. 5 MB).",
+      "uploadFailed": "Ka foi pusível karega imajen. Tenta di novu."
+    },
+    "repost": "Publika di novu",
+    "sections": {
+      "basics": "Informason báziku",
+      "dateTime": "Data i ora",
+      "image": "Imajen",
+      "venue": "Lokal i rizerva",
+      "tickets": "Bilhetis",
+      "highlights": "Distakis",
+      "policy": "Regras",
+      "publishing": "Publikason"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Múzika ao vivu",
+      "EVENTS": "Iventus",
+      "NIGHTLIFE": "Vida noturnu"
+    },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
+    "repeater": {
+      "addTicket": "Djunta bilheti",
+      "addHighlight": "Djunta distaki",
+      "addPolicy": "Djunta kondison",
+      "remove": "Tira"
+    }
+  }
+}

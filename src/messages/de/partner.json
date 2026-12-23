@@ -19,7 +19,8 @@
       "tables": "Tische",
       "notes": "Bewertungen",
       "promotions": "Aktionen",
-      "settings": "Einstellungen"
+      "settings": "Einstellungen",
+      "events": "Veranstaltungen"
     },
     "shell": {
       "title": "Partnerportal",
@@ -38,7 +39,10 @@
     "login": {
       "title": "Partner-Login",
       "description": "Melden Sie sich an, um Ihr Geschäft auf DVIBE zu verwalten.",
-      "submit": "Anmelden"
+      "submit": "Anmelden",
+      "badge": "Restaurantpartner",
+      "panelTitle": "Führen Sie Ihr Restaurant mit DVIBE",
+      "panelDescription": "Verwalten Sie Speisekarte, Abholbestellungen und Reservierungen in einem Dashboard."
     },
     "fields": {
       "email": "E-Mail-Adresse",
@@ -70,7 +74,8 @@
       "restaurantStatus": {
         "label": "Restaurant",
         "OPEN": "Geöffnet",
-        "CLOSED": "Geschlossen"
+        "CLOSED": "Geschlossen",
+        "INACTIVE": "Inaktiv"
       },
       "charts": {
         "itemsPerCategory": "Einträge pro Kategorie",
@@ -182,7 +187,12 @@
       "actions": "Aktionen",
       "items": "Positionen",
       "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
-      "invalidTransition": "Diese Statusänderung ist nicht erlaubt."
+      "invalidTransition": "Diese Statusänderung ist nicht erlaubt.",
+      "confirmTitle": "Statusänderung bestätigen",
+      "confirmStatus": "Bestellung {order} auf {status} setzen?",
+      "confirm": "Bestätigen",
+      "cancel": "Abbrechen",
+      "statusUpdated": "Bestellstatus aktualisiert."
     },
     "orders": {
       "title": "Bestellungen",
@@ -211,6 +221,41 @@
       "guests": "Gäste",
       "request": "Besonderer Wunsch",
       "clearDate": "Datum löschen"
+    },
+    "invoicing": {
+      "title": "Abrechnung",
+      "description": "Umsätze aus abgeschlossenen Bestellungen.",
+      "periods": {
+        "today": "Heute",
+        "week": "Diese Woche",
+        "month": "Dieser Monat",
+        "year": "Dieses Jahr"
+      },
+      "revenue": "Umsatz",
+      "orders": "Abgeschlossene Bestellungen",
+      "average": "Durchschnittliche Bestellung",
+      "largest": "Größte Bestellung",
+      "latest": "Neueste Verkäufe",
+      "completed": "Abgeschlossen",
+      "amount": "Betrag",
+      "empty": "Noch keine Rechnungen."
+    },
+    "reviews": {
+      "title": "Bewertungen",
+      "description": "Sehen Sie, was Gäste sagen, und wählen Sie, welche Bewertungen auf Ihrer Seite erscheinen.",
+      "empty": "Keine Bewertungen gefunden.",
+      "rating": "Bewertung",
+      "comment": "Kommentar",
+      "noComment": "Kein Kommentar",
+      "status": {
+        "PENDING": "Ausstehend",
+        "APPROVED": "Freigegeben",
+        "HIDDEN": "Ausgeblendet"
+      },
+      "actions": {
+        "APPROVED": "Freigeben",
+        "HIDDEN": "Ausblenden"
+      }
     }
   }
 }

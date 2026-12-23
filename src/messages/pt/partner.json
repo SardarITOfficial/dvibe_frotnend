@@ -37,7 +37,8 @@
       "largest": "Maior pedido",
       "latest": "Últimas vendas",
       "completed": "Concluído",
-      "empty": "Sem vendas neste período."
+      "empty": "Sem vendas neste período.",
+      "amount": "Montante"
     },
     "shell": {
       "title": "Portal de Parceiros",
@@ -91,7 +92,8 @@
       "restaurantStatus": {
         "label": "Restaurante",
         "OPEN": "Aberto",
-        "CLOSED": "Fechado"
+        "CLOSED": "Fechado",
+        "INACTIVE": "Inativo"
       },
       "charts": {
         "itemsPerCategory": "Itens por categoria",
@@ -203,7 +205,12 @@
       "actions": "Ações",
       "items": "Itens",
       "generic": "Algo correu mal. Tente novamente.",
-      "invalidTransition": "Esta alteração de estado não é permitida."
+      "invalidTransition": "Esta alteração de estado não é permitida.",
+      "confirmTitle": "Confirmar alteração de estado",
+      "confirmStatus": "Alterar o pedido {order} para {status}?",
+      "confirm": "Confirmar",
+      "cancel": "Cancelar",
+      "statusUpdated": "Estado do pedido atualizado."
     },
     "orders": {
       "title": "Pedidos",

@@ -1,0 +1,108 @@
+{
+  "PartnerEvents": {
+    "title": "Veranstaltungen",
+    "description": "Erstellen Sie Veranstaltungen und veröffentlichen Sie sie in Ihrem Profil und auf der Vibe-Seite.",
+    "loading": "Wird geladen...",
+    "loadFailed": "Ihre Veranstaltungen konnten nicht geladen werden.",
+    "retry": "Erneut versuchen",
+    "generic": "Etwas ist schiefgelaufen. Bitte versuchen Sie es erneut.",
+    "needProfile": "Erstellen Sie Ihr Restaurantprofil, bevor Sie Veranstaltungen hinzufügen.",
+    "goToProfile": "Zum Profil",
+    "close": "Schließen",
+    "cancel": "Abbrechen",
+    "save": "Speichern",
+    "add": "Veranstaltung hinzufügen",
+    "addTitle": "Veranstaltung hinzufügen",
+    "editTitle": "Veranstaltung bearbeiten",
+    "edit": "Bearbeiten",
+    "delete": "Löschen",
+    "publish": "Veröffentlichen",
+    "unpublish": "Veröffentlichung aufheben",
+    "confirmDelete": "Diese Veranstaltung löschen?",
+    "empty": "Noch keine Veranstaltungen.",
+    "noLimit": "Unbegrenzt",
+    "columns": {
+      "title": "Veranstaltung",
+      "when": "Datum & Uhrzeit",
+      "capacity": "Kapazität",
+      "status": "Status",
+      "actions": "Aktionen"
+    },
+    "statuses": {
+      "DRAFT": "Entwurf",
+      "PUBLISHED": "Veröffentlicht"
+    },
+    "fields": {
+      "title": "Titel der Veranstaltung",
+      "description": "Beschreibung",
+      "image": "Veranstaltungsbild (optional)",
+      "eventDate": "Startdatum",
+      "startTime": "Startzeit",
+      "endTime": "Endzeit (optional)",
+      "capacity": "Kapazität (optional)",
+      "status": "Status",
+      "location": "Ort",
+      "category": "Kategorie",
+      "city": "Stadt",
+      "endDate": "Enddatum (optional)",
+      "venueName": "Name des Veranstaltungsorts",
+      "venueAddress": "Adresse des Veranstaltungsorts",
+      "venueMapUrl": "Kartenlink zum Veranstaltungsort",
+      "bookingWhatsapp": "WhatsApp-Nummer für Buchungen",
+      "ticketName": "Name des Tickets",
+      "ticketPrice": "Preis",
+      "ticketDescription": "Beschreibung (optional)",
+      "itemTitle": "Titel",
+      "itemDescription": "Beschreibung",
+      "policyText": "Richtlinientext"
+    },
+    "errors": {
+      "title": "Geben Sie den Titel der Veranstaltung ein.",
+      "eventDate": "Wählen Sie das Datum der Veranstaltung.",
+      "startTime": "Wählen Sie die Startzeit.",
+      "capacity": "Die Kapazität muss eine ganze Zahl ab 1 sein.",
+      "eventDatePast": "Das Datum der Veranstaltung darf nicht in der Vergangenheit liegen.",
+      "location": "Geben Sie den Ort ein.",
+      "endDate": "Das Enddatum darf nicht vor dem Startdatum liegen.",
+      "endTime": "Geben Sie eine gültige Endzeit ein.",
+      "image": "Geben Sie eine gültige Bild-URL ein.",
+      "venueMapUrl": "Geben Sie einen gültigen Kartenlink ein.",
+      "bookingWhatsapp": "Geben Sie eine gültige WhatsApp-Nummer ein.",
+      "tickets": "Jedes Ticket braucht einen Namen und einen Preis.",
+      "highlights": "Jedes Highlight braucht einen Titel und eine Beschreibung.",
+      "policy": "Jede Bedingung braucht einen Titel und einen Text."
+    },
+    "image": {
+      "upload": "Bild hochladen",
+      "uploading": "Wird hochgeladen...",
+      "tooLarge": "Das Bild ist zu groß (max. 5 MB).",
+      "uploadFailed": "Das Bild konnte nicht hochgeladen werden. Versuchen Sie es erneut."
+    },
+    "repost": "Erneut veröffentlichen",
+    "sections": {
+      "basics": "Grundinformationen",
+      "dateTime": "Datum und Uhrzeit",
+      "image": "Bild",
+      "venue": "Ort und Buchung",
+      "tickets": "Tickets",
+      "highlights": "Highlights",
+      "policy": "Richtlinien",
+      "publishing": "Veröffentlichung"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Livemusik",
+      "EVENTS": "Veranstaltungen",
+      "NIGHTLIFE": "Nachtleben"
+    },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
+    "repeater": {
+      "addTicket": "Ticket hinzufügen",
+      "addHighlight": "Highlight hinzufügen",
+      "addPolicy": "Bedingung hinzufügen",
+      "remove": "Entfernen"
+    }
+  }
+}

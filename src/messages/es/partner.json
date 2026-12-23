@@ -19,7 +19,8 @@
       "tables": "Mesas",
       "notes": "Reseñas",
       "promotions": "Promociones",
-      "settings": "Ajustes"
+      "settings": "Ajustes",
+      "events": "Eventos"
     },
     "shell": {
       "title": "Portal de socios",
@@ -38,7 +39,10 @@
     "login": {
       "title": "Acceso de socios",
       "description": "Inicia sesión para gestionar tu negocio en DVIBE.",
-      "submit": "Iniciar sesión"
+      "submit": "Iniciar sesión",
+      "badge": "Restaurante asociado",
+      "panelTitle": "Gestiona tu restaurante en DVIBE",
+      "panelDescription": "Gestiona tu menú, pedidos para llevar y reservas desde un solo panel."
     },
     "fields": {
       "email": "Correo electrónico",
@@ -70,7 +74,8 @@
       "restaurantStatus": {
         "label": "Restaurante",
         "OPEN": "Abierto",
-        "CLOSED": "Cerrado"
+        "CLOSED": "Cerrado",
+        "INACTIVE": "Inactivo"
       },
       "charts": {
         "itemsPerCategory": "Platos por categoría",
@@ -182,7 +187,12 @@
       "actions": "Acciones",
       "items": "Platos",
       "generic": "Algo salió mal. Inténtalo de nuevo.",
-      "invalidTransition": "Este cambio de estado no está permitido."
+      "invalidTransition": "Este cambio de estado no está permitido.",
+      "confirmTitle": "Confirmar cambio de estado",
+      "confirmStatus": "¿Cambiar el pedido {order} a {status}?",
+      "confirm": "Confirmar",
+      "cancel": "Cancelar",
+      "statusUpdated": "Estado del pedido actualizado."
     },
     "orders": {
       "title": "Pedidos",
@@ -211,6 +221,41 @@
       "guests": "Comensales",
       "request": "Petición especial",
       "clearDate": "Borrar fecha"
+    },
+    "invoicing": {
+      "title": "Facturación",
+      "description": "Ventas de pedidos completados.",
+      "periods": {
+        "today": "Hoy",
+        "week": "Esta semana",
+        "month": "Este mes",
+        "year": "Este año"
+      },
+      "revenue": "Ingresos",
+      "orders": "Pedidos completados",
+      "average": "Pedido medio",
+      "largest": "Pedido más grande",
+      "latest": "Últimas ventas",
+      "completed": "Completado",
+      "amount": "Importe",
+      "empty": "Todavía no hay facturas."
+    },
+    "reviews": {
+      "title": "Reseñas",
+      "description": "Mira lo que dicen los clientes y elige qué reseñas aparecen en tu página.",
+      "empty": "No se encontraron reseñas.",
+      "rating": "Valoración",
+      "comment": "Comentario",
+      "noComment": "Sin comentario",
+      "status": {
+        "PENDING": "Pendiente",
+        "APPROVED": "Aprobada",
+        "HIDDEN": "Oculta"
+      },
+      "actions": {
+        "APPROVED": "Aprobar",
+        "HIDDEN": "Ocultar"
+      }
     }
   }
 }

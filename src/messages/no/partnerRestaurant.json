@@ -19,7 +19,10 @@
       "OPEN": "Åpen",
       "CLOSED": "Stengt",
       "makeOpen": "Åpne for bestillinger",
-      "makeClosed": "Steng for bestillinger"
+      "makeClosed": "Steng for bestillinger",
+      "confirmOpen": "Begynne å ta imot bestillinger?",
+      "confirmClose": "Slutte å ta imot bestillinger?",
+      "updated": "Status oppdatert."
     },
     "fields": {
       "name": "Restaurantnavn",
@@ -32,7 +35,14 @@
       "longitude": "Lengdegrad",
       "openingHours": "Åpningstider",
       "opens": "Åpner",
-      "closes": "Stenger"
+      "closes": "Stenger",
+      "addPeriod": "Legg til tidsrom",
+      "removePeriod": "Fjern tidsrom",
+      "closed": "Stengt",
+      "takeaway": "Tilbyr takeaway",
+      "priceLevel": "Prisnivå",
+      "priceNotSet": "Ikke angitt",
+      "categories": "Kategorier"
     },
     "days": {
       "mon": "Man",
@@ -70,7 +80,43 @@
       "logoRemoved": "Logoen er fjernet",
       "confirmUpload": "Laste opp {name}?",
       "confirmLogo": "Bruke {name} som restaurantens logo?",
-      "confirmCover": "Bruke dette bildet som forsidebilde?"
+      "confirmCover": "Bruke dette bildet som forsidebilde?",
+      "logo": "Logo",
+      "uploadLogo": "Last opp logo",
+      "uploaded": "Bildet er lastet opp.",
+      "logoSaved": "Logoen er oppdatert.",
+      "coverSaved": "Forsidebildet er oppdatert.",
+      "removed": "Bildet er fjernet.",
+      "confirmRemove": "Fjerne dette bildet? Dette kan ikke angres."
+    },
+    "created": "Profilen er opprettet.",
+    "confirm": "Bekreft",
+    "cancel": "Avbryt",
+    "sections": {
+      "basic": "Grunnleggende informasjon",
+      "details": "Detaljer",
+      "contact": "Kontakt",
+      "location": "Beliggenhet"
+    },
+    "categories": {
+      "seafood": "Sjømat",
+      "grilled": "Grillretter",
+      "cachupa": "Cachupa",
+      "localCuisine": "Lokal mat",
+      "international": "Internasjonal",
+      "petiscos": "Petiscos",
+      "pizza": "Pizza",
+      "desserts": "Desserter",
+      "vegetarian": "Vegetarisk",
+      "bar": "Bar",
+      "cafe": "Kafé",
+      "fastFood": "Hurtigmat",
+      "drinks": "Drikke",
+      "noStress": "No Stress",
+      "capeVerdeanNight": "Kappverdisk kveld",
+      "liveMusic": "Livemusikk",
+      "cocktails": "Cocktailer",
+      "seaView": "Havutsikt"
     }
   }
 }

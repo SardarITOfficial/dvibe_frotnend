@@ -1,0 +1,108 @@
+{
+  "PartnerEvents": {
+    "title": "Événements",
+    "description": "Créez des événements et publiez-les sur votre profil et la page Vibe.",
+    "loading": "Chargement...",
+    "loadFailed": "Impossible de charger vos événements.",
+    "retry": "Réessayer",
+    "generic": "Une erreur s’est produite. Veuillez réessayer.",
+    "needProfile": "Créez le profil de votre restaurant avant d’ajouter des événements.",
+    "goToProfile": "Aller au profil",
+    "close": "Fermer",
+    "cancel": "Annuler",
+    "save": "Enregistrer",
+    "add": "Ajouter un événement",
+    "addTitle": "Ajouter un événement",
+    "editTitle": "Modifier l’événement",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "publish": "Publier",
+    "unpublish": "Dépublier",
+    "confirmDelete": "Supprimer cet événement ?",
+    "empty": "Aucun événement pour le moment.",
+    "noLimit": "Sans limite",
+    "columns": {
+      "title": "Événement",
+      "when": "Date et heure",
+      "capacity": "Capacité",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "statuses": {
+      "DRAFT": "Brouillon",
+      "PUBLISHED": "Publié"
+    },
+    "fields": {
+      "title": "Titre de l’événement",
+      "description": "Description",
+      "image": "Image de l’événement (facultatif)",
+      "eventDate": "Date de début",
+      "startTime": "Heure de début",
+      "endTime": "Heure de fin (facultatif)",
+      "capacity": "Capacité (facultatif)",
+      "status": "Statut",
+      "location": "Lieu",
+      "category": "Catégorie",
+      "city": "Ville",
+      "endDate": "Date de fin (facultatif)",
+      "venueName": "Nom du lieu",
+      "venueAddress": "Adresse du lieu",
+      "venueMapUrl": "Lien vers la carte du lieu",
+      "bookingWhatsapp": "Numéro WhatsApp de réservation",
+      "ticketName": "Nom du billet",
+      "ticketPrice": "Prix",
+      "ticketDescription": "Description (facultatif)",
+      "itemTitle": "Titre",
+      "itemDescription": "Description",
+      "policyText": "Texte de la règle"
+    },
+    "errors": {
+      "title": "Saisissez le titre de l’événement.",
+      "eventDate": "Choisissez la date de l’événement.",
+      "startTime": "Choisissez l’heure de début.",
+      "capacity": "La capacité doit être un nombre entier supérieur ou égal à 1.",
+      "eventDatePast": "La date de l’événement ne peut pas être dans le passé.",
+      "location": "Saisissez le lieu.",
+      "endDate": "La date de fin ne peut pas précéder la date de début.",
+      "endTime": "Saisissez une heure de fin valide.",
+      "image": "Saisissez une URL d’image valide.",
+      "venueMapUrl": "Saisissez un lien de carte valide.",
+      "bookingWhatsapp": "Saisissez un numéro WhatsApp valide.",
+      "tickets": "Chaque billet doit avoir un nom et un prix.",
+      "highlights": "Chaque point fort doit avoir un titre et une description.",
+      "policy": "Chaque condition doit avoir un titre et un texte."
+    },
+    "image": {
+      "upload": "Importer une image",
+      "uploading": "Importation...",
+      "tooLarge": "L’image est trop volumineuse (5 Mo max.).",
+      "uploadFailed": "Impossible d’importer l’image. Réessayez."
+    },
+    "repost": "Republier",
+    "sections": {
+      "basics": "Informations de base",
+      "dateTime": "Date et heure",
+      "image": "Image",
+      "venue": "Lieu et réservation",
+      "tickets": "Billets",
+      "highlights": "Points forts",
+      "policy": "Conditions",
+      "publishing": "Publication"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Musique live",
+      "EVENTS": "Événements",
+      "NIGHTLIFE": "Vie nocturne"
+    },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
+    "repeater": {
+      "addTicket": "Ajouter un billet",
+      "addHighlight": "Ajouter un point fort",
+      "addPolicy": "Ajouter une condition",
+      "remove": "Retirer"
+    }
+  }
+}

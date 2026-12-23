@@ -19,7 +19,8 @@
       "tables": "Tables",
       "notes": "Avis",
       "promotions": "Promotions",
-      "settings": "Paramètres"
+      "settings": "Paramètres",
+      "events": "Événements"
     },
     "shell": {
       "title": "Espace partenaire",
@@ -38,7 +39,10 @@
     "login": {
       "title": "Connexion partenaire",
       "description": "Connectez-vous pour gérer votre activité sur DVIBE.",
-      "submit": "Se connecter"
+      "submit": "Se connecter",
+      "badge": "Restaurant partenaire",
+      "panelTitle": "Gérez votre restaurant sur DVIBE",
+      "panelDescription": "Gérez votre menu, vos commandes à emporter et vos réservations depuis un seul tableau de bord."
     },
     "fields": {
       "email": "Adresse e-mail",
@@ -70,7 +74,8 @@
       "restaurantStatus": {
         "label": "Restaurant",
         "OPEN": "Ouvert",
-        "CLOSED": "Fermé"
+        "CLOSED": "Fermé",
+        "INACTIVE": "Inactif"
       },
       "charts": {
         "itemsPerCategory": "Articles par catégorie",
@@ -182,7 +187,12 @@
       "actions": "Actions",
       "items": "Articles",
       "generic": "Une erreur s'est produite. Veuillez réessayer.",
-      "invalidTransition": "Ce changement de statut n'est pas autorisé."
+      "invalidTransition": "Ce changement de statut n'est pas autorisé.",
+      "confirmTitle": "Confirmer le changement de statut",
+      "confirmStatus": "Passer la commande {order} à {status} ?",
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "statusUpdated": "Statut de la commande mis à jour."
     },
     "orders": {
       "title": "Commandes",
@@ -211,6 +221,41 @@
       "guests": "Convives",
       "request": "Demande spéciale",
       "clearDate": "Effacer la date"
+    },
+    "invoicing": {
+      "title": "Facturation",
+      "description": "Ventes des commandes terminées.",
+      "periods": {
+        "today": "Aujourd’hui",
+        "week": "Cette semaine",
+        "month": "Ce mois-ci",
+        "year": "Cette année"
+      },
+      "revenue": "Revenus",
+      "orders": "Commandes terminées",
+      "average": "Commande moyenne",
+      "largest": "Plus grosse commande",
+      "latest": "Dernières ventes",
+      "completed": "Terminée",
+      "amount": "Montant",
+      "empty": "Aucune facture pour le moment."
+    },
+    "reviews": {
+      "title": "Avis",
+      "description": "Consultez les avis des clients et choisissez ceux qui apparaissent sur votre page.",
+      "empty": "Aucun avis trouvé.",
+      "rating": "Note",
+      "comment": "Commentaire",
+      "noComment": "Aucun commentaire",
+      "status": {
+        "PENDING": "En attente",
+        "APPROVED": "Approuvé",
+        "HIDDEN": "Masqué"
+      },
+      "actions": {
+        "APPROVED": "Approuver",
+        "HIDDEN": "Masquer"
+      }
     }
   }
 }

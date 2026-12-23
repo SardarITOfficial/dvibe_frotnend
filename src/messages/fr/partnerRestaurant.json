@@ -19,7 +19,10 @@
       "OPEN": "Ouvert",
       "CLOSED": "Fermé",
       "makeOpen": "Ouvrir aux commandes",
-      "makeClosed": "Fermer aux commandes"
+      "makeClosed": "Fermer aux commandes",
+      "confirmOpen": "Commencer à accepter les commandes ?",
+      "confirmClose": "Arrêter d’accepter les commandes ?",
+      "updated": "Statut mis à jour."
     },
     "fields": {
       "name": "Nom du restaurant",
@@ -32,7 +35,14 @@
       "longitude": "Longitude",
       "openingHours": "Horaires d'ouverture",
       "opens": "Ouvre",
-      "closes": "Ferme"
+      "closes": "Ferme",
+      "addPeriod": "Ajouter une plage horaire",
+      "removePeriod": "Supprimer la plage horaire",
+      "closed": "Fermé",
+      "takeaway": "Propose la vente à emporter",
+      "priceLevel": "Niveau de prix",
+      "priceNotSet": "Non défini",
+      "categories": "Catégories"
     },
     "days": {
       "mon": "Lun",
@@ -70,7 +80,43 @@
       "logoRemoved": "Logo supprimé",
       "confirmUpload": "Importer {name} ?",
       "confirmLogo": "Utiliser {name} comme logo du restaurant ?",
-      "confirmCover": "Utiliser cette photo comme couverture ?"
+      "confirmCover": "Utiliser cette photo comme couverture ?",
+      "logo": "Logo",
+      "uploadLogo": "Importer un logo",
+      "uploaded": "Photo importée.",
+      "logoSaved": "Logo mis à jour.",
+      "coverSaved": "Photo de couverture mise à jour.",
+      "removed": "Photo supprimée.",
+      "confirmRemove": "Supprimer cette photo ? Cette action est irréversible."
+    },
+    "created": "Profil créé.",
+    "confirm": "Confirmer",
+    "cancel": "Annuler",
+    "sections": {
+      "basic": "Informations de base",
+      "details": "Détails",
+      "contact": "Contact",
+      "location": "Emplacement"
+    },
+    "categories": {
+      "seafood": "Fruits de mer",
+      "grilled": "Grillades",
+      "cachupa": "Cachupa",
+      "localCuisine": "Cuisine locale",
+      "international": "Internationale",
+      "petiscos": "Petiscos",
+      "pizza": "Pizza",
+      "desserts": "Desserts",
+      "vegetarian": "Végétarien",
+      "bar": "Bar",
+      "cafe": "Café",
+      "fastFood": "Restauration rapide",
+      "drinks": "Boissons",
+      "noStress": "No Stress",
+      "capeVerdeanNight": "Soirée capverdienne",
+      "liveMusic": "Musique live",
+      "cocktails": "Cocktails",
+      "seaView": "Vue sur la mer"
     }
   }
 }

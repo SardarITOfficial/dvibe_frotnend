@@ -19,7 +19,8 @@
       "tables": "Mesa",
       "notes": "Avaliason",
       "promotions": "Promoson",
-      "settings": "Konfigurason"
+      "settings": "Konfigurason",
+      "events": "Iventus"
     },
     "shell": {
       "title": "Portal di Parseru",
@@ -38,7 +39,10 @@
     "login": {
       "title": "Login di parseru",
       "description": "Entra pa jere bu negósiu na DVIBE.",
-      "submit": "Entra"
+      "submit": "Entra",
+      "badge": "Parseru di restauranti",
+      "panelTitle": "Jeri bu restauranti na DVIBE",
+      "panelDescription": "Jeri bu menu, pididus pa leba i rizervas na un só painel."
     },
     "fields": {
       "email": "Enderesu di email",
@@ -70,7 +74,8 @@
       "restaurantStatus": {
         "label": "Restorante",
         "OPEN": "Abertu",
-        "CLOSED": "Fetxadu"
+        "CLOSED": "Fetxadu",
+        "INACTIVE": "Inativu"
       },
       "charts": {
         "itemsPerCategory": "Itens pa kategoria",
@@ -182,7 +187,12 @@
       "actions": "Asons",
       "items": "Itens",
       "generic": "Algu ka sai dretu. Tenta di novu.",
-      "invalidTransition": "Es mudansa di estadu ka permitidu."
+      "invalidTransition": "Es mudansa di estadu ka permitidu.",
+      "confirmTitle": "Konfirma mudansa di stadu",
+      "confirmStatus": "Muda pididu {order} pa {status}?",
+      "confirm": "Konfirma",
+      "cancel": "Kansela",
+      "statusUpdated": "Stadu di pididu atualizadu."
     },
     "orders": {
       "title": "Pedidus",
@@ -211,6 +221,41 @@
       "guests": "Pesoas",
       "request": "Pidi spesial",
       "clearDate": "Limpa data"
+    },
+    "invoicing": {
+      "title": "Faturason",
+      "description": "Vendas di pididus konkluidu.",
+      "periods": {
+        "today": "Oji",
+        "week": "Es simana",
+        "month": "Es mes",
+        "year": "Es anu"
+      },
+      "revenue": "Reseita",
+      "orders": "Pididus konkluidu",
+      "average": "Média di pididu",
+      "largest": "Maior pididu",
+      "latest": "Últimus vendas",
+      "completed": "Konkluidu",
+      "amount": "Valor",
+      "empty": "Inda ka ten fatura."
+    },
+    "reviews": {
+      "title": "Opinions",
+      "description": "Odja kuzê ki klientis ta fla i skodje kal opinions ta parse na bu pájina.",
+      "empty": "Ka atxadu ninhun opinion.",
+      "rating": "Nota",
+      "comment": "Komentáriu",
+      "noComment": "Sen komentáriu",
+      "status": {
+        "PENDING": "Pendenti",
+        "APPROVED": "Aprovadu",
+        "HIDDEN": "Skondidu"
+      },
+      "actions": {
+        "APPROVED": "Aprova",
+        "HIDDEN": "Skonde"
+      }
     }
   }
 }

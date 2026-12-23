@@ -19,7 +19,10 @@
       "OPEN": "Abierto",
       "CLOSED": "Cerrado",
       "makeOpen": "Abrir para pedidos",
-      "makeClosed": "Cerrar para pedidos"
+      "makeClosed": "Cerrar para pedidos",
+      "confirmOpen": "¿Empezar a aceptar pedidos?",
+      "confirmClose": "¿Dejar de aceptar pedidos?",
+      "updated": "Estado actualizado."
     },
     "fields": {
       "name": "Nombre del restaurante",
@@ -32,7 +35,14 @@
       "longitude": "Longitud",
       "openingHours": "Horario de apertura",
       "opens": "Abre",
-      "closes": "Cierra"
+      "closes": "Cierra",
+      "addPeriod": "Añadir horario",
+      "removePeriod": "Quitar horario",
+      "closed": "Cerrado",
+      "takeaway": "Ofrece comida para llevar",
+      "priceLevel": "Nivel de precios",
+      "priceNotSet": "Sin definir",
+      "categories": "Categorías"
     },
     "days": {
       "mon": "Lun",
@@ -70,7 +80,43 @@
       "logoRemoved": "Logo eliminado",
       "confirmUpload": "¿Subir {name}?",
       "confirmLogo": "¿Usar {name} como logo del restaurante?",
-      "confirmCover": "¿Usar esta foto como portada?"
+      "confirmCover": "¿Usar esta foto como portada?",
+      "logo": "Logo",
+      "uploadLogo": "Subir logo",
+      "uploaded": "Foto subida.",
+      "logoSaved": "Logo actualizado.",
+      "coverSaved": "Foto de portada actualizada.",
+      "removed": "Foto eliminada.",
+      "confirmRemove": "¿Eliminar esta foto? No se puede deshacer."
+    },
+    "created": "Perfil creado.",
+    "confirm": "Confirmar",
+    "cancel": "Cancelar",
+    "sections": {
+      "basic": "Información básica",
+      "details": "Detalles",
+      "contact": "Contacto",
+      "location": "Ubicación"
+    },
+    "categories": {
+      "seafood": "Mariscos",
+      "grilled": "A la parrilla",
+      "cachupa": "Cachupa",
+      "localCuisine": "Cocina local",
+      "international": "Internacional",
+      "petiscos": "Petiscos",
+      "pizza": "Pizza",
+      "desserts": "Postres",
+      "vegetarian": "Vegetariano",
+      "bar": "Bar",
+      "cafe": "Cafetería",
+      "fastFood": "Comida rápida",
+      "drinks": "Bebidas",
+      "noStress": "No Stress",
+      "capeVerdeanNight": "Noche caboverdiana",
+      "liveMusic": "Música en vivo",
+      "cocktails": "Cócteles",
+      "seaView": "Vistas al mar"
     }
   }
 }

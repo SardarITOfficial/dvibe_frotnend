@@ -1,0 +1,108 @@
+{
+  "PartnerEvents": {
+    "title": "Eventos",
+    "description": "Crea eventos y publícalos en tu perfil y en la página Vibe.",
+    "loading": "Cargando...",
+    "loadFailed": "No se pudieron cargar tus eventos.",
+    "retry": "Reintentar",
+    "generic": "Algo salió mal. Inténtalo de nuevo.",
+    "needProfile": "Crea el perfil de tu restaurante antes de añadir eventos.",
+    "goToProfile": "Ir al perfil",
+    "close": "Cerrar",
+    "cancel": "Cancelar",
+    "save": "Guardar",
+    "add": "Añadir evento",
+    "addTitle": "Añadir evento",
+    "editTitle": "Editar evento",
+    "edit": "Editar",
+    "delete": "Eliminar",
+    "publish": "Publicar",
+    "unpublish": "Despublicar",
+    "confirmDelete": "¿Eliminar este evento?",
+    "empty": "Todavía no hay eventos.",
+    "noLimit": "Sin límite",
+    "columns": {
+      "title": "Evento",
+      "when": "Fecha y hora",
+      "capacity": "Aforo",
+      "status": "Estado",
+      "actions": "Acciones"
+    },
+    "statuses": {
+      "DRAFT": "Borrador",
+      "PUBLISHED": "Publicado"
+    },
+    "fields": {
+      "title": "Título del evento",
+      "description": "Descripción",
+      "image": "Imagen del evento (opcional)",
+      "eventDate": "Fecha de inicio",
+      "startTime": "Hora de inicio",
+      "endTime": "Hora de fin (opcional)",
+      "capacity": "Aforo (opcional)",
+      "status": "Estado",
+      "location": "Ubicación",
+      "category": "Categoría",
+      "city": "Ciudad",
+      "endDate": "Fecha de fin (opcional)",
+      "venueName": "Nombre del local",
+      "venueAddress": "Dirección del local",
+      "venueMapUrl": "Enlace del mapa del local",
+      "bookingWhatsapp": "Número de WhatsApp para reservas",
+      "ticketName": "Nombre de la entrada",
+      "ticketPrice": "Precio",
+      "ticketDescription": "Descripción (opcional)",
+      "itemTitle": "Título",
+      "itemDescription": "Descripción",
+      "policyText": "Texto de la norma"
+    },
+    "errors": {
+      "title": "Introduce el título del evento.",
+      "eventDate": "Elige la fecha del evento.",
+      "startTime": "Elige la hora de inicio.",
+      "capacity": "El aforo debe ser un número entero igual o mayor que 1.",
+      "eventDatePast": "La fecha del evento no puede estar en el pasado.",
+      "location": "Introduce la ubicación.",
+      "endDate": "La fecha de fin no puede ser anterior a la de inicio.",
+      "endTime": "Introduce una hora de fin válida.",
+      "image": "Introduce una URL de imagen válida.",
+      "venueMapUrl": "Introduce un enlace de mapa válido.",
+      "bookingWhatsapp": "Introduce un número de WhatsApp válido.",
+      "tickets": "Cada entrada necesita nombre y precio.",
+      "highlights": "Cada destacado necesita título y descripción.",
+      "policy": "Cada condición necesita título y texto."
+    },
+    "image": {
+      "upload": "Subir imagen",
+      "uploading": "Subiendo...",
+      "tooLarge": "La imagen es demasiado grande (máx. 5 MB).",
+      "uploadFailed": "No se pudo subir la imagen. Inténtalo de nuevo."
+    },
+    "repost": "Volver a publicar",
+    "sections": {
+      "basics": "Información básica",
+      "dateTime": "Fecha y hora",
+      "image": "Imagen",
+      "venue": "Local y reservas",
+      "tickets": "Entradas",
+      "highlights": "Destacados",
+      "policy": "Condiciones",
+      "publishing": "Publicación"
+    },
+    "categories": {
+      "LIVE_MUSIC": "Música en vivo",
+      "EVENTS": "Eventos",
+      "NIGHTLIFE": "Vida nocturna"
+    },
+    "cities": {
+      "mindelo": "Mindelo",
+      "praia": "Praia"
+    },
+    "repeater": {
+      "addTicket": "Añadir entrada",
+      "addHighlight": "Añadir destacado",
+      "addPolicy": "Añadir condición",
+      "remove": "Quitar"
+    }
+  }
+}

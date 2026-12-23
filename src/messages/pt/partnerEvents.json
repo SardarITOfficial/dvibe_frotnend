@@ -97,6 +97,12 @@
       "addHighlight": "Adicionar destaque",
       "addPolicy": "Adicionar regra",
       "remove": "Remover"
+    },
+    "image": {
+      "upload": "Carregar imagem",
+      "uploading": "A carregar...",
+      "tooLarge": "A imagem é demasiado grande (máx. 5 MB).",
+      "uploadFailed": "Não foi possível carregar a imagem. Tente novamente."
     }
   }
 }

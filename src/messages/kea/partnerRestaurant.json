@@ -19,7 +19,10 @@
       "OPEN": "Abertu",
       "CLOSED": "Fechadu",
       "makeOpen": "Abri pa pedidu",
-      "makeClosed": "Fecha pa pedidu"
+      "makeClosed": "Fecha pa pedidu",
+      "confirmOpen": "Komesa ta aseita pididus?",
+      "confirmClose": "Para di aseita pididus?",
+      "updated": "Stadu atualizadu."
     },
     "fields": {
       "name": "Nómi di restorante",
@@ -32,7 +35,14 @@
       "longitude": "Longitud",
       "openingHours": "Orariu di abertura",
       "opens": "Ta abri",
-      "closes": "Ta fecha"
+      "closes": "Ta fecha",
+      "addPeriod": "Djunta oráriu",
+      "removePeriod": "Tira oráriu",
+      "closed": "Fitxadu",
+      "takeaway": "Ten kumida pa leba",
+      "priceLevel": "Nível di presu",
+      "priceNotSet": "Ka difinidu",
+      "categories": "Kategorias"
     },
     "days": {
       "mon": "Seg",
@@ -70,7 +80,43 @@
       "logoRemoved": "Logo tiradu",
       "confirmUpload": "Karega {name}?",
       "confirmLogo": "Uza {name} komu logo di restauranti?",
-      "confirmCover": "Uza es foto komu kapa?"
+      "confirmCover": "Uza es foto komu kapa?",
+      "logo": "Logo",
+      "uploadLogo": "Karega logo",
+      "uploaded": "Foto karegadu.",
+      "logoSaved": "Logo atualizadu.",
+      "coverSaved": "Foto di kapa atualizadu.",
+      "removed": "Foto tiradu.",
+      "confirmRemove": "Tira es foto? Es ason ka pode ser disfetu."
+    },
+    "created": "Perfil kriadu.",
+    "confirm": "Konfirma",
+    "cancel": "Kansela",
+    "sections": {
+      "basic": "Informason báziku",
+      "details": "Detalhis",
+      "contact": "Kontatu",
+      "location": "Lokalizason"
+    },
+    "categories": {
+      "seafood": "Marisku",
+      "grilled": "Grelhadus",
+      "cachupa": "Katxupa",
+      "localCuisine": "Kumida di téra",
+      "international": "Internasional",
+      "petiscos": "Petiskus",
+      "pizza": "Pizza",
+      "desserts": "Sobrimezas",
+      "vegetarian": "Vejetarianu",
+      "bar": "Bar",
+      "cafe": "Kafé",
+      "fastFood": "Kumida rápidu",
+      "drinks": "Bibidas",
+      "noStress": "No Stress",
+      "capeVerdeanNight": "Noti kabuverdianu",
+      "liveMusic": "Múzika ao vivu",
+      "cocktails": "Koktel",
+      "seaView": "Vista pa mar"
     }
   }
 }

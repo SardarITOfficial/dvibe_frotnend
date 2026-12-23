@@ -37,7 +37,6 @@ export default function PartnerMenuManager() {
     useAsyncResource(getPartnerMenu);
   const [editor, setEditor] = useState<EditorState>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
-  const [message, setMessage] = useState("");
   const [pending, setPending] = useState<PendingAction>(null);
   async function toggleAvailability(item: PartnerMenuItem) {
     const updated = await setPartnerItemAvailability(
@@ -280,7 +279,7 @@ export default function PartnerMenuManager() {
                           variant="danger"
                           size="sm"
                           disabled={busyId === item.id}
-                          onClick={() => setPending({ type: "toggle", item })}
+                          onClick={() => setPending({ type: "delete", item })}
                         >
                           {t("menu.delete")}
                         </Button>

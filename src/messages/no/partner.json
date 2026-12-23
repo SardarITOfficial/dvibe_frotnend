@@ -225,7 +225,10 @@
       "guests": "Gjester",
       "request": "Spesiell forespørsel",
       "clearDate": "Fjern dato",
-      "dateHint": "Velg en dato for å se bare reservasjonene den dagen."
+      "dateHint": "Velg en dato for å se bare reservasjonene den dagen.",
+      "datePlaceholder": "Velg dato",
+      "previousMonth": "Forrige måned",
+      "nextMonth": "Neste måned"
     },
     "invoicing": {
       "title": "Fakturering",

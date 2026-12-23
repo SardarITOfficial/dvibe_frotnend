@@ -9,14 +9,13 @@ import {
   FiRefreshCw,
   FiUsers,
 } from "react-icons/fi";
-
+import { DatePicker } from "@/components/ui/DatePicker";
 import PartnerFilterChips from "@/components/common/PartnerFilterChips";
 import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 import PartnerPager from "@/components/common/PartnerPager";
 import PartnerPanel from "@/components/common/PartnerPanel";
 import PartnerStatusActions from "@/components/common/PartnerStatusActions";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { Modal } from "@/components/ui/Modal";
 import { StatusBadge } from "@/components/ui/StatusBadge";
 import {
@@ -159,37 +158,17 @@ export default function PartnerReservationsManager() {
             value={status}
             onChange={handleFilter}
           />
-          <div className="flex w-full flex-col gap-1 sm:w-auto">
-            <label
-              htmlFor="reservation-date"
-              className="text-sm font-medium text-charcoal"
-            >
-              {t("reservations.dateFilter")}
-            </label>
-            <div className="flex items-center gap-2">
-              <Input
-                id="reservation-date"
-                type="date"
-                value={date}
-                aria-describedby="reservation-date-hint"
-                className="h-10 w-full min-w-0 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent sm:w-52"
-                onChange={(event) => handleDate(event.target.value)}
-              />
-              {date && (
-                <Button
-                  type="button"
-                  variant="soft"
-                  size="sm"
-                  onClick={() => handleDate("")}
-                >
-                  {t("reservations.clearDate")}
-                </Button>
-              )}
-            </div>
-            <p id="reservation-date-hint" className="text-xs text-muted">
-              {t("reservations.dateHint")}
-            </p>
-          </div>
+          <DatePicker
+            id="reservation-date"
+            label={t("reservations.dateFilter")}
+            hint={t("reservations.dateHint")}
+            placeholder={t("reservations.datePlaceholder")}
+            clearLabel={t("reservations.clearDate")}
+            previousLabel={t("reservations.previousMonth")}
+            nextLabel={t("reservations.nextMonth")}
+            value={date}
+            onChange={handleDate}
+          />
         </div>
 
         {message && (
@@ -211,7 +190,7 @@ export default function PartnerReservationsManager() {
               >
                 <div className="flex flex-wrap items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="break-words text-lg font-bold text-ink">
+                    <p className="wrap-break-word text-lg font-bold text-ink">
                       {reservation.customerName}
                     </p>
                     <a

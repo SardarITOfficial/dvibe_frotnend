@@ -225,7 +225,10 @@
       "guests": "Comensales",
       "request": "Petición especial",
       "clearDate": "Borrar fecha",
-      "dateHint": "Elige una fecha para ver solo las reservas de ese día."
+      "dateHint": "Elige una fecha para ver solo las reservas de ese día.",
+      "datePlaceholder": "Seleccionar fecha",
+      "previousMonth": "Mes anterior",
+      "nextMonth": "Mes siguiente"
     },
     "invoicing": {
       "title": "Facturación",

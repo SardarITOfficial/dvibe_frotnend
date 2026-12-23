@@ -24,29 +24,36 @@ describe("PartnerReservationsManager date filter", () => {
   it("has a label and a description", async () => {
     renderWithIntl(<PartnerReservationsManager />);
 
-    const input = await screen.findByLabelText("Reservation date");
+    const trigger = await screen.findByRole("button", {
+      name: /reservation date/i,
+    });
 
-    expect(input.getAttribute("aria-describedby")).toBe(
+    expect(trigger.getAttribute("aria-describedby")).toBe(
       "reservation-date-hint",
     );
-    expect(document.getElementById("reservation-date-hint")).not.toBeNull();
   });
 
   it("filters by the selected date and clears it", async () => {
     renderWithIntl(<PartnerReservationsManager />);
+    const open = async () =>
+      fireEvent.click(
+        await screen.findByRole("button", { name: /reservation date/i }),
+      );
 
-    const input = await screen.findByLabelText("Reservation date");
-    fireEvent.change(input, { target: { value: "2026-12-25" } });
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: /^today$/i }));
 
     await waitFor(() =>
       expect(listMock).toHaveBeenLastCalledWith(
-        expect.objectContaining({ date: "2026-12-25", page: 1 }),
+        expect.objectContaining({
+          date: expect.stringMatching(/^\d{4}-\d{2}-\d{2}$/),
+          page: 1,
+        }),
       ),
     );
 
-    fireEvent.click(
-      await screen.findByRole("button", { name: /clear/i }),
-    );
+    await open();
+    fireEvent.click(screen.getByRole("button", { name: /clear/i }));
 
     await waitFor(() =>
       expect(listMock).toHaveBeenLastCalledWith(

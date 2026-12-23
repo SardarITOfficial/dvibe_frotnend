@@ -243,7 +243,10 @@
       "guests": "Guests",
       "request": "Special request",
       "clearDate": "Clear date",
-      "dateHint": "Pick a date to see only that day's reservations."
+      "dateHint": "Pick a date to see only that day's reservations.",
+      "datePlaceholder": "Select a date",
+      "previousMonth": "Previous month",
+      "nextMonth": "Next month"
     },
     "reviews": {
       "title": "Reviews",

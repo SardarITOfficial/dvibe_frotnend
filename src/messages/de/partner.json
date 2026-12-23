@@ -225,7 +225,10 @@
       "guests": "Gäste",
       "request": "Besonderer Wunsch",
       "clearDate": "Datum löschen",
-      "dateHint": "Wählen Sie ein Datum, um nur die Reservierungen dieses Tages zu sehen."
+      "dateHint": "Wählen Sie ein Datum, um nur die Reservierungen dieses Tages zu sehen.",
+      "datePlaceholder": "Datum wählen",
+      "previousMonth": "Vorheriger Monat",
+      "nextMonth": "Nächster Monat"
     },
     "invoicing": {
       "title": "Abrechnung",

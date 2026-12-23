@@ -225,7 +225,10 @@
       "guests": "Convives",
       "request": "Demande spéciale",
       "clearDate": "Effacer la date",
-      "dateHint": "Choisissez une date pour voir uniquement les réservations de ce jour."
+      "dateHint": "Choisissez une date pour voir uniquement les réservations de ce jour.",
+      "datePlaceholder": "Choisir une date",
+      "previousMonth": "Mois précédent",
+      "nextMonth": "Mois suivant"
     },
     "invoicing": {
       "title": "Facturation",

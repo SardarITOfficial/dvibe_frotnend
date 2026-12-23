@@ -243,7 +243,10 @@
       "guests": "Pessoas",
       "request": "Pedido especial",
       "clearDate": "Limpar data",
-      "dateHint": "Escolha uma data para ver apenas as reservas desse dia."
+      "dateHint": "Escolha uma data para ver apenas as reservas desse dia.",
+      "datePlaceholder": "Selecionar data",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Mês seguinte"
     },
     "reviews": {
       "title": "Avaliações",

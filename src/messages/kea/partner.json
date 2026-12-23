@@ -225,7 +225,10 @@
       "guests": "Pesoas",
       "request": "Pidi spesial",
       "clearDate": "Limpa data",
-      "dateHint": "Skodje un data pa odja so rezervas di kel dia."
+      "dateHint": "Skodje un data pa odja so rezervas di kel dia.",
+      "datePlaceholder": "Skodje data",
+      "previousMonth": "Mês anterior",
+      "nextMonth": "Prósimu mês"
     },
     "invoicing": {
       "title": "Faturason",

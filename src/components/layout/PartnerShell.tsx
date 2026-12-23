@@ -15,6 +15,7 @@ import { getPartnerSession, partnerLogout } from "@/lib/api/partnerAuth";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import type { PartnerNavItem, PartnerSidebarItem } from "@/types";
 import PartnerHelpCard from "@/components/layout/PartnerHelpCard";
+import PartnerShellSkeleton from "@/components/layout/PartnerShellSkeleton";
 type PartnerShellProps = { children: ReactNode };
 
 type NavLinkState = "active" | "open" | "idle";
@@ -147,11 +148,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
   }
 
   if (status !== "ready") {
-    return (
-      <div className="flex min-h-screen items-center justify-center text-muted">
-        {t("shell.loading")}
-      </div>
-    );
+    return <PartnerShellSkeleton label={t("shell.loading")} />;
   }
 
   return (

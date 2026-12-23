@@ -17,7 +17,7 @@ import { ApiError } from "@/lib/api/partnerClient";
 import { deletePartnerCategory, getPartnerMenu } from "@/lib/api/partnerMenu";
 import type { PartnerMenuCategory } from "@/types";
 import { isCategoryVisible } from "@/utils/partnerMenu";
-
+import PartnerListSkeleton from "@/components/sections/PartnerListSkeleton";
 type EditorState = { category: PartnerMenuCategory | null } | null;
 
 const HEAD_CELL_CLASSES = "px-5 py-3 font-medium";
@@ -49,7 +49,7 @@ export default function PartnerCategoriesManager() {
     toast.success(t("categories.saved"));
     reload();
   }
-  if (isLoading) return <p className="text-muted">{t("loading")}</p>;
+  if (isLoading) return <PartnerListSkeleton label={t("loading")} />;
 
   if (hasError) {
     return (

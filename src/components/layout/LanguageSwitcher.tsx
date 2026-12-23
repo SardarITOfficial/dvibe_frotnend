@@ -13,13 +13,13 @@ import { getLocaleButtonLabel, getLocaleName } from "@/lib/i18n/locales";
 interface LanguageSwitcherProps {
   variant?: "dropdown" | "inline";
   onSelect?: () => void;
+  compact?: boolean;
 }
-
-
 
 export default function LanguageSwitcher({
   variant = "dropdown",
   onSelect,
+  compact = false,
 }: LanguageSwitcherProps) {
   const [isOpen, setIsOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
@@ -69,11 +69,11 @@ export default function LanguageSwitcher({
         aria-expanded={isOpen}
         onClick={() => setIsOpen((previous) => !previous)}
       >
-        <FiGlobe size={20} />
+        <FiGlobe size={20} className={compact ? "hidden sm:block" : ""} />
         {getLocaleButtonLabel(locale)}
         <FiChevronDown
           size={20}
-          className={`transition-transform ${isOpen ? "rotate-180" : ""}`}
+          className={`transition-transform ${compact ? "hidden sm:block" : ""} ${isOpen ? "rotate-180" : ""}`}
         />
       </Button>
 

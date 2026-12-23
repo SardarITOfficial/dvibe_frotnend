@@ -15,6 +15,7 @@ import { getPartnerSession, partnerLogout } from "@/lib/api/partnerAuth";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
 import type { PartnerNavItem, PartnerSidebarItem } from "@/types";
 import PartnerHelpCard from "@/components/layout/PartnerHelpCard";
+import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import PartnerShellSkeleton from "@/components/layout/PartnerShellSkeleton";
 type PartnerShellProps = { children: ReactNode };
 
@@ -109,7 +110,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
       return renderLink(item, isItemActive(item) ? "active" : "idle");
     }
 
-      const isGroupActive = children.some(isItemActive);
+    const isGroupActive = children.some(isItemActive);
     const isOpen = openGroups[item.key] ?? isGroupActive;
     const Icon = item.icon;
 
@@ -122,9 +123,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
             setOpenGroups((current) => ({ ...current, [item.key]: !isOpen }))
           }
           className={`flex w-full items-center gap-3 rounded-xl px-4 py-3 text-sm font-semibold transition-colors ${
-            isOpen
-              ? "bg-teal text-background"
-              : NAV_LINK_STATE_CLASSES.idle
+            isOpen ? "bg-teal text-background" : NAV_LINK_STATE_CLASSES.idle
           }`}
         >
           <Icon size={20} aria-hidden />
@@ -220,53 +219,56 @@ export default function PartnerShell({ children }: PartnerShellProps) {
             </Link>
           </div>
 
-          <div className="relative shrink-0">
-            <Button
-              type="button"
-              className="flex items-center gap-2 rounded-full bg-navy/80 p-1 pr-3 text-background backdrop-blur-sm transition-colors hover:bg-navy"
-              aria-label={t("shell.account")}
-              aria-haspopup="menu"
-              aria-expanded={isUserMenuOpen}
-              onClick={() => setIsUserMenuOpen((previous) => !previous)}
-            >
-              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-navy">
-                <FiUser size={18} aria-hidden />
-              </span>
-              <FiChevronDown
-                size={16}
-                aria-hidden
-                className={`transition-transform ${isUserMenuOpen ? "rotate-180" : ""}`}
-              />
-            </Button>
-
-            {isUserMenuOpen && (
-              <>
-                <div
+          <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+            <LanguageSwitcher />
+            <div className="relative shrink-0">
+              <Button
+                type="button"
+                className="flex items-center gap-2 rounded-full bg-navy/80 p-1 pr-3 text-background backdrop-blur-sm transition-colors hover:bg-navy"
+                aria-label={t("shell.account")}
+                aria-haspopup="menu"
+                aria-expanded={isUserMenuOpen}
+                onClick={() => setIsUserMenuOpen((previous) => !previous)}
+              >
+                <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-background text-navy">
+                  <FiUser size={18} aria-hidden />
+                </span>
+                <FiChevronDown
+                  size={16}
                   aria-hidden
-                  className="fixed inset-0 z-40"
-                  onClick={() => setIsUserMenuOpen(false)}
+                  className={`transition-transform ${isUserMenuOpen ? "rotate-180" : ""}`}
                 />
-                <div
-                  role="menu"
-                  className="absolute right-0 z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-border bg-background shadow-md"
-                >
-                  <p className="border-b border-border px-4 py-3 text-xs font-medium uppercase tracking-wider text-subtle">
-                    {t("shell.account")}
-                  </p>
-                  <div className="p-2">
-                    <Button
-                      type="button"
-                      role="menuitem"
-                      className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger/10"
-                      onClick={handleLogout}
-                    >
-                      <FiLogOut size={16} aria-hidden />
-                      {t("shell.logout")}
-                    </Button>
+              </Button>
+
+              {isUserMenuOpen && (
+                <>
+                  <div
+                    aria-hidden
+                    className="fixed inset-0 z-40"
+                    onClick={() => setIsUserMenuOpen(false)}
+                  />
+                  <div
+                    role="menu"
+                    className="absolute right-0 z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-border bg-background shadow-md"
+                  >
+                    <p className="border-b border-border px-4 py-3 text-xs font-medium uppercase tracking-wider text-subtle">
+                      {t("shell.account")}
+                    </p>
+                    <div className="p-2">
+                      <Button
+                        type="button"
+                        role="menuitem"
+                        className="flex w-full items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-semibold text-danger transition-colors hover:bg-danger/10"
+                        onClick={handleLogout}
+                      >
+                        <FiLogOut size={16} aria-hidden />
+                        {t("shell.logout")}
+                      </Button>
+                    </div>
                   </div>
-                </div>
-              </>
-            )}
+                </>
+              )}
+            </div>
           </div>
         </header>
 

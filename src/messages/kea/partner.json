@@ -220,11 +220,12 @@
       "title": "Rezervas",
       "description": "Jere rezerva di mesa di bu klienti.",
       "empty": "Ka diska nenhun rezerva.",
-      "dateFilter": "Filtra pa data",
+      "dateFilter": "Data di rezerva",
       "when": "Kuandu",
       "guests": "Pesoas",
       "request": "Pidi spesial",
-      "clearDate": "Limpa data"
+      "clearDate": "Limpa data",
+      "dateHint": "Skodje un data pa odja so rezervas di kel dia."
     },
     "invoicing": {
       "title": "Faturason",
@@ -260,6 +261,27 @@
         "APPROVED": "Aprova",
         "HIDDEN": "Skonde"
       }
+    },
+    "userProfile": {
+      "title": "Nha perfil",
+      "description": "Jiri bu konta",
+      "details": "Dadus di konta",
+      "name": "Nomi",
+      "email": "E-mail",
+      "role": "Funson",
+      "restaurant": "Restauranti",
+      "save": "Guarda",
+      "saved": "Perfil atualizadu",
+      "changePassword": "Muda password",
+      "currentPassword": "Password atual",
+      "newPassword": "Password novu",
+      "confirmPassword": "Konfirma password",
+      "passwordChanged": "Password mudadu",
+      "generic": "Algun kuza kore mal",
+      "nameRequired": "Poi bu nomi",
+      "currentRequired": "Poi password atual",
+      "tooShort": "Uza pelu menus 8 karakter",
+      "mismatch": "Password ka ta bate"
     }
   }
 }

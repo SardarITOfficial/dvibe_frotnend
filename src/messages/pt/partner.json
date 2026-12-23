@@ -238,11 +238,12 @@
       "title": "Reservas",
       "description": "Gira as reservas de mesa dos seus clientes.",
       "empty": "Nenhuma reserva encontrada.",
-      "dateFilter": "Filtrar por data",
+      "dateFilter": "Data da reserva",
       "when": "Quando",
       "guests": "Pessoas",
       "request": "Pedido especial",
-      "clearDate": "Limpar data"
+      "clearDate": "Limpar data",
+      "dateHint": "Escolha uma data para ver apenas as reservas desse dia."
     },
     "reviews": {
       "title": "Avaliações",
@@ -260,6 +261,27 @@
         "APPROVED": "Aprovar",
         "HIDDEN": "Ocultar"
       }
+    },
+    "userProfile": {
+      "title": "O meu perfil",
+      "description": "Gerir a sua conta",
+      "details": "Dados da conta",
+      "name": "Nome",
+      "email": "E-mail",
+      "role": "Função",
+      "restaurant": "Restaurante",
+      "save": "Guardar",
+      "saved": "Perfil atualizado",
+      "changePassword": "Alterar palavra-passe",
+      "currentPassword": "Palavra-passe atual",
+      "newPassword": "Nova palavra-passe",
+      "confirmPassword": "Confirmar palavra-passe",
+      "passwordChanged": "Palavra-passe alterada",
+      "generic": "Ocorreu um erro",
+      "nameRequired": "Introduza o seu nome",
+      "currentRequired": "Introduza a palavra-passe atual",
+      "tooShort": "Use pelo menos 8 caracteres",
+      "mismatch": "As palavras-passe não coincidem"
     }
   }
 }

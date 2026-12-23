@@ -238,11 +238,12 @@
       "title": "Reservations",
       "description": "Manage table reservations from your customers.",
       "empty": "No reservations found.",
-      "dateFilter": "Filter by date",
+      "dateFilter": "Reservation date",
       "when": "When",
       "guests": "Guests",
       "request": "Special request",
-      "clearDate": "Clear date"
+      "clearDate": "Clear date",
+      "dateHint": "Pick a date to see only that day's reservations."
     },
     "reviews": {
       "title": "Reviews",
@@ -260,6 +261,27 @@
         "APPROVED": "Approve",
         "HIDDEN": "Hide"
       }
+    },
+    "userProfile": {
+      "title": "My profile",
+      "description": "Manage your account",
+      "details": "Account details",
+      "name": "Name",
+      "email": "Email",
+      "role": "Role",
+      "restaurant": "Restaurant",
+      "save": "Save",
+      "saved": "Profile updated",
+      "changePassword": "Change password",
+      "currentPassword": "Current password",
+      "newPassword": "New password",
+      "confirmPassword": "Confirm password",
+      "passwordChanged": "Password changed",
+      "generic": "Something went wrong",
+      "nameRequired": "Enter your name",
+      "currentRequired": "Enter your current password",
+      "tooShort": "Use at least 8 characters",
+      "mismatch": "Passwords do not match"
     }
   }
 }

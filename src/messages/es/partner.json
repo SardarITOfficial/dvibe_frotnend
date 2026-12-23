@@ -220,11 +220,12 @@
       "title": "Reservas",
       "description": "Gestiona las reservas de mesa de tus clientes.",
       "empty": "No se encontraron reservas.",
-      "dateFilter": "Filtrar por fecha",
+      "dateFilter": "Fecha de la reserva",
       "when": "Cuándo",
       "guests": "Comensales",
       "request": "Petición especial",
-      "clearDate": "Borrar fecha"
+      "clearDate": "Borrar fecha",
+      "dateHint": "Elige una fecha para ver solo las reservas de ese día."
     },
     "invoicing": {
       "title": "Facturación",
@@ -260,6 +261,27 @@
         "APPROVED": "Aprobar",
         "HIDDEN": "Ocultar"
       }
+    },
+    "userProfile": {
+      "title": "Mi perfil",
+      "description": "Gestiona tu cuenta",
+      "details": "Datos de la cuenta",
+      "name": "Nombre",
+      "email": "Correo",
+      "role": "Rol",
+      "restaurant": "Restaurante",
+      "save": "Guardar",
+      "saved": "Perfil actualizado",
+      "changePassword": "Cambiar contraseña",
+      "currentPassword": "Contraseña actual",
+      "newPassword": "Nueva contraseña",
+      "confirmPassword": "Confirmar contraseña",
+      "passwordChanged": "Contraseña cambiada",
+      "generic": "Algo salió mal",
+      "nameRequired": "Introduce tu nombre",
+      "currentRequired": "Introduce tu contraseña actual",
+      "tooShort": "Usa al menos 8 caracteres",
+      "mismatch": "Las contraseñas no coinciden"
     }
   }
 }

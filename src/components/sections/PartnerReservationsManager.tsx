@@ -90,7 +90,9 @@ export default function PartnerReservationsManager() {
         next,
       );
 
-      setSelected((current) => (current?.id === updated.id ? updated : current));
+      setSelected((current) =>
+        current?.id === updated.id ? updated : current,
+      );
       reload();
     } catch (error) {
       const isInvalid = error instanceof ApiError && error.status === 409;
@@ -153,24 +155,36 @@ export default function PartnerReservationsManager() {
               value={status}
               onChange={handleFilter}
             />
-            <div className="flex flex-wrap items-center gap-2">
-              <Input
-                type="date"
-                value={date}
-                aria-label={t("reservations.dateFilter")}
-                className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent"
-                onChange={(event) => handleDate(event.target.value)}
-              />
-              {date && (
-                <Button
-                  type="button"
-                  variant="soft"
-                  size="sm"
-                  onClick={() => handleDate("")}
-                >
-                  {t("reservations.clearDate")}
-                </Button>
-              )}
+            <div className="flex flex-col gap-1">
+              <label
+                htmlFor="reservation-date"
+                className="text-sm font-medium text-charcoal"
+              >
+                {t("reservations.dateFilter")}
+              </label>
+              <div className="flex flex-wrap items-center gap-2">
+                <Input
+                  id="reservation-date"
+                  type="date"
+                  value={date}
+                  aria-describedby="reservation-date-hint"
+                  className="h-10 rounded-xl border border-border bg-background px-3 text-sm text-ink focus:border-accent"
+                  onChange={(event) => handleDate(event.target.value)}
+                />
+                {date && (
+                  <Button
+                    type="button"
+                    variant="soft"
+                    size="sm"
+                    onClick={() => handleDate("")}
+                  >
+                    {t("reservations.clearDate")}
+                  </Button>
+                )}
+              </div>
+              <p id="reservation-date-hint" className="text-xs text-muted">
+                {t("reservations.dateHint")}
+              </p>
             </div>
           </div>
         }

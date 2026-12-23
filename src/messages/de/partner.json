@@ -220,11 +220,12 @@
       "title": "Reservierungen",
       "description": "Verwalten Sie die Tischreservierungen Ihrer Kunden.",
       "empty": "Keine Reservierungen gefunden.",
-      "dateFilter": "Nach Datum filtern",
+      "dateFilter": "Reservierungsdatum",
       "when": "Wann",
       "guests": "Gäste",
       "request": "Besonderer Wunsch",
-      "clearDate": "Datum löschen"
+      "clearDate": "Datum löschen",
+      "dateHint": "Wählen Sie ein Datum, um nur die Reservierungen dieses Tages zu sehen."
     },
     "invoicing": {
       "title": "Abrechnung",
@@ -260,6 +261,27 @@
         "APPROVED": "Freigeben",
         "HIDDEN": "Ausblenden"
       }
+    },
+    "userProfile": {
+      "title": "Mein Profil",
+      "description": "Konto verwalten",
+      "details": "Kontodaten",
+      "name": "Name",
+      "email": "E-Mail",
+      "role": "Rolle",
+      "restaurant": "Restaurant",
+      "save": "Speichern",
+      "saved": "Profil aktualisiert",
+      "changePassword": "Passwort ändern",
+      "currentPassword": "Aktuelles Passwort",
+      "newPassword": "Neues Passwort",
+      "confirmPassword": "Passwort bestätigen",
+      "passwordChanged": "Passwort geändert",
+      "generic": "Etwas ist schiefgelaufen",
+      "nameRequired": "Namen eingeben",
+      "currentRequired": "Aktuelles Passwort eingeben",
+      "tooShort": "Mindestens 8 Zeichen verwenden",
+      "mismatch": "Passwörter stimmen nicht überein"
     }
   }
 }

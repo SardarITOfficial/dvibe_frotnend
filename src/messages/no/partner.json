@@ -220,11 +220,12 @@
       "title": "Reservasjoner",
       "description": "Administrer bordreservasjoner fra kundene dine.",
       "empty": "Ingen reservasjoner funnet.",
-      "dateFilter": "Filtrer etter dato",
+      "dateFilter": "Reservasjonsdato",
       "when": "Når",
       "guests": "Gjester",
       "request": "Spesiell forespørsel",
-      "clearDate": "Fjern dato"
+      "clearDate": "Fjern dato",
+      "dateHint": "Velg en dato for å se bare reservasjonene den dagen."
     },
     "invoicing": {
       "title": "Fakturering",
@@ -260,6 +261,27 @@
         "APPROVED": "Godkjenn",
         "HIDDEN": "Skjul"
       }
+    },
+    "userProfile": {
+      "title": "Min profil",
+      "description": "Administrer kontoen din",
+      "details": "Kontodetaljer",
+      "name": "Navn",
+      "email": "E-post",
+      "role": "Rolle",
+      "restaurant": "Restaurant",
+      "save": "Lagre",
+      "saved": "Profilen er oppdatert",
+      "changePassword": "Endre passord",
+      "currentPassword": "Nåværende passord",
+      "newPassword": "Nytt passord",
+      "confirmPassword": "Bekreft passord",
+      "passwordChanged": "Passordet er endret",
+      "generic": "Noe gikk galt",
+      "nameRequired": "Skriv inn navnet ditt",
+      "currentRequired": "Skriv inn nåværende passord",
+      "tooShort": "Bruk minst 8 tegn",
+      "mismatch": "Passordene er ikke like"
     }
   }
 }

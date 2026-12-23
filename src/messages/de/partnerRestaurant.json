@@ -67,7 +67,10 @@
       "goToProfile": "Zum Profil",
       "removeLogo": "Logo entfernen",
       "confirmRemoveLogo": "Restaurantlogo entfernen?",
-      "logoRemoved": "Logo entfernt"
+      "logoRemoved": "Logo entfernt",
+      "confirmUpload": "{name} hochladen?",
+      "confirmLogo": "{name} als Restaurantlogo verwenden?",
+      "confirmCover": "Dieses Foto als Titelbild verwenden?"
     }
   }
 }

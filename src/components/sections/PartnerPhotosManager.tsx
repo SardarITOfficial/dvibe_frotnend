@@ -7,6 +7,7 @@ import { FiImage, FiUpload } from "react-icons/fi";
 
 import PartnerPageHeader from "@/components/common/PartnerPageHeader";
 import PartnerPanel from "@/components/common/PartnerPanel";
+import PartnerPhotosSkeleton from "@/components/sections/PartnerPhotosSkeleton";
 import { Link } from "@/lib/i18n/navigation";
 import { Button } from "@/components/ui/Button";
 import { Input } from "@/components/ui/Input";
@@ -27,13 +28,19 @@ import {
 import { ConfirmModal } from "@/components/ui/ConfirmModal";
 import { toast } from "@/components/ui/Toaster";
 import type { PartnerPhoto } from "@/types";
+
+type PendingAction =
+  | { type: "upload" | "logo"; file: File }
+  | { type: "cover" | "remove"; photo: PartnerPhoto }
+  | { type: "removeLogo" };
+
 export default function PartnerPhotosManager() {
   const t = useTranslations("PartnerRestaurant");
   const restaurant = useAsyncResource(getPartnerRestaurant);
   const photos = useAsyncResource(listPartnerPhotos);
   const [isBusy, setIsBusy] = useState(false);
-  const [pendingRemove, setPendingRemove] = useState<PartnerPhoto | null>(null);
-  const [isRemovingLogo, setIsRemovingLogo] = useState(false);
+  const [pending, setPending] = useState<PendingAction | null>(null);
+
   function pickImage(event: ChangeEvent<HTMLInputElement>) {
     const file = event.target.files?.[0];
     event.target.value = "";
@@ -53,6 +60,13 @@ export default function PartnerPhotosManager() {
     return file;
   }
 
+  function requestUpload(type: "upload" | "logo") {
+    return (event: ChangeEvent<HTMLInputElement>) => {
+      const file = pickImage(event);
+      if (file) setPending({ type, file });
+    };
+  }
+
   async function runAction(action: () => Promise<void>, success: string) {
     if (isBusy) return;
 
@@ -65,31 +79,25 @@ export default function PartnerPhotosManager() {
       toast.error(t("generic"));
     } finally {
       setIsBusy(false);
+      setPending(null);
     }
   }
 
-  async function handleUpload(event: ChangeEvent<HTMLInputElement>) {
-    const file = pickImage(event);
-    if (!file) return;
-
+  async function handleUpload(file: File) {
     await runAction(async () => {
       const media = await uploadPartnerMedia(file);
 
       try {
-        await addPartnerPhoto(media.id);
+        const photo = await addPartnerPhoto(media.id);
+        photos.setData([...(photos.data ?? []), photo]);
       } catch (error) {
         await deletePartnerMedia(media.id).catch(() => undefined);
         throw error;
       }
-
-      photos.reload();
     }, t("photos.uploaded"));
   }
 
-  async function handleLogoUpload(event: ChangeEvent<HTMLInputElement>) {
-    const file = pickImage(event);
-    if (!file) return;
-
+  async function handleLogoUpload(file: File) {
     await runAction(async () => {
       const media = await uploadPartnerMedia(file);
 
@@ -101,13 +109,13 @@ export default function PartnerPhotosManager() {
       }
     }, t("photos.logoSaved"));
   }
+
   async function handleLogoRemove() {
     await runAction(async () => {
       restaurant.setData(await updatePartnerRestaurant({ logo: null }));
     }, t("photos.logoRemoved"));
-
-    setIsRemovingLogo(false);
   }
+
   async function handleSetCover(url: string) {
     await runAction(async () => {
       restaurant.setData(await updatePartnerRestaurant({ coverImage: url }));
@@ -120,15 +128,73 @@ export default function PartnerPhotosManager() {
         restaurant.setData(await updatePartnerRestaurant({ coverImage: null }));
       }
 
-      await removePartnerPhoto(id, mediaId);
-      photos.reload();
-    }, t("photos.removed"));
+      try {
+        await removePartnerPhoto(id, mediaId);
+      } catch (error) {
+        photos.reload();
+        throw error;
+      }
 
-    setPendingRemove(null);
+      photos.setData((photos.data ?? []).filter((photo) => photo.id !== id));
+    }, t("photos.removed"));
+  }
+
+  function handleConfirm() {
+    if (!pending) return;
+
+    switch (pending.type) {
+      case "upload":
+        return handleUpload(pending.file);
+      case "logo":
+        return handleLogoUpload(pending.file);
+      case "cover":
+        return handleSetCover(pending.photo.media.url);
+      case "remove":
+        return handleRemove(pending.photo);
+      case "removeLogo":
+        return handleLogoRemove();
+    }
+  }
+
+  function getConfirmContent() {
+    switch (pending?.type) {
+      case "upload":
+        return {
+          title: t("photos.upload"),
+          message: t("photos.confirmUpload", { name: pending.file.name }),
+          label: t("confirm"),
+        };
+      case "logo":
+        return {
+          title: t("photos.uploadLogo"),
+          message: t("photos.confirmLogo", { name: pending.file.name }),
+          label: t("confirm"),
+        };
+      case "cover":
+        return {
+          title: t("photos.setCover"),
+          message: t("photos.confirmCover"),
+          label: t("confirm"),
+        };
+      case "remove":
+        return {
+          title: t("photos.remove"),
+          message: t("photos.confirmRemove"),
+          label: t("photos.remove"),
+        };
+      case "removeLogo":
+        return {
+          title: t("photos.removeLogo"),
+          message: t("photos.confirmRemoveLogo"),
+          label: t("photos.removeLogo"),
+        };
+      default:
+        return { title: "", message: "", label: "" };
+    }
   }
 
   if (restaurant.isLoading || photos.isLoading) {
-    return <p className="text-muted">{t("loading")}</p>;
+    return <PartnerPhotosSkeleton label={t("loading")} />;
   }
 
   if (restaurant.hasError || photos.hasError) {
@@ -165,6 +231,11 @@ export default function PartnerPhotosManager() {
   }
 
   const gallery = photos.data ?? [];
+  const { logo } = restaurant.data;
+  const isUploadingPhoto = isBusy && pending?.type === "upload";
+  const isUpdatingLogo =
+    isBusy && (pending?.type === "logo" || pending?.type === "removeLogo");
+  const confirmContent = getConfirmContent();
 
   return (
     <div className="flex flex-col gap-6">
@@ -177,53 +248,61 @@ export default function PartnerPhotosManager() {
             className={`inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-accent px-5 py-3 text-base font-semibold text-background shadow-sm transition-opacity hover:opacity-80 ${isBusy ? "pointer-events-none opacity-60" : ""}`}
           >
             <FiUpload size={18} aria-hidden />
-            {isBusy ? t("photos.uploading") : t("photos.upload")}
+            {isUploadingPhoto ? t("photos.uploading") : t("photos.upload")}
             <Input
               type="file"
               accept={ACCEPTED_IMAGE_TYPES.join(",")}
               className="sr-only"
               disabled={isBusy}
-              onChange={handleUpload}
+              onChange={requestUpload("upload")}
             />
           </label>
         }
       />
-      {restaurant.data.logo && (
-        <Button
-          type="button"
-          variant="danger"
-          size="sm"
-          disabled={isBusy}
-          onClick={() => setIsRemovingLogo(true)}
-        >
-          {t("photos.removeLogo")}
-        </Button>
-      )}
       <PartnerPanel title={t("photos.logo")}>
-        <div className="flex items-center gap-4">
-          {restaurant.data.logo && (
-            <Image
-              src={restaurant.data.logo}
-              alt={t("photos.logo")}
-              width={80}
-              height={80}
-              unoptimized
-              className="size-20 rounded-full border border-border object-cover"
-            />
-          )}
+        <div className="flex flex-wrap items-center gap-4">
+          <div
+            className={`flex size-20 shrink-0 items-center justify-center overflow-hidden rounded-full border border-border text-muted ${isUpdatingLogo ? "animate-pulse" : ""}`}
+          >
+            {logo ? (
+              <Image
+                src={logo}
+                alt={t("photos.logo")}
+                width={80}
+                height={80}
+                unoptimized
+                className="size-full object-cover"
+              />
+            ) : (
+              <FiImage size={24} aria-hidden />
+            )}
+          </div>
           <label
             className={`inline-flex cursor-pointer items-center gap-2 rounded-xl border border-border px-4 py-2 text-sm font-semibold text-ink ${isBusy ? "pointer-events-none opacity-60" : ""}`}
           >
             <FiUpload size={16} aria-hidden />
-            {t("photos.uploadLogo")}
+            {isUpdatingLogo ? t("photos.uploading") : t("photos.uploadLogo")}
             <Input
               type="file"
               accept={ACCEPTED_IMAGE_TYPES.join(",")}
               className="sr-only"
               disabled={isBusy}
-              onChange={handleLogoUpload}
+              onChange={requestUpload("logo")}
             />
           </label>
+          {logo && (
+            <div>
+              <Button
+                type="button"
+                variant="danger"
+                size="sm"
+                disabled={isBusy}
+                onClick={() => setPending({ type: "removeLogo" })}
+              >
+                {t("photos.removeLogo")}
+              </Button>
+            </div>
+          )}
         </div>
       </PartnerPanel>
       <PartnerPanel title={`${t("photos.title")} (${gallery.length})`}>
@@ -264,7 +343,7 @@ export default function PartnerPhotosManager() {
                         variant="soft"
                         size="sm"
                         disabled={isBusy}
-                        onClick={() => handleSetCover(photo.media.url)}
+                        onClick={() => setPending({ type: "cover", photo })}
                       >
                         {t("photos.setCover")}
                       </Button>
@@ -274,7 +353,7 @@ export default function PartnerPhotosManager() {
                       variant="danger"
                       size="sm"
                       disabled={isBusy}
-                      onClick={() => setPendingRemove(photo)}
+                      onClick={() => setPending({ type: "remove", photo })}
                     >
                       {t("photos.remove")}
                     </Button>
@@ -286,24 +365,16 @@ export default function PartnerPhotosManager() {
         )}
       </PartnerPanel>
       <ConfirmModal
-        isOpen={pendingRemove !== null}
-        title={t("photos.remove")}
-        message={t("photos.confirmRemove")}
-        confirmLabel={t("photos.remove")}
+        isOpen={pending !== null}
+        title={confirmContent.title}
+        message={confirmContent.message}
+        confirmLabel={confirmContent.label}
         cancelLabel={t("cancel")}
         isBusy={isBusy}
-        onConfirm={() => pendingRemove && handleRemove(pendingRemove)}
-        onClose={() => setPendingRemove(null)}
-      />
-      <ConfirmModal
-        isOpen={isRemovingLogo}
-        title={t("photos.removeLogo")}
-        message={t("photos.confirmRemoveLogo")}
-        confirmLabel={t("photos.removeLogo")}
-        cancelLabel={t("cancel")}
-        isBusy={isBusy}
-        onConfirm={handleLogoRemove}
-        onClose={() => setIsRemovingLogo(false)}
+        onConfirm={handleConfirm}
+        onClose={() => {
+          if (!isBusy) setPending(null);
+        }}
       />
     </div>
   );

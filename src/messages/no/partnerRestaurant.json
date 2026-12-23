@@ -67,7 +67,10 @@
       "goToProfile": "Gå til profil",
       "removeLogo": "Fjern logo",
       "confirmRemoveLogo": "Fjerne restaurantens logo?",
-      "logoRemoved": "Logoen er fjernet"
+      "logoRemoved": "Logoen er fjernet",
+      "confirmUpload": "Laste opp {name}?",
+      "confirmLogo": "Bruke {name} som restaurantens logo?",
+      "confirmCover": "Bruke dette bildet som forsidebilde?"
     }
   }
 }

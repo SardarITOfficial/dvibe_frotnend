@@ -74,7 +74,10 @@
       "goToProfile": "Ir para o perfil",
       "removeLogo": "Remover logótipo",
       "confirmRemoveLogo": "Remover o logótipo do restaurante?",
-      "logoRemoved": "Logótipo removido"
+      "logoRemoved": "Logótipo removido",
+      "confirmUpload": "Carregar {name}?",
+      "confirmLogo": "Usar {name} como logótipo do restaurante?",
+      "confirmCover": "Usar esta foto como capa?"
     }
   }
 }

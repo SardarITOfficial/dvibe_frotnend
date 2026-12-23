@@ -67,7 +67,10 @@
       "goToProfile": "Bai pa perfil",
       "removeLogo": "Tira logo",
       "confirmRemoveLogo": "Tira logo di restauranti?",
-      "logoRemoved": "Logo tiradu"
+      "logoRemoved": "Logo tiradu",
+      "confirmUpload": "Karega {name}?",
+      "confirmLogo": "Uza {name} komu logo di restauranti?",
+      "confirmCover": "Uza es foto komu kapa?"
     }
   }
 }

@@ -113,7 +113,10 @@
       "confirmRemove": "Remove this photo? This cannot be undone.",
       "removeLogo": "Remove logo",
       "confirmRemoveLogo": "Remove the restaurant logo?",
-      "logoRemoved": "Logo removed"
+      "logoRemoved": "Logo removed",
+      "confirmUpload": "Upload {name}?",
+      "confirmLogo": "Use {name} as the restaurant logo?",
+      "confirmCover": "Use this photo as the cover?"
     }
   }
 }

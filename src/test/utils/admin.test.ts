@@ -65,9 +65,9 @@ describe("buildEventPayload", () => {
   it("should drop empty rows and omit empty ticket descriptions", () => {
     const payload = buildEventPayload(makeFormData({}), {
       tickets: [
-        { name: " Standard ", price: "500 CVE", description: "" },
-        { name: "Table", price: "3,000 CVE", description: "Bay view" },
-        { name: "", price: "", description: "" },
+        { name: " Standard ", price: "500 CVE", description: "" , priceEur: "",},
+        { name: "Table", price: "3,000 CVE", description: "Bay view" , priceEur: "", },
+        { name: "", price: "", description: "" , priceEur: "", },
       ],
       highlights: [{ title: "", description: "" }],
       policy: [{ title: "Entry", text: "Show your booking" }],
@@ -86,7 +86,7 @@ describe("buildEventPayload", () => {
   it("should keep half-filled rows so validation can reject them", () => {
     const payload = buildEventPayload(makeFormData({}), {
       ...NO_ROWS,
-      tickets: [{ name: "Standard", price: "", description: "" }],
+      tickets: [{ name: "Standard", price: "", description: "" , priceEur: "",}],
     });
 
     expect(payload.tickets).toEqual([{ name: "Standard", price: "" }]);
@@ -102,7 +102,7 @@ describe("toEventRows", () => {
     });
 
     expect(rows.tickets).toEqual([
-      { name: "Free", price: "0 CVE", description: "" },
+      { name: "Free", price: "0 CVE", priceEur: "", description: "" },
     ]);
   });
 });

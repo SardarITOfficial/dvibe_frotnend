@@ -104,8 +104,11 @@ export function getVibeDateRange(
       const saturday = addDays(today, 6 - day);
       return { from: saturday, to: addDays(saturday, 1) };
     }
-    case "week":
-      return { from: today, to: addDays(today, 6) };
+    case "week": {
+      const daysSinceMonday = (parseVibeDate(today).getUTCDay() + 6) % 7;
+      const monday = addDays(today, -daysSinceMonday);
+      return { from: monday, to: addDays(monday, 6) };
+    }
     case "upcoming":
       return { from: today, to: null };
   }
@@ -121,7 +124,7 @@ export function filterVibeEvents(
     .filter(
       (event) =>
         (category === "all" || event.category === category) &&
-        (event.endDate ?? event.date) >= from &&
+        (getVibeEndDate(event) ?? event.date) >= from &&
         (to === null || event.date <= to),
     )
     .sort(
@@ -185,6 +188,8 @@ export function mapApiEvent(event: ApiEvent): VibeEvent {
     date: event.eventDate,
     location: event.location,
     time: event.startTime,
+    ...(event.endTime ? { endTime: event.endTime } : {}),
+    ...(venueName ? { venueName } : {}),
     image: event.image ?? FALLBACK_IMAGE_BY_CATEGORY[category],
     tickets: event.tickets,
     highlights: event.highlights,
@@ -233,4 +238,44 @@ export function getVibeCountdown(
     minutes: Math.floor((totalSeconds % 3600) / 60),
     seconds: totalSeconds % 60,
   };
+}
+
+export function getVibeEndDate({
+  date,
+  endDate,
+  time,
+  endTime,
+}: VibeEvent): string | undefined {
+  if (endDate && endDate !== date) return endDate;
+
+  return endTime && endTime < time ? addDays(date, 1) : undefined;
+}
+
+export function formatVibeSchedule(
+  event: VibeEvent,
+  formatDate: (date: string) => string,
+): string {
+  const { date, time, endTime } = event;
+  const endDate = getVibeEndDate(event);
+  const start = `${formatDate(date)} · ${time}`;
+
+  if (!endTime) {
+    return endDate
+      ? `${formatDate(date)} – ${formatDate(endDate)} · ${time}`
+      : start;
+  }
+
+  return endDate
+    ? `${start} – ${formatDate(endDate)} · ${endTime}`
+    : `${start} – ${endTime}`;
+}
+
+export function getVibeLocation({ venueName, location }: VibeEvent): string {
+  const venue = venueName?.trim();
+  const area = location.trim();
+  const isRepeated = area
+    .split(",")
+    .some((part) => part.trim().toLowerCase() === venue?.toLowerCase());
+
+  return venue && !isRepeated ? `${venue}, ${area}` : area;
 }

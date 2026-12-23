@@ -170,7 +170,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
           onClick={() => setIsMenuOpen(false)}
           className="flex items-center"
         >
-          <Image
+           <Image
             src="/logo_light.png"
             alt={t("shell.title")}
             width={160}
@@ -220,11 +220,11 @@ export default function PartnerShell({ children }: PartnerShellProps) {
           </div>
 
           <div className="flex shrink-0 items-center gap-2 sm:gap-3">
-            <LanguageSwitcher />
+            <LanguageSwitcher compact />
             <div className="relative shrink-0">
               <Button
                 type="button"
-                className="flex items-center gap-2 rounded-full bg-navy/80 p-1 pr-3 text-background backdrop-blur-sm transition-colors hover:bg-navy"
+                className="flex items-center gap-2 rounded-full bg-navy/80 p-1 text-background backdrop-blur-sm transition-colors hover:bg-navy sm:pr-3"
                 aria-label={t("shell.account")}
                 aria-haspopup="menu"
                 aria-expanded={isUserMenuOpen}
@@ -236,7 +236,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
                 <FiChevronDown
                   size={16}
                   aria-hidden
-                  className={`transition-transform ${isUserMenuOpen ? "rotate-180" : ""}`}
+                  className={`hidden transition-transform sm:block ${isUserMenuOpen ? "rotate-180" : ""}`}
                 />
               </Button>
 

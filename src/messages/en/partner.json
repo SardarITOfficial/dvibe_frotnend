@@ -52,7 +52,11 @@
       "helpDescription": "Contact the DVIBE team",
       "helpAction": "Chat on WhatsApp",
       "helpMessage": "Hello DVIBE team, I need help with my partner account.",
-      "soon": "Soon"
+      "soon": "Soon",
+      "roles": {
+        "RESTAURANT_OWNER": "Restaurant owner",
+        "ADMIN": "Administrator"
+      }
     },
     "login": {
       "title": "Partner login",

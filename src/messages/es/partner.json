@@ -34,7 +34,11 @@
       "helpDescription": "Contacta con el equipo de DVIBE",
       "helpAction": "Chatear por WhatsApp",
       "helpMessage": "Hola equipo de DVIBE, necesito ayuda con mi cuenta de socio.",
-      "soon": "Pronto"
+      "soon": "Pronto",
+      "roles": {
+        "RESTAURANT_OWNER": "Propietario del restaurante",
+        "ADMIN": "Administrador"
+      }
     },
     "login": {
       "title": "Acceso de socios",

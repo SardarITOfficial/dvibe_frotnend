@@ -23,3 +23,9 @@ export type PartnerSidebarItem = PartnerNavItem & {
   children?: PartnerNavItem[];
   isComingSoon?: boolean;
 };
+
+export type PartnerIdentity = {
+  name: string;
+  role: string;
+  restaurantName: string | null;
+};

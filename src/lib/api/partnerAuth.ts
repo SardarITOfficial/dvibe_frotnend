@@ -1,4 +1,4 @@
-import type { PartnerSession } from "@/types";
+import type { PartnerIdentity, PartnerSession } from "@/types";
 
 import { ApiError, request } from "./partnerClient";
 
@@ -27,4 +27,21 @@ export async function getPartnerSession(): Promise<PartnerSession> {
     }
     return "unauthenticated";
   }
+}
+
+
+export async function getPartnerIdentity(): Promise<PartnerIdentity> {
+  const [user, restaurant] = await Promise.all([
+    request<{ name: string; role: string }>({ url: "/auth/me", method: "GET" }),
+    request<{ name: string }>({
+      url: "/partner/restaurant",
+      method: "GET",
+    }).catch(() => null),
+  ]);
+
+  return {
+    name: user.name,
+    role: user.role,
+    restaurantName: restaurant?.name ?? null,
+  };
 }

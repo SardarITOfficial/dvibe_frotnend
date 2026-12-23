@@ -11,9 +11,17 @@ import {
   PARTNER_DASHBOARD_ITEM,
   PARTNER_SIDEBAR_ITEMS,
 } from "@/constants/partnerModules";
-import { getPartnerSession, partnerLogout } from "@/lib/api/partnerAuth";
+import {
+  getPartnerIdentity,
+  getPartnerSession,
+  partnerLogout,
+} from "@/lib/api/partnerAuth";
 import { Link, usePathname, useRouter } from "@/lib/i18n/navigation";
-import type { PartnerNavItem, PartnerSidebarItem } from "@/types";
+import type {
+  PartnerIdentity,
+  PartnerNavItem,
+  PartnerSidebarItem,
+} from "@/types";
 import PartnerHelpCard from "@/components/layout/PartnerHelpCard";
 import LanguageSwitcher from "@/components/layout/LanguageSwitcher";
 import PartnerShellSkeleton from "@/components/layout/PartnerShellSkeleton";
@@ -37,6 +45,15 @@ export default function PartnerShell({ children }: PartnerShellProps) {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
   const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
+  const [identity, setIdentity] = useState<PartnerIdentity | null>(null);
+
+  useEffect(() => {
+    if (status !== "ready") return;
+
+    getPartnerIdentity()
+      .then(setIdentity)
+      .catch(() => undefined);
+  }, [status]);
   useEffect(() => {
     let isActive = true;
 
@@ -170,7 +187,7 @@ export default function PartnerShell({ children }: PartnerShellProps) {
           onClick={() => setIsMenuOpen(false)}
           className="flex items-center"
         >
-           <Image
+          <Image
             src="/logo_light.png"
             alt={t("shell.title")}
             width={160}
@@ -251,9 +268,23 @@ export default function PartnerShell({ children }: PartnerShellProps) {
                     role="menu"
                     className="absolute right-0 z-50 mt-3 w-56 overflow-hidden rounded-2xl border border-border bg-background shadow-md"
                   >
-                    <p className="border-b border-border px-4 py-3 text-xs font-medium uppercase tracking-wider text-subtle">
-                      {t("shell.account")}
-                    </p>
+                    <div className="border-b border-border px-4 py-3">
+                      <p className="truncate text-sm font-semibold text-ink">
+                        {identity?.name ?? t("shell.account")}
+                      </p>
+                      {identity && (
+                        <p className="text-xs font-medium text-accent">
+                          {t.has(`shell.roles.${identity.role}`)
+                            ? t(`shell.roles.${identity.role}`)
+                            : identity.role}
+                        </p>
+                      )}
+                      {identity?.restaurantName && (
+                        <p className="truncate text-xs text-subtle">
+                          {identity.restaurantName}
+                        </p>
+                      )}
+                    </div>
                     <div className="p-2">
                       <Button
                         type="button"

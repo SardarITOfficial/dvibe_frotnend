@@ -34,7 +34,11 @@
       "helpDescription": "Fla ku ekipa di DVIBE",
       "helpAction": "Konbérsa na WhatsApp",
       "helpMessage": "Olá ekipa di DVIBE, mi ta meste djuda ku nha kónta di parseru.",
-      "soon": "Brevi"
+      "soon": "Brevi",
+      "roles": {
+        "RESTAURANT_OWNER": "Dónu di restauranti",
+        "ADMIN": "Administrador"
+      }
     },
     "login": {
       "title": "Login di parseru",

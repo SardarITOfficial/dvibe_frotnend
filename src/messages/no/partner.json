@@ -34,7 +34,11 @@
       "helpDescription": "Kontakt DVIBE-teamet",
       "helpAction": "Chat på WhatsApp",
       "helpMessage": "Hei DVIBE-teamet, jeg trenger hjelp med partnerkontoen min.",
-      "soon": "Snart"
+      "soon": "Snart",
+      "roles": {
+        "RESTAURANT_OWNER": "Restauranteier",
+        "ADMIN": "Administrator"
+      }
     },
     "login": {
       "title": "Partnerinnlogging",

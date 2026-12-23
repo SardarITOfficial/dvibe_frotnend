@@ -34,7 +34,11 @@
       "helpDescription": "Contactez l'équipe DVIBE",
       "helpAction": "Discuter sur WhatsApp",
       "helpMessage": "Bonjour l'équipe DVIBE, j'ai besoin d'aide avec mon compte partenaire.",
-      "soon": "Bientôt"
+      "soon": "Bientôt",
+      "roles": {
+        "RESTAURANT_OWNER": "Propriétaire du restaurant",
+        "ADMIN": "Administrateur"
+      }
     },
     "login": {
       "title": "Connexion partenaire",

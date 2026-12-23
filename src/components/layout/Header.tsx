@@ -93,7 +93,7 @@ export default function Header() {
             id="mobile-navigation"
             initial={{ opacity: 0, y: -10 }}
             animate={{ opacity: 1, y: 0 }}
-            className="mt-2 rounded-3xl bg-background p-5 shadow-md sm:p-6 lg:hidden"
+            className="mt-2 max-h-[calc(100dvh-6rem)] overflow-y-auto rounded-3xl bg-background p-5 shadow-md sm:max-h-[calc(100dvh-8rem)] sm:p-6 lg:hidden"
           >
             <nav className="flex flex-col gap-4">
               <div className="flex flex-col gap-2">

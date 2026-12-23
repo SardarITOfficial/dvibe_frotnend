@@ -38,7 +38,7 @@ export default function RestaurantMenuSection({
             {categories.length > 1 && (
               <nav
                 aria-label={t("categoriesLabel")}
-                className="sticky top-22 z-40 -mx-4 overflow-x-auto bg-section-bg/95 px-4 py-3 backdrop-blur lg:top-26"
+                className="sticky top-20 z-40 -mx-4 overflow-x-auto bg-section-bg/95 px-4 py-3 backdrop-blur sm:top-24 lg:top-28"
               >
                 <ul className="flex gap-3">
                   {categories.map((category) => (
@@ -61,7 +61,7 @@ export default function RestaurantMenuSection({
                   key={category.id}
                   id={`category-${category.id}`}
                   aria-labelledby={`category-${category.id}-title`}
-                  className="flex scroll-mt-40 flex-col gap-5 lg:scroll-mt-44"
+                  className="flex scroll-mt-40 flex-col gap-5 sm:scroll-mt-44 lg:scroll-mt-48"
                 >
                   <div className="flex items-baseline justify-between gap-4 border-b border-border pb-3">
                     <h3

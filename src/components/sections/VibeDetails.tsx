@@ -44,7 +44,7 @@ export default function VibeDetails({ event }: VibeDetailsProps) {
     <>
       <section
         aria-labelledby="vibe-details-heading"
-        className="relative flex min-h-80 items-end bg-background_deep font-hero lg:min-h-112"
+        className="relative mt-20 flex min-h-80 items-end bg-background_deep font-hero sm:mt-28 lg:mt-0 lg:min-h-112"
       >
         <Image
           src={image}
@@ -58,7 +58,7 @@ export default function VibeDetails({ event }: VibeDetailsProps) {
           aria-hidden
           className="absolute inset-0 bg-linear-to-t from-background_deep via-background_deep/40 to-transparent"
         />
-        <div className="container relative mx-auto flex flex-col items-start gap-4 px-4 pb-8 pt-24 lg:pb-12">
+        <div className="container relative mx-auto flex flex-col items-start gap-4 px-4 pb-8 pt-6 lg:pb-12 lg:pt-24">
           <div className="flex w-full items-center justify-between gap-4">
             <Link
               href="/vibe"

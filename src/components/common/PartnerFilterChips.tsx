@@ -14,10 +14,7 @@ export default function PartnerFilterChips<V extends string>({
   onChange,
 }: PartnerFilterChipsProps<V>) {
   return (
-    <div
-      role="group"
-      className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-1 sm:mx-0 sm:flex-wrap sm:overflow-visible sm:px-0"
-    >
+    <div role="group" className="flex flex-wrap gap-2">
       {options.map((option) => {
         const isActive = option.value === value;
 

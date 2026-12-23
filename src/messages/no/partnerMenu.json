@@ -41,7 +41,14 @@
       "available": "Tilgjengelig",
       "unavailable": "Ikke tilgjengelig",
       "markAvailable": "Merk som tilgjengelig",
-      "markUnavailable": "Merk som ikke tilgjengelig"
+      "markUnavailable": "Merk som ikke tilgjengelig",
+      "confirmAvailable": "Gjøre denne retten tilgjengelig?",
+      "confirmUnavailable": "Gjøre denne retten utilgjengelig?",
+      "toastAvailable": "Retten er nå tilgjengelig",
+      "toastUnavailable": "Retten er nå utilgjengelig",
+      "toastDeleted": "Retten er slettet",
+      "toastAdded": "Retten er lagt til",
+      "toastUpdated": "Retten er oppdatert"
     },
     "fields": {
       "name": "Navn",
@@ -53,7 +60,9 @@
       "image": "Bilde",
       "imageHint": "JPEG, PNG eller WebP, opptil 5 MB. Et nytt bilde erstatter det nåværende.",
       "translations": "Oversettelser",
-      "translationsHint": "Valgfritt. La stå tomt for å bruke standardspråket."
+      "translationsHint": "Valgfritt. La stå tomt for å bruke standardspråket.",
+      "imageSelect": "Velg bilde",
+      "imageChange": "Bytt bilde"
     },
     "languages": {
       "en": "Engelsk",
@@ -72,7 +81,8 @@
       "duplicate": "En kategori med dette navnet finnes allerede.",
       "imageInvalid": "Bare JPEG-, PNG- eller WebP-bilder er tillatt.",
       "imageTooLarge": "Bildet kan være maks 5 MB.",
-      "imageFailed": "Retten ble lagret, men bildeopplastingen feilet. Velg bildet på nytt og lagre."
+      "imageFailed": "Retten ble lagret, men bildeopplastingen feilet. Velg bildet på nytt og lagre.",
+      "imageRequired": "Velg et bilde"
     }
   }
 }

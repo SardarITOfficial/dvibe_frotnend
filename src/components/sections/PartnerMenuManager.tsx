@@ -11,6 +11,8 @@ import { Button } from "@/components/ui/Button";
 import { Modal } from "@/components/ui/Modal";
 import { useAsyncResource } from "@/hooks/useAsyncResource";
 import { Link } from "@/lib/i18n/navigation";
+import { ConfirmModal } from "@/components/ui/ConfirmModal";
+import { toast } from "@/components/ui/Toaster";
 import {
   deletePartnerItem,
   getPartnerMenu,
@@ -20,7 +22,10 @@ import type { PartnerMenuItem } from "@/types";
 import PartnerEmptyState from "@/components/common/PartnerEmptyState";
 import PartnerPanel from "@/components/common/PartnerPanel";
 type EditorState = { item: PartnerMenuItem | null } | null;
-
+type PendingAction = {
+  type: "toggle" | "delete";
+  item: PartnerMenuItem;
+} | null;
 const LINK_CLASSES =
   "inline-flex items-center justify-center rounded-xl bg-accent px-5 py-3 text-sm font-semibold text-background shadow-sm transition-opacity hover:opacity-80";
 
@@ -33,58 +38,74 @@ export default function PartnerMenuManager() {
   const [editor, setEditor] = useState<EditorState>(null);
   const [busyId, setBusyId] = useState<string | null>(null);
   const [message, setMessage] = useState("");
+  const [pending, setPending] = useState<PendingAction>(null);
+  async function toggleAvailability(item: PartnerMenuItem) {
+    const updated = await setPartnerItemAvailability(
+      item.id,
+      !item.isAvailable,
+    );
 
-  async function handleToggle(item: PartnerMenuItem) {
-    if (busyId) return;
+    setData(
+      (current) =>
+        current &&
+        current.map((category) => ({
+          ...category,
+          items: category.items.map((entry) =>
+            entry.id === item.id
+              ? { ...entry, isAvailable: updated.isAvailable }
+              : entry,
+          ),
+        })),
+    );
 
-    setBusyId(item.id);
-    setMessage("");
-
-    try {
-      const updated = await setPartnerItemAvailability(
-        item.id,
-        !item.isAvailable,
-      );
-
-      setData(
-        (current) =>
-          current &&
-          current.map((category) => ({
-            ...category,
-            items: category.items.map((entry) =>
-              entry.id === item.id
-                ? { ...entry, isAvailable: updated.isAvailable }
-                : entry,
-            ),
-          })),
-      );
-    } catch {
-      setMessage(t("generic"));
-    } finally {
-      setBusyId(null);
-    }
+    toast.success(
+      t(updated.isAvailable ? "menu.toastAvailable" : "menu.toastUnavailable"),
+    );
   }
 
-  async function handleDelete(item: PartnerMenuItem) {
-    if (busyId || !window.confirm(t("menu.confirmDelete"))) return;
+  async function deleteItem(item: PartnerMenuItem) {
+    await deletePartnerItem(item.id);
+    reload();
+    toast.success(t("menu.toastDeleted"));
+  }
 
+  async function handleConfirm() {
+    if (!pending || busyId) return;
+
+    const { type, item } = pending;
     setBusyId(item.id);
-    setMessage("");
 
     try {
-      await deletePartnerItem(item.id);
-      reload();
+      if (type === "delete") await deleteItem(item);
+      else await toggleAvailability(item);
     } catch {
-      setMessage(t("generic"));
+      toast.error(t("generic"));
     } finally {
       setBusyId(null);
+      setPending(null);
     }
   }
 
   function handleSaved() {
+    toast.success(t(editor?.item ? "menu.toastUpdated" : "menu.toastAdded"));
     setEditor(null);
     reload();
   }
+
+  function getConfirmText({ type, item }: NonNullable<PendingAction>) {
+    if (type === "delete") {
+      return { message: t("menu.confirmDelete"), label: t("menu.delete") };
+    }
+
+    return item.isAvailable
+      ? {
+          message: t("menu.confirmUnavailable"),
+          label: t("menu.markUnavailable"),
+        }
+      : { message: t("menu.confirmAvailable"), label: t("menu.markAvailable") };
+  }
+
+  const confirmText = pending && getConfirmText(pending);
 
   if (isLoading) return <p className="text-muted">{t("loading")}</p>;
 
@@ -156,12 +177,6 @@ export default function PartnerMenuManager() {
           </Button>
         }
       />
-
-      {message && (
-        <p role="alert" className="text-sm font-medium text-danger">
-          {message}
-        </p>
-      )}
 
       {data.map((category) => (
         <section
@@ -246,7 +261,7 @@ export default function PartnerMenuManager() {
                           variant="soft"
                           size="sm"
                           disabled={busyId === item.id}
-                          onClick={() => handleToggle(item)}
+                          onClick={() => setPending({ type: "toggle", item })}
                         >
                           {item.isAvailable
                             ? t("menu.markUnavailable")
@@ -265,7 +280,7 @@ export default function PartnerMenuManager() {
                           variant="danger"
                           size="sm"
                           disabled={busyId === item.id}
-                          onClick={() => handleDelete(item)}
+                          onClick={() => setPending({ type: "toggle", item })}
                         >
                           {t("menu.delete")}
                         </Button>
@@ -295,6 +310,19 @@ export default function PartnerMenuManager() {
           />
         )}
       </Modal>
+
+      {pending && confirmText && (
+        <ConfirmModal
+          isOpen
+          title={pending.item.name}
+          message={confirmText.message}
+          confirmLabel={confirmText.label}
+          cancelLabel={t("cancel")}
+          isBusy={busyId !== null}
+          onConfirm={handleConfirm}
+          onClose={() => setPending(null)}
+        />
+      )}
     </div>
   );
 }

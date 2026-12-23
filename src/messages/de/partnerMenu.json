@@ -41,7 +41,14 @@
       "available": "Verfügbar",
       "unavailable": "Nicht verfügbar",
       "markAvailable": "Als verfügbar markieren",
-      "markUnavailable": "Als nicht verfügbar markieren"
+      "markUnavailable": "Als nicht verfügbar markieren",
+      "confirmAvailable": "Dieses Gericht verfügbar machen?",
+      "confirmUnavailable": "Dieses Gericht als nicht verfügbar markieren?",
+      "toastAvailable": "Gericht ist jetzt verfügbar",
+      "toastUnavailable": "Gericht ist jetzt nicht verfügbar",
+      "toastDeleted": "Gericht gelöscht",
+      "toastAdded": "Gericht hinzugefügt",
+      "toastUpdated": "Gericht aktualisiert"
     },
     "fields": {
       "name": "Name",
@@ -53,7 +60,9 @@
       "image": "Bild",
       "imageHint": "JPEG, PNG oder WebP, bis 5 MB. Ein neues Bild ersetzt das aktuelle.",
       "translations": "Übersetzungen",
-      "translationsHint": "Optional. Leer lassen, um die Standardsprache zu verwenden."
+      "translationsHint": "Optional. Leer lassen, um die Standardsprache zu verwenden.",
+      "imageSelect": "Bild auswählen",
+      "imageChange": "Bild ändern"
     },
     "languages": {
       "en": "Englisch",
@@ -72,7 +81,8 @@
       "duplicate": "Eine Kategorie mit diesem Namen existiert bereits.",
       "imageInvalid": "Nur JPEG-, PNG- oder WebP-Bilder sind erlaubt.",
       "imageTooLarge": "Das Bild darf höchstens 5 MB groß sein.",
-      "imageFailed": "Das Gericht wurde gespeichert, aber der Bild-Upload ist fehlgeschlagen. Wählen Sie das Bild erneut und speichern Sie."
+      "imageFailed": "Das Gericht wurde gespeichert, aber der Bild-Upload ist fehlgeschlagen. Wählen Sie das Bild erneut und speichern Sie.",
+      "imageRequired": "Bitte wählen Sie ein Bild aus"
     }
   }
 }

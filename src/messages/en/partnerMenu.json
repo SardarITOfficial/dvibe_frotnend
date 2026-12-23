@@ -41,7 +41,14 @@
       "available": "Available",
       "unavailable": "Unavailable",
       "markAvailable": "Mark available",
-      "markUnavailable": "Mark unavailable"
+      "markUnavailable": "Mark unavailable",
+      "confirmAvailable": "Make this dish available?",
+      "confirmUnavailable": "Make this dish unavailable?",
+      "toastAvailable": "Dish is now available",
+      "toastUnavailable": "Dish is now unavailable",
+      "toastDeleted": "Dish deleted",
+      "toastAdded": "Dish added",
+      "toastUpdated": "Dish updated"
     },
     "fields": {
       "name": "Name",
@@ -53,7 +60,9 @@
       "image": "Image",
       "imageHint": "JPEG, PNG or WebP, up to 5 MB. Choosing a new image replaces the current one.",
       "translations": "Translations",
-      "translationsHint": "Optional. Leave empty to use the default language."
+      "translationsHint": "Optional. Leave empty to use the default language.",
+      "imageSelect": "Select image",
+      "imageChange": "Change image"
     },
     "languages": {
       "en": "English",
@@ -72,7 +81,8 @@
       "duplicate": "A category with this name already exists.",
       "imageInvalid": "Only JPEG, PNG or WebP images are allowed.",
       "imageTooLarge": "The image must be 5 MB or smaller.",
-      "imageFailed": "The dish was saved, but the image upload failed. Choose the image again and save."
+      "imageFailed": "The dish was saved, but the image upload failed. Choose the image again and save.",
+      "imageRequired": "Please select an image"
     }
   }
 }

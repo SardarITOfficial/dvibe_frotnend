@@ -41,7 +41,14 @@
       "available": "Disponível",
       "unavailable": "Ka disponível",
       "markAvailable": "Marka komu disponível",
-      "markUnavailable": "Marka komu ka disponível"
+      "markUnavailable": "Marka komu ka disponível",
+      "confirmAvailable": "Poi es pratu disponível?",
+      "confirmUnavailable": "Poi es pratu indisponível?",
+      "toastAvailable": "Pratu sta disponível",
+      "toastUnavailable": "Pratu sta indisponível",
+      "toastDeleted": "Pratu pagadu",
+      "toastAdded": "Pratu djuntadu",
+      "toastUpdated": "Pratu atualizadu"
     },
     "fields": {
       "name": "Nómi",
@@ -53,7 +60,9 @@
       "image": "Imagen",
       "imageHint": "JPEG, PNG o WebP, até 5 MB. Skodje imagen nobu ta substitui kel atual.",
       "translations": "Tradusons",
-      "translationsHint": "Opsional. Dexa vaziu pa uza lingua padron."
+      "translationsHint": "Opsional. Dexa vaziu pa uza lingua padron.",
+      "imageSelect": "Skodje imajen",
+      "imageChange": "Muda imajen"
     },
     "languages": {
       "en": "Inglês",
@@ -72,7 +81,8 @@
       "duplicate": "Ja ten un kategoria ku es nómi.",
       "imageInvalid": "So imagen JPEG, PNG o WebP é permitidu.",
       "imageTooLarge": "Imagen ten ki ten 5 MB o menus.",
-      "imageFailed": "Pratu guardadu, ma karegamentu di imagen faliu. Skodje imagen di novu y guarda."
+      "imageFailed": "Pratu guardadu, ma karegamentu di imagen faliu. Skodje imagen di novu y guarda.",
+      "imageRequired": "Skodje un imajen"
     }
   }
 }

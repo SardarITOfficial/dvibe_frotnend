@@ -41,7 +41,14 @@
       "available": "Disponible",
       "unavailable": "No disponible",
       "markAvailable": "Marcar como disponible",
-      "markUnavailable": "Marcar como no disponible"
+      "markUnavailable": "Marcar como no disponible",
+      "confirmAvailable": "¿Poner este plato como disponible?",
+      "confirmUnavailable": "¿Poner este plato como no disponible?",
+      "toastAvailable": "El plato está disponible",
+      "toastUnavailable": "El plato no está disponible",
+      "toastDeleted": "Plato eliminado",
+      "toastAdded": "Plato añadido",
+      "toastUpdated": "Plato actualizado"
     },
     "fields": {
       "name": "Nombre",
@@ -53,7 +60,9 @@
       "image": "Imagen",
       "imageHint": "JPEG, PNG o WebP, hasta 5 MB. Elegir una imagen nueva reemplaza la actual.",
       "translations": "Traducciones",
-      "translationsHint": "Opcional. Déjalo vacío para usar el idioma predeterminado."
+      "translationsHint": "Opcional. Déjalo vacío para usar el idioma predeterminado.",
+      "imageSelect": "Seleccionar imagen",
+      "imageChange": "Cambiar imagen"
     },
     "languages": {
       "en": "Inglés",
@@ -72,7 +81,8 @@
       "duplicate": "Ya existe una categoría con este nombre.",
       "imageInvalid": "Solo se permiten imágenes JPEG, PNG o WebP.",
       "imageTooLarge": "La imagen debe pesar 5 MB o menos.",
-      "imageFailed": "El plato se guardó, pero falló la subida de la imagen. Elige la imagen de nuevo y guarda."
+      "imageFailed": "El plato se guardó, pero falló la subida de la imagen. Elige la imagen de nuevo y guarda.",
+      "imageRequired": "Selecciona una imagen"
     }
   }
 }

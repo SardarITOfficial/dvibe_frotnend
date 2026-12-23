@@ -1,16 +1,16 @@
 "use client";
 
-import { useState, type FormEvent } from "react";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import Image from "next/image";
 import { useTranslations } from "next-intl";
-import { FiAlignLeft, FiTag, FiType } from "react-icons/fi";
+import { FiAlignLeft, FiTag, FiType, FiUpload } from "react-icons/fi";
 
 import FormField from "@/components/common/FormField";
 import PartnerTranslationFields from "@/components/sections/PartnerTranslationFields";
 import { Button } from "@/components/ui/Button";
-import { Input } from "@/components/ui/Input";
 import { Select } from "@/components/ui/Select";
 import { BASE_LOCALE } from "@/constants/partnerMenu";
+
 import {
   ACCEPTED_IMAGE_TYPES,
   MAX_IMAGE_BYTES,
@@ -41,7 +41,23 @@ export default function PartnerMenuItemForm({
     useFormErrors();
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [savedId, setSavedId] = useState<string | null>(item?.id ?? null);
+  const [previewUrl, setPreviewUrl] = useState<string | null>(null);
 
+  useEffect(() => {
+    return () => {
+      if (previewUrl) URL.revokeObjectURL(previewUrl);
+    };
+  }, [previewUrl]);
+
+  function handleImageChange(event: ChangeEvent<HTMLInputElement>) {
+    const file = event.target.files?.[0];
+
+    setPreviewUrl(file ? URL.createObjectURL(file) : null);
+    clearError("image");
+    clearError("form");
+  }
+
+  const imageSrc = previewUrl ?? item?.image;
   const clearFieldError = (field: string) => () => {
     clearError(field);
     clearError("form");
@@ -63,7 +79,9 @@ export default function PartnerMenuItemForm({
       ).map((field) => [field, t(`errors.${field}`)]),
     );
 
-    if (image && !ACCEPTED_IMAGE_TYPES.includes(image.type)) {
+    if (!image && !item?.image) {
+      fieldErrors.image = t("errors.imageRequired");
+    } else if (image && !ACCEPTED_IMAGE_TYPES.includes(image.type)) {
       fieldErrors.image = t("errors.imageInvalid");
     } else if (image && image.size > MAX_IMAGE_BYTES) {
       fieldErrors.image = t("errors.imageTooLarge");
@@ -161,32 +179,36 @@ export default function PartnerMenuItemForm({
         </div>
 
         <div className="flex flex-col gap-1.5 md:col-span-2">
-          <label
-            htmlFor="item-image"
-            className="text-sm font-medium text-charcoal"
-          >
-            {t("fields.image")}
-          </label>
-          <div className="flex flex-wrap items-center gap-4">
-            {item?.image && (
-              <div className="relative size-20 shrink-0 overflow-hidden rounded-lg">
+          <span className="text-sm font-medium text-charcoal">
+            {t("fields.image")} *
+          </span>
+          <div className="flex flex-wrap items-center gap-4 rounded-xl border border-dashed border-border p-4">
+            {imageSrc && (
+              <div className="relative size-24 shrink-0 overflow-hidden rounded-lg">
                 <Image
-                  src={item.image}
-                  alt={item.name}
+                  src={imageSrc}
+                  alt={t("fields.image")}
                   fill
                   unoptimized
                   className="object-cover"
                 />
               </div>
             )}
-            <Input
-              id="item-image"
-              type="file"
-              name="image"
-              accept={ACCEPTED_IMAGE_TYPES.join(",")}
-              className="text-sm text-ink"
-              onChange={clearFieldError("image")}
-            />
+            <label
+              htmlFor="item-image"
+              className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-accent px-4 py-2 text-sm font-semibold text-background focus-within:ring-2 focus-within:ring-navy"
+            >
+              <FiUpload size={16} aria-hidden />
+              {imageSrc ? t("fields.imageChange") : t("fields.imageSelect")}
+              <input
+                id="item-image"
+                type="file"
+                name="image"
+                accept={ACCEPTED_IMAGE_TYPES.join(",")}
+                className="sr-only"
+                onChange={handleImageChange}
+              />
+            </label>
           </div>
           <p className="text-xs text-muted">{t("fields.imageHint")}</p>
           {errors.image && (
